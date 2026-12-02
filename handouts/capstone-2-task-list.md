@@ -72,7 +72,7 @@ Start with the small ones.
 - [ ] **The empty-order rule:** an order with nothing in it, or with no sandwich and no chips or drink, shows a friendly message and goes back to the Order screen
 - [ ] **Confirm or Cancel:** Confirm saves the receipt and goes back to Home; Cancel throws the order away and goes back to Home
 - [ ] Create the **`receipts`** folder in your project, next to `pom.xml`
-- [ ] **Save the receipt** (in `data`): the order details and total, in a **new file for each order** ([one order, one new file](/handouts/capstone-2-guide#the-receipt-file)). Make the name when the customer confirms, `yyyyMMdd-HHmmss.txt` (`LocalDateTime.now()` and a `DateTimeFormatter`, like the [Formatting Dates](/handouts/date-time-format#_4-a-complete-example) example), and close the `BufferedWriter`.
+- [ ] **Save the receipt:** the **code** goes in a `ReceiptWriter` class in your **`data` package**; the **receipt files** go in the **`receipts` folder**. It saves the order details and total in a **new file for each order** ([one order, one new file](/handouts/capstone-2-guide#the-receipt-file)). Make the name when the customer confirms, `yyyyMMdd-HHmmss.txt` (`LocalDateTime.now()` and a `DateTimeFormatter`, like the [Formatting Dates](/handouts/date-time-format#_4-a-complete-example) example), and close the `BufferedWriter`.
 - [ ] Place two orders and open both receipt files: two files, each with its own order and the right total
 - [ ] Commit one sample receipt, so the `receipts` folder is on GitHub. Commit and push.
 

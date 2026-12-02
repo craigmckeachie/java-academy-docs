@@ -177,7 +177,7 @@ A starting point for the Deli, **not a finished design**. Try the nouns and verb
 
 ### Sort your classes into packages
 
-Sort your classes the way you did in `dealership-manager` ([Packages](/handouts/package-organization)): a root package like **`com.pluralsight.delicious`**, with **`model`** (the things on an order), **`data`** (writing the receipt file) and **`ui`** (the screens, and the only code that prints or reads input). Your class with `main` goes in the root package. Create it **first**, then the packages.
+Sort your classes the way you did in `dealership-manager` ([Packages](/handouts/package-organization)): a root package like **`com.pluralsight.delicious`**, with **`model`** (the things on an order), **`data`** (the code that writes the receipt file; the receipt files themselves go in the `receipts` folder, next to `pom.xml`) and **`ui`** (the screens, and the only code that prints or reads input). Your class with `main` goes in the root package. Create it **first**, then the packages.
 
 **Not everything needs to be `static` this time.** In Capstone 1, your screens were in the same class as `main`, so they had to be `static`. Now they won't all be in that class. `main` does what it does in your dealership: it makes one `UserInterface` object and calls its method. The `Scanner` and the screen methods belong to that object, so they don't need `static`. Constants, like a price that never changes, are still `static final`.
 
