@@ -1,0 +1,79 @@
+---
+publish: true
+title: "MangoMusic: 2-Hour Version"
+section: "Exercises & Workshops"
+order: 3
+group: Week 9
+---
+
+# Workshop: MangoMusic (2-Hour Version)
+
+**MangoMusic** (Workshop 7w) is a music app that's already built, and mostly works. Your job is the one most developers do every day: open someone else's code, find what's broken, and fix it. It uses everything from this week: SQL, JDBC, and the PreparedStatement.
+
+**Time:** setup before lunch, then about 2 hours. **This week we do part of the workshop.** The table below says which tickets.
+
+| Ticket | Workshop page | This week |
+|---|---|---|
+| Setup | p. 3 | **Required** |
+| **Bug #2**: View Artist Albums (Critical) | p. 6 | **Required**, first: the quick win |
+| **Bug #5**: Find Albums by Genre, SQL injection (Critical) | p. 7 | **Required** |
+| **Bug #3**: User Search, parameter binding (Medium) | p. 6 | **Required** |
+| Bugs #4, #1, #6 | pp. 6–7 | Optional, in that order |
+| Feature #1: Album Performance Leaderboard | p. 8 | Optional, after the bugs |
+| Features #2–#4, Bonus #1–#2 | pp. 8–11 | **Skip.** Not this week. |
+
+## Setup (before lunch, about 25 minutes)
+
+- [ ] Download **`mangomusic-cli-broken.zip`** from the Week 9 materials in Brightspace and unzip it into your `workbook-7` folder.
+- [ ] In IntelliJ: **File → Open…**, pick the **`mangomusic-cli-broken`** folder, and wait for Maven to finish.
+- [ ] **Create the database.** It comes as one big script: `db/mangomusic_dbdump.sql` (15 MB). Run it like the Northwind script: **File → Open SQL Script**, nothing selected, the **plain lightning bolt** ([how](/handouts/mysql-workbench#_2-create-the-sakila-and-northwind-databases)). It takes a few minutes. Then **Refresh All**: `mangomusic` appears.
+  - Workbench struggles with a file that big? Use the command line instead, from the `db` folder:
+
+    | Mac (Terminal) | Windows (Git Bash) |
+    |---|---|
+    | `/usr/local/mysql/bin/mysql -u root -p < mangomusic_dbdump.sql` | `"/c/Program Files/MySQL/MySQL Server 8.4/bin/mysql.exe" -u root -p < mangomusic_dbdump.sql` |
+
+    Type your MySQL password when it asks (nothing shows while you type). No output means it worked.
+- [ ] **The password.** The workshop says to type your password into `application.properties`. **Don't.** In `config/DatabaseConfig.java`, change one line:
+  ```java
+  dataSource.setPassword(props.getProperty("db.password"));
+  ```
+  to:
+  ```java
+  dataSource.setPassword(System.getenv("DB_PASSWORD"));
+  ```
+  Then set `DB_PASSWORD` in `Main`'s run configuration ([how](/handouts/database-passwords#set-the-variable-in-intellij)).
+- [ ] Run **`Main`**. The home menu appears. Click through the menus once.
+- [ ] Put it on GitHub before you change anything else: **Git → GitHub → Share Project on GitHub** (public), first commit `Add MangoMusic starter`. Link it on the class GitHub sheet.
+
+**Check:** the app starts at the home menu, with no connection error.
+
+## How to work a bug (p. 4)
+
+1. **Read the whole ticket** first.
+2. **Make the bug happen**: use the menu the ticket names, and see it break.
+3. **Find the class and method** the ticket names.
+4. **Read the error message.** A `SQLException` usually says exactly what's wrong.
+5. **Compare the Java with the real tables** in Workbench: column names, types.
+6. **Fix it**, then **make the bug happen again**: it shouldn't.
+7. **Commit**, one commit per bug: `Fix artist albums column name`.
+
+## The three required bugs: where to look
+
+These point you in a direction. The fix is yours.
+
+**Bug #2, View Artist Albums** (`AlbumDao.getAlbumsByArtist()`). Read the exception's message: which column can't it find? Now look at the `SELECT`: what name does that column have **there**? (Hint: look for `as`.)
+
+**Bug #5, Find Albums by Genre** (`AlbumDao.getAlbumsByGenre()`). Find the `+` that glues the user's text into the SQL. You fixed exactly this in Wednesday's [SafeSearchDemo](https://github.com/craigmckeachie/java-academy-demos/blob/main/src/main/java/com/pluralsight/workbook7a/preparedstatements/solutions/SafeSearchDemo.java): a `?`, a `PreparedStatement`, and a setter. Test it: a normal genre like `rock` or `jazz` works, and `rock' OR '1'='1` finds nothing.
+
+**Bug #3, User Search** (`UserDao.searchUsers()`). Count the `?`s in the SQL. Then read each `setString` line carefully: which `?` does each one fill?
+
+## Stuck?
+
+| What you see | Fix |
+|---|---|
+| `Access denied ... (using password: NO)` | `DB_PASSWORD` isn't set in **`Main`**'s run configuration, or `DatabaseConfig` still reads `db.password`. |
+| `Unknown database 'mangomusic'` | The database script didn't finish. Run it again (or use the command line above). |
+| Maven errors, red imports everywhere | Wait for Maven to finish, then click the Maven reload icon. |
+| The dump takes forever in Workbench | Use the command line above. |
+| Something else | Screenshot the whole window and post it in the class chat, or bring it to the [Help Desk](/handouts/help-desk). |

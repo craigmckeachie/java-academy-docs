@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1430 560" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1430" height="560" rx="12" fill="#ffffff"/>
+<path d="M250 89.0 C 280.0 89.0, 280.0 221.0, 310 221.0" fill="none" stroke="#6b7280" stroke-width="2.5"/>
+<text x="260" y="83.0" font-size="14" font-weight="bold" fill="#1d4ed8" text-anchor="start">1</text>
+<text x="300" y="215.0" font-size="14" font-weight="bold" fill="#c2410c" text-anchor="end">many</text>
+<path d="M250 379.0 C 280.0 379.0, 280.0 247.0, 310 247.0" fill="none" stroke="#6b7280" stroke-width="2.5"/>
+<text x="260" y="373.0" font-size="14" font-weight="bold" fill="#1d4ed8" text-anchor="start">1</text>
+<text x="300" y="241.0" font-size="14" font-weight="bold" fill="#c2410c" text-anchor="end">many</text>
+<path d="M540 169.0 C 570.0 169.0, 570.0 235.0, 600 235.0" fill="none" stroke="#6b7280" stroke-width="2.5"/>
+<text x="550" y="163.0" font-size="14" font-weight="bold" fill="#1d4ed8" text-anchor="start">1</text>
+<text x="590" y="229.0" font-size="14" font-weight="bold" fill="#c2410c" text-anchor="end">many</text>
+<path d="M890 169.0 C 860.0 169.0, 860.0 209.0, 830 209.0" fill="none" stroke="#6b7280" stroke-width="2.5"/>
+<text x="880" y="163.0" font-size="14" font-weight="bold" fill="#1d4ed8" text-anchor="end">1</text>
+<text x="840" y="203.0" font-size="14" font-weight="bold" fill="#c2410c" text-anchor="start">many</text>
+<path d="M1180 69.0 C 1150.0 69.0, 1150.0 195.0, 1120 195.0" fill="none" stroke="#6b7280" stroke-width="2.5"/>
+<text x="1170" y="63.0" font-size="14" font-weight="bold" fill="#1d4ed8" text-anchor="end">1</text>
+<text x="1130" y="189.0" font-size="14" font-weight="bold" fill="#c2410c" text-anchor="start">many</text>
+<path d="M1180 279.0 C 1150.0 279.0, 1150.0 221.0, 1120 221.0" fill="none" stroke="#6b7280" stroke-width="2.5"/>
+<text x="1170" y="273.0" font-size="14" font-weight="bold" fill="#1d4ed8" text-anchor="end">1</text>
+<text x="1130" y="215.0" font-size="14" font-weight="bold" fill="#c2410c" text-anchor="start">many</text>
+<path d="M1180 459.0 C 1150.0 459.0, 1150.0 247.0, 1120 247.0" fill="none" stroke="#6b7280" stroke-width="2.5"/>
+<text x="1170" y="453.0" font-size="14" font-weight="bold" fill="#1d4ed8" text-anchor="end">1</text>
+<text x="1130" y="241.0" font-size="14" font-weight="bold" fill="#c2410c" text-anchor="start">many</text>
+<rect x="20" y="40" width="230" height="120" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<path d="M20 76h230" stroke="#475569" stroke-width="2"/>
+<rect x="21" y="41" width="228" height="34" rx="7" fill="#e2e8f0"/>
+<text x="135.0" y="64" font-size="17" font-weight="bold" fill="#1f2937" text-anchor="middle">Categories</text>
+<text x="32" y="94" font-size="15" font-weight="bold" fill="#1d4ed8">CategoryID</text>
+<text x="238" y="94" font-size="12" font-weight="bold" fill="#1d4ed8" text-anchor="end">PK</text>
+<text x="32" y="120" font-size="15" font-weight="normal" fill="#1f2937">CategoryName</text>
+<text x="32" y="146" font-size="15" font-weight="normal" fill="#1f2937">Description</text>
+<rect x="20" y="330" width="230" height="172" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<path d="M20 366h230" stroke="#475569" stroke-width="2"/>
+<rect x="21" y="331" width="228" height="34" rx="7" fill="#e2e8f0"/>
+<text x="135.0" y="354" font-size="17" font-weight="bold" fill="#1f2937" text-anchor="middle">Suppliers</text>
+<text x="32" y="384" font-size="15" font-weight="bold" fill="#1d4ed8">SupplierID</text>
+<text x="238" y="384" font-size="12" font-weight="bold" fill="#1d4ed8" text-anchor="end">PK</text>
+<text x="32" y="410" font-size="15" font-weight="normal" fill="#1f2937">CompanyName</text>
+<text x="32" y="436" font-size="15" font-weight="normal" fill="#1f2937">ContactName</text>
+<text x="32" y="462" font-size="15" font-weight="normal" fill="#1f2937">City</text>
+<text x="32" y="488" font-size="15" font-weight="normal" fill="#1f2937">Country</text>
+<rect x="310" y="120" width="230" height="250" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<path d="M310 156h230" stroke="#475569" stroke-width="2"/>
+<rect x="311" y="121" width="228" height="34" rx="7" fill="#e2e8f0"/>
+<text x="425.0" y="144" font-size="17" font-weight="bold" fill="#1f2937" text-anchor="middle">Products</text>
+<text x="322" y="174" font-size="15" font-weight="bold" fill="#1d4ed8">ProductID</text>
+<text x="528" y="174" font-size="12" font-weight="bold" fill="#1d4ed8" text-anchor="end">PK</text>
+<text x="322" y="200" font-size="15" font-weight="normal" fill="#1f2937">ProductName</text>
+<text x="322" y="226" font-size="15" font-weight="bold" fill="#c2410c">CategoryID</text>
+<text x="528" y="226" font-size="12" font-weight="bold" fill="#c2410c" text-anchor="end">FK</text>
+<text x="322" y="252" font-size="15" font-weight="bold" fill="#c2410c">SupplierID</text>
+<text x="528" y="252" font-size="12" font-weight="bold" fill="#c2410c" text-anchor="end">FK</text>
+<text x="322" y="278" font-size="15" font-weight="normal" fill="#1f2937">UnitPrice</text>
+<text x="322" y="304" font-size="15" font-weight="normal" fill="#1f2937">UnitsInStock</text>
+<text x="322" y="330" font-size="15" font-weight="normal" fill="#1f2937">UnitsOnOrder</text>
+<text x="322" y="356" font-size="15" font-weight="normal" fill="#1f2937">Discontinued</text>
+<rect x="600" y="160" width="230" height="172" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<path d="M600 196h230" stroke="#475569" stroke-width="2"/>
+<rect x="601" y="161" width="228" height="34" rx="7" fill="#e2e8f0"/>
+<text x="715.0" y="184" font-size="17" font-weight="bold" fill="#1f2937" text-anchor="middle">Order Details</text>
+<text x="612" y="214" font-size="15" font-weight="bold" fill="#1d4ed8">OrderID</text>
+<text x="818" y="214" font-size="12" font-weight="bold" fill="#1d4ed8" text-anchor="end">PK FK</text>
+<text x="612" y="240" font-size="15" font-weight="bold" fill="#1d4ed8">ProductID</text>
+<text x="818" y="240" font-size="12" font-weight="bold" fill="#1d4ed8" text-anchor="end">PK FK</text>
+<text x="612" y="266" font-size="15" font-weight="normal" fill="#1f2937">UnitPrice</text>
+<text x="612" y="292" font-size="15" font-weight="normal" fill="#1f2937">Quantity</text>
+<text x="612" y="318" font-size="15" font-weight="normal" fill="#1f2937">Discount</text>
+<rect x="890" y="120" width="230" height="276" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<path d="M890 156h230" stroke="#475569" stroke-width="2"/>
+<rect x="891" y="121" width="228" height="34" rx="7" fill="#e2e8f0"/>
+<text x="1005.0" y="144" font-size="17" font-weight="bold" fill="#1f2937" text-anchor="middle">Orders</text>
+<text x="902" y="174" font-size="15" font-weight="bold" fill="#1d4ed8">OrderID</text>
+<text x="1108" y="174" font-size="12" font-weight="bold" fill="#1d4ed8" text-anchor="end">PK</text>
+<text x="902" y="200" font-size="15" font-weight="bold" fill="#c2410c">CustomerID</text>
+<text x="1108" y="200" font-size="12" font-weight="bold" fill="#c2410c" text-anchor="end">FK</text>
+<text x="902" y="226" font-size="15" font-weight="bold" fill="#c2410c">EmployeeID</text>
+<text x="1108" y="226" font-size="12" font-weight="bold" fill="#c2410c" text-anchor="end">FK</text>
+<text x="902" y="252" font-size="15" font-weight="bold" fill="#c2410c">ShipVia</text>
+<text x="1108" y="252" font-size="12" font-weight="bold" fill="#c2410c" text-anchor="end">FK</text>
+<text x="902" y="278" font-size="15" font-weight="normal" fill="#1f2937">OrderDate</text>
+<text x="902" y="304" font-size="15" font-weight="normal" fill="#1f2937">ShippedDate</text>
+<text x="902" y="330" font-size="15" font-weight="normal" fill="#1f2937">ShipName</text>
+<text x="902" y="356" font-size="15" font-weight="normal" fill="#1f2937">ShipAddress</text>
+<text x="902" y="382" font-size="15" font-weight="normal" fill="#1f2937">ShipCountry</text>
+<rect x="1180" y="20" width="230" height="198" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<path d="M1180 56h230" stroke="#475569" stroke-width="2"/>
+<rect x="1181" y="21" width="228" height="34" rx="7" fill="#e2e8f0"/>
+<text x="1295.0" y="44" font-size="17" font-weight="bold" fill="#1f2937" text-anchor="middle">Customers</text>
+<text x="1192" y="74" font-size="15" font-weight="bold" fill="#1d4ed8">CustomerID</text>
+<text x="1398" y="74" font-size="12" font-weight="bold" fill="#1d4ed8" text-anchor="end">PK</text>
+<text x="1192" y="100" font-size="15" font-weight="normal" fill="#1f2937">CompanyName</text>
+<text x="1192" y="126" font-size="15" font-weight="normal" fill="#1f2937">ContactName</text>
+<text x="1192" y="152" font-size="15" font-weight="normal" fill="#1f2937">City</text>
+<text x="1192" y="178" font-size="15" font-weight="normal" fill="#1f2937">Country</text>
+<text x="1192" y="204" font-size="15" font-weight="normal" fill="#1f2937">Phone</text>
+<rect x="1180" y="230" width="230" height="172" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<path d="M1180 266h230" stroke="#475569" stroke-width="2"/>
+<rect x="1181" y="231" width="228" height="34" rx="7" fill="#e2e8f0"/>
+<text x="1295.0" y="254" font-size="17" font-weight="bold" fill="#1f2937" text-anchor="middle">Employees</text>
+<text x="1192" y="284" font-size="15" font-weight="bold" fill="#1d4ed8">EmployeeID</text>
+<text x="1398" y="284" font-size="12" font-weight="bold" fill="#1d4ed8" text-anchor="end">PK</text>
+<text x="1192" y="310" font-size="15" font-weight="normal" fill="#1f2937">FirstName</text>
+<text x="1192" y="336" font-size="15" font-weight="normal" fill="#1f2937">LastName</text>
+<text x="1192" y="362" font-size="15" font-weight="normal" fill="#1f2937">Title</text>
+<text x="1192" y="388" font-size="15" font-weight="normal" fill="#1f2937">Salary</text>
+<rect x="1180" y="410" width="230" height="120" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<path d="M1180 446h230" stroke="#475569" stroke-width="2"/>
+<rect x="1181" y="411" width="228" height="34" rx="7" fill="#e2e8f0"/>
+<text x="1295.0" y="434" font-size="17" font-weight="bold" fill="#1f2937" text-anchor="middle">Shippers</text>
+<text x="1192" y="464" font-size="15" font-weight="bold" fill="#1d4ed8">ShipperID</text>
+<text x="1398" y="464" font-size="12" font-weight="bold" fill="#1d4ed8" text-anchor="end">PK</text>
+<text x="1192" y="490" font-size="15" font-weight="normal" fill="#1f2937">CompanyName</text>
+<text x="1192" y="516" font-size="15" font-weight="normal" fill="#1f2937">Phone</text>
+<text x="310" y="470" font-size="15" fill="#1f2937"><tspan font-weight="bold" fill="#1d4ed8">PK</tspan> primary key: one row's ID.   <tspan font-weight="bold" fill="#c2410c">FK</tspan> foreign key: points to another table's PK.</text>
+<text x="310" y="496" font-size="15" fill="#1f2937">One category has <tspan font-weight="bold">many</tspan> products; each product has <tspan font-weight="bold">1</tspan> category.</text>
+<text x="310" y="522" font-size="15" fill="#1f2937">Orders.ShipVia points to Shippers.ShipperID (the names don't match). Order Details needs `backticks`.</text>
+</svg>
