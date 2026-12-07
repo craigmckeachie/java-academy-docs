@@ -243,6 +243,7 @@ Two things to watch for:
 | A script stops part way | Read the first error in Output. Then run the whole script again: it starts over cleanly. |
 | Workbench froze (the spinning wheel, nothing responds) | You probably opened `Northwind.MySQL8.sql` in a tab. Force-quit Workbench and load Northwind from the command line (section 2). |
 | `command not found` or `No such file or directory` from `mysql` | Run `ls`: the `.sql` file must be in your current folder. Copy the command exactly, quotes included. |
+| Windows: `mysql.exe: No such file or directory`, or a strange error from the command | The `*` in the command didn't find exactly one MySQL folder. List what's there: `ls "/c/Program Files/MySQL/"`. Then put the exact folder name in place of `MySQL Server *`, for example `"/c/Program Files/MySQL/MySQL Server 26.10/bin/mysql.exe"`. Two `MySQL Server` folders? Use the newest. None? Search File Explorer for `mysql.exe`. |
 | `Access denied for user 'root'` | Wrong password. It wants your **MySQL** root password (the one Workbench uses), not your computer's. Run the command again. |
 | Several results came back, not one | You pressed **Cmd+Enter** (Run Script). Use **Cmd+Shift+Enter** (section 4). |
 | `Duplicate entry` after running a change file | Same thing: the whole file ran again. Run the Northwind script to start over. |
