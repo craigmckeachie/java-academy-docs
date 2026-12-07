@@ -8,7 +8,7 @@ section: Daily Checklists
 
 **This week:** **SQL**, the language for asking a database questions (Workbook 7a). Monday to Wednesday morning you write queries; Wednesday afternoon you run them from Java; Thursday afternoon is a short debugging workshop. Friday starts Spring Boot.
 
-**Today:** what a database is, then you install two practice databases **together with your instructor**, look around one of them in groups, learn a few command-line basics, and write your first queries.
+**Today:** what a database is, then you install two practice databases **together with your instructor**, look around one of them in groups, write your first queries, and end with a few command-line basics.
 
 Check items off as you go. **"Done" = it works, it's committed, it's pushed to GitHub, and its link is on the class GitHub sheet.**
 
@@ -39,24 +39,19 @@ We do this step by step, together. Follow along with the [MySQL Workbench](/java
 > [!IMPORTANT] Run one query at a time
 > Click **inside** the query and press **Cmd+Shift+Enter** / **Ctrl+Shift+Enter** (**Run Current Statement**). Plain **Cmd+Enter** / **Ctrl+Enter** runs **every** query in the tab. The workbook says the opposite: it's for an older Workbench.
 
-## Late morning: the Workbench tour, then Northwind in groups (Workbook 7a §1-2, 50 min)
+## Late morning: the Workbench tour (Workbook 7a §1-2, 25 min)
 
 **Instructor demo: Working with Workbench.** Watch first. Afterwards, pp. 15–24 show the same steps (your Workbench 26 looks different from the pictures: the [MySQL Workbench](/java-academy-docs/handouts/mysql-workbench){target="_blank"} page has the new buttons).
 
-- [ ] In your breakout group: **Northwind Traders, Exercise 1** (p. 25). Answer the questions by **looking**, not with SQL: expand tables under **SCHEMAS**, and right-click a table to see its rows (or run `SELECT * FROM products;`). Everyone looks in their own Workbench; one person writes the answers on paper or in a text file. **Nothing to turn in.** Be ready to share an answer after lunch, especially question 10.
+## After lunch: Northwind in groups (20 min)
 
-## After lunch: the command line (40 min)
+- [ ] In your breakout group: **Northwind Traders, Exercise 1** (p. 25), 15 minutes. Answer the questions by **looking**, not with SQL: expand tables under **SCHEMAS**, and right-click a table to see its rows (or run `SELECT * FROM products;`). Everyone looks in their own Workbench; one person writes the answers on paper or in a text file. **Nothing to turn in.** Be ready to share an answer when we come back, especially question 10.
 
-**Instructor demo: the command line** (short), then the **[Command Line exercise](/java-academy-docs/handouts/command-line-exercise){target="_blank"}**: moving around, and making, copying, renaming and deleting files. No Git today.
-
-- [ ] Steps 1–5 of the exercise
-- [ ] Step 6: make your **`workbook-7/sql-exercises`** folder
-
-## Afternoon: your first queries (Workbook 7a §2-1, 2 hours 10 min)
+## Afternoon: your first queries (Workbook 7a §2-1, 1 hour 45 min)
 
 **Instructor demo: SELECT.** Watch first; the finished code is [select-demo.sql](https://github.com/craigmckeachie/java-academy-demos/blob/main/sql/workbook7a/select/solutions/select-demo.sql){target="_blank"}. Then read pp. 28–38.
 
-- [ ] Set up your repo: [SQL Exercises Repo](/java-academy-docs/handouts/sql-exercises-repo){target="_blank"}, **Part 1**. Your first file is `basic-queries.sql`, with `USE northwind;` at the top.
+- [ ] Set up your repo: [SQL Exercises Repo](/java-academy-docs/handouts/sql-exercises-repo){target="_blank"}, **Part 1**. You make the `workbook-7/sql-exercises` folder while saving your first file, `basic-queries.sql`, with `USE northwind;` at the top.
 - [ ] **Basic Queries, questions 1–7** (p. 50), one comment above each. Questions that ask "what is the name..." can be answered in a comment.
 - [ ] Commit and push in **IntelliJ** after every couple of questions (Workbench saves, IntelliJ commits)
 - [ ] The repo link is on the class GitHub sheet
@@ -66,6 +61,13 @@ We do this step by step, together. Follow along with the [MySQL Workbench](/java
 
 > [!TIP] Remember
 > `SELECT` the columns, `FROM` the table, `WHERE` to filter, `ORDER BY` to sort (`DESC` for biggest first). Text goes in **single quotes**: `WHERE CategoryName = 'Seafood'`. End each query with `;`.
+
+## End of the day: the command line (40 min)
+
+**Instructor demo: the command line** (short), then the **[Command Line exercise](/java-academy-docs/handouts/command-line-exercise){target="_blank"}**: moving around, and making, copying, renaming and deleting files. No Git today.
+
+- [ ] Steps 1–5 of the exercise
+- [ ] Step 6: find your **`sql-exercises`** folder from the command line
 
 ## Finished early?
 

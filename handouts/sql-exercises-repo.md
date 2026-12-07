@@ -25,16 +25,19 @@ It isn't a Java project, so the setup is a little different. **Part 1** (Monday)
 
 ## Part 1: Set up the repo (Monday, about 10 minutes)
 
-You need the `workbook-7/sql-exercises` folder from the [Command Line exercise](/handouts/command-line-exercise), Step 6.
-
-### Save your first file from Workbench
+### Save your first file from Workbench, in a new folder
 
 - [ ] In Workbench, open a new query tab, and type the top of your first file:
   ```sql
   -- Basic Queries (Workbook 7a, p. 50)
   USE northwind;
   ```
-- [ ] **Cmd+S** / **Ctrl+S**: go to your `sql-exercises` folder, and name it **`basic-queries.sql`**.
+- [ ] **Cmd+S** / **Ctrl+S**. In the Save window, go to your `pluralsight` class folder.
+- [ ] No `workbook-7` folder yet? Click **New Folder**, name it `workbook-7`, and open it.
+- [ ] Click **New Folder** again, name it **`sql-exercises`**, and open it.
+- [ ] Name the file **`basic-queries.sql`** and click **Save**.
+
+**Check:** the file is in `pluralsight/workbook-7/sql-exercises`.
 
 From now on, **Cmd+S** / **Ctrl+S** saves it again (the dot on the tab means unsaved changes). Each new exercise is a new tab, saved as its own file in the same folder. ([How to lay out a file](/handouts/mysql-workbench#_8-save-your-queries).)
 

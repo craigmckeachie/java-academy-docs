@@ -10,7 +10,7 @@ group: Week 9
 
 The **command line** is a window where you type commands instead of clicking. Developers use it every day, and on Tuesday you'll use it to commit your SQL work with Git. Today is only about **moving around and working with files and folders**. No Git yet.
 
-**Time:** about 30 minutes. Check off each step as you go. **Next:** the [SQL Exercises Repo](/handouts/sql-exercises-repo), using the folder you make at the end.
+**Time:** about 30 minutes. Check off each step as you go. At the end you find the `sql-exercises` folder you made this afternoon, from the command line.
 
 ## Open the command line
 
@@ -93,17 +93,16 @@ Nachos aren't a dessert. Move them back up one folder:
 > [!WARNING] Be careful with `rm`
 > The command line doesn't ask "Are you sure?" and has no undo. Check `pwd` and the file name before you press **Enter**. You won't need to delete folders that have files in them this week.
 
-## Step 6: Make your SQL folder
+## Step 6: Find your SQL folder
 
-This is the folder for this week's SQL exercises.
+This afternoon you made `sql-exercises` in Workbench's Save window. Tomorrow you commit it from here, so find it now.
 
 - [ ] Go back to your class folder: `cd ..`, then `pwd` (it ends in `/pluralsight`)
-- [ ] `mkdir workbook-7` (skip this if you already have it)
-- [ ] `cd workbook-7`
-- [ ] `mkdir sql-exercises`
+- [ ] `cd workbook-7`, then `ls`: you see `sql-exercises`
 - [ ] `cd sql-exercises`, then `pwd`
+- [ ] `ls`: you see `basic-queries.sql` and `README.md`
 
-**Check:** `pwd` ends in `/pluralsight/workbook-7/sql-exercises`. Next: the [SQL Exercises Repo](/handouts/sql-exercises-repo), Part 1.
+**Check:** `pwd` ends in `/pluralsight/workbook-7/sql-exercises`. No folder? Ask for help: it's where tomorrow starts.
 
 ## Finished early?
 
