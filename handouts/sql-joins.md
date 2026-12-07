@@ -9,7 +9,7 @@ order: 3
 
 A **join** puts rows from two tables side by side, matching them on a key. This page shows what each kind of join gives back, with two tiny tables whose rows all fit on the screen.
 
-The examples run on the `join_demo` database: run [join-demo-setup.sql](https://github.com/craigmckeachie/java-academy-demos/blob/main/sql/workbook7a/joins/join-demo-setup.sql) once to make it (the whole file, plain lightning bolt).
+The examples run on the `join_demo` database: run [join-demo-setup.sql](https://github.com/craigmckeachie/java-academy-demos/blob/main/sql/workbook7a/joins/join-demo-setup.sql) once to make it (the whole file: the blue **⚡ Run** button).
 
 ## 1. Two tables
 

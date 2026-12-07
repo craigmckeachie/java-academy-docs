@@ -71,7 +71,7 @@ A We Do: [SQL Exercises Repo](/java-academy-docs/handouts/sql-exercises-repo){ta
 
 - **[Help Desk](/java-academy-docs/handouts/help-desk){target="_blank"}:** today's helper is in the Help Desk breakout room for the first 15–20 minutes of each breakout. Share your screen; you do the typing.
 - **Your instructor** is always available. Ask early!
-- **Too many rows or error 1064?** Part of the query was highlighted. Click inside it and press **Cmd+Enter** / **Ctrl+Enter**.
+- **Several results came back, not one?** **Cmd+Enter** runs the whole tab. Click inside the query and press **Cmd+Shift+Enter** / **Ctrl+Shift+Enter**.
 - **`Invalid use of group function`?** An aggregate in `WHERE`. Use `HAVING` for conditions on `COUNT(...)`, `SUM(...)` and so on.
 - **`isn't in GROUP BY`?** Every column in the `SELECT` must be in the `GROUP BY` or inside an aggregate.
 - **`... is ambiguous`?** The column is in both joined tables: write `table.column`.

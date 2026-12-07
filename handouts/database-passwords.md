@@ -13,7 +13,7 @@ Your repositories are **public**. Anything you commit, anyone can read, and it s
 
 ## Rule 1: use the course password for MySQL
 
-Your MySQL password is the course one from the install guide: **`yearup26`**. Never use a password you use anywhere else (email, bank, school).
+Your MySQL password is the course one from the install guide (ask your instructor if you've forgotten it). Never use a password you use anywhere else (email, bank, school).
 
 > [!NOTE] Why this matters most
 > MySQL runs on your own computer, and nobody on the internet can reach it. So if the course password ever ends up on GitHub by mistake, it can't hurt you. A personal password can.
@@ -74,14 +74,15 @@ Do this once for each program you run (each run configuration has its own variab
 3. Find **Environment variables**. If you don't see it, click **Modify options → Environment variables**.
 4. Type:
    ```
-   DB_PASSWORD=yearup26
+   DB_PASSWORD=your-mysql-password
    ```
+   Put your real MySQL password after the `=`.
 5. Leave **Store as project file** unticked. Ticking it saves the configuration, password included, into your project, where it would get committed.
 6. Click **OK**, and run the program again.
 
 ## Before you push
 
-Search your whole project for the password: **Edit → Find → Find in Files** (**Cmd+Shift+F** / **Ctrl+Shift+F**), type `yearup26`. You should get **no results**.
+Search your whole project for the password: **Edit → Find → Find in Files** (**Cmd+Shift+F** / **Ctrl+Shift+F**), type your MySQL password. You should get **no results**.
 
 ## Stuck?
 

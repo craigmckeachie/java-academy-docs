@@ -31,18 +31,19 @@ To review later: [Database Words](/java-academy-docs/handouts/database-terms){ta
 We do this step by step, together. Follow along with the [MySQL Workbench](/java-academy-docs/handouts/mysql-workbench){target="_blank"} page, section 2.
 
 - [ ] Download `sakila-db.zip` and `Northwind.MySQL8.sql.zip` from the Week 9 materials in Brightspace, and unzip them
-- [ ] Run `sakila-schema.sql`, then `sakila-data.sql`, then `Northwind.MySQL8.sql`: nothing selected, the **plain lightning bolt**
-- [ ] **Refresh All**: `sakila` and `northwind` are in the Navigator
-- [ ] Read [section 3](/java-academy-docs/handouts/mysql-workbench#_3-two-ways-to-run-sql){target="_blank"} (the two run buttons) and [section 4](/java-academy-docs/handouts/mysql-workbench#_4-the-common-mix-up-running-part-of-a-query){target="_blank"} (running part of a query)
+- [ ] Run `sakila-schema.sql`, then `sakila-data.sql`, in Workbench: **+ → Open Script…**, then the blue **⚡ Run** button
+- [ ] Load `Northwind.MySQL8.sql` **from the command line**, not Workbench (it freezes Workbench): [section 2](/java-academy-docs/handouts/mysql-workbench#run-the-northwind-script-from-the-command-line){target="_blank"}
+- [ ] Hover over **SCHEMAS** and click its refresh icon: `sakila` and `northwind` are in the list
+- [ ] Read [section 3](/java-academy-docs/handouts/mysql-workbench#_3-two-ways-to-run-sql){target="_blank"} (the two ways to run) and [section 4](/java-academy-docs/handouts/mysql-workbench#_4-the-common-mix-up-running-the-whole-file){target="_blank"} (running the whole file by mistake)
 
 > [!IMPORTANT] Run one query at a time
-> Click **inside** the query, so nothing is highlighted, and press **Cmd+Enter** / **Ctrl+Enter** (the lightning bolt with the cursor). With text highlighted, Workbench runs **only the highlighted part**.
+> Click **inside** the query and press **Cmd+Shift+Enter** / **Ctrl+Shift+Enter** (**Run Current Statement**). Plain **Cmd+Enter** / **Ctrl+Enter** runs **every** query in the tab. The workbook says the opposite: it's for an older Workbench.
 
 ## Late morning: the Workbench tour, then Northwind in groups (Workbook 7a §1-2, 50 min)
 
-**Instructor demo: Working with Workbench.** Watch first. Afterwards, pp. 15–24 show the same steps (your Workbench may look a little different from the pictures).
+**Instructor demo: Working with Workbench.** Watch first. Afterwards, pp. 15–24 show the same steps (your Workbench 26 looks different from the pictures: the [MySQL Workbench](/java-academy-docs/handouts/mysql-workbench){target="_blank"} page has the new buttons).
 
-- [ ] In your breakout group: **Northwind Traders, Exercise 1** (p. 25). Answer the questions by **looking**, not with SQL: the Navigator, **Select Rows**, and clicking a column heading to sort. Everyone looks in their own Workbench; one person writes the answers on paper or in a text file. **Nothing to turn in.** Be ready to share an answer after lunch, especially question 10.
+- [ ] In your breakout group: **Northwind Traders, Exercise 1** (p. 25). Answer the questions by **looking**, not with SQL: expand tables under **SCHEMAS**, and right-click a table to see its rows (or run `SELECT * FROM products;`). Everyone looks in their own Workbench; one person writes the answers on paper or in a text file. **Nothing to turn in.** Be ready to share an answer after lunch, especially question 10.
 
 ## After lunch: the command line (40 min)
 
@@ -76,10 +77,11 @@ We do this step by step, together. Follow along with the [MySQL Workbench](/java
 
 - **[Help Desk](/java-academy-docs/handouts/help-desk){target="_blank"}:** today's helper is in the Help Desk breakout room for the first 15–20 minutes of each breakout. Share your screen; you do the typing.
 - **Your instructor** is always available. Ask early!
+- **Workbench froze?** You probably opened Northwind in a tab. Force-quit it and load Northwind from the command line.
 - **A script failed, or `sakila`/`northwind` isn't there?** [MySQL Workbench: Stuck?](/java-academy-docs/handouts/mysql-workbench#stuck){target="_blank"}
-- **`Error Code: 1046. No database selected`?** Put `USE northwind;` at the top and run it, or double-click `northwind` in the Navigator.
-- **Your query gives too many rows, or error 1064?** Was part of it highlighted? Click inside it, so nothing's selected, and use **Cmd+Enter** / **Ctrl+Enter**.
-- **`Unknown column`?** Check the spelling in the Navigator: Northwind's columns are like `ProductName`, `UnitPrice`, `UnitsInStock`.
+- **`Error Code: 1046. No database selected`?** Put `USE northwind;` at the top and run it, or right-click `northwind` under SCHEMAS → **Set as current database schema**.
+- **Several results came back, not one?** You pressed **Cmd+Enter**, which runs the whole tab. Click inside the query and press **Cmd+Shift+Enter** / **Ctrl+Shift+Enter**.
+- **`Unknown column`?** Check the spelling under SCHEMAS: Northwind's columns are like `ProductName`, `UnitPrice`, `UnitsInStock`.
 - **The command line says `No such file or directory`?** Run `pwd` and `ls`: you're probably in a different folder than you think.
 
 ## End of day

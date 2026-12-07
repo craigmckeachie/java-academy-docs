@@ -34,9 +34,9 @@ You need the `workbook-7/sql-exercises` folder from the [Command Line exercise](
   -- Basic Queries (Workbook 7a, p. 50)
   USE northwind;
   ```
-- [ ] **File → Save Script As…**, go to your `sql-exercises` folder, and name it **`basic-queries.sql`**.
+- [ ] **Cmd+S** / **Ctrl+S**: go to your `sql-exercises` folder, and name it **`basic-queries.sql`**.
 
-From now on, **Cmd+S** / **Ctrl+S** saves it again. Each new exercise is a new tab, saved as its own file in the same folder. ([How to lay out a file](/handouts/mysql-workbench#_8-save-your-queries).)
+From now on, **Cmd+S** / **Ctrl+S** saves it again (the dot on the tab means unsaved changes). Each new exercise is a new tab, saved as its own file in the same folder. ([How to lay out a file](/handouts/mysql-workbench#_8-save-your-queries).)
 
 ### Open the folder in IntelliJ, and put it on GitHub
 

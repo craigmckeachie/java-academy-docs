@@ -13,7 +13,7 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 ## First thing (5 min)
 
 - [ ] `basic-queries.sql`, `aggregates-and-grouping.sql` and `joins.sql` (Q1–3) are pushed with Git commands
-- [ ] `join_demo` is in your Navigator (you ran `join-demo-setup.sql` yesterday). If not, run [join-demo-setup.sql](https://github.com/craigmckeachie/java-academy-demos/blob/main/sql/workbook7a/joins/join-demo-setup.sql){target="_blank"} now.
+- [ ] `join_demo` is under SCHEMAS (you ran `join-demo-setup.sql` yesterday). If not, run [join-demo-setup.sql](https://github.com/craigmckeachie/java-academy-demos/blob/main/sql/workbook7a/joins/join-demo-setup.sql){target="_blank"} now.
 
 ## Morning: three tables and outer joins (Workbook 7a §4-1, 2 hours)
 
@@ -37,7 +37,7 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 - [ ] New file **`insert-update-delete.sql`**: **Insert, Update and Delete Exercise 2** (p. 93), on Northwind
 - [ ] After adding your supplier, `SELECT` it to find its new `SupplierID`, and use that ID in your `WHERE`s
 - [ ] Commit and push with Git commands
-- [ ] Northwind looks wrong afterwards? Run `Northwind.MySQL8.sql` again: it starts the database over ([MySQL Workbench §2](/java-academy-docs/handouts/mysql-workbench#_2-create-the-sakila-and-northwind-databases){target="_blank"})
+- [ ] Northwind looks wrong afterwards? Run `Northwind.MySQL8.sql` again from the command line: it starts the database over ([how](/java-academy-docs/handouts/mysql-workbench#run-the-northwind-script-from-the-command-line){target="_blank"})
 
 > [!WARNING] UPDATE and DELETE need a WHERE
 > Without one, **every row** changes. Workbench's Safe Updates stops most of these (error 1175): add a `WHERE` that uses the ID. Want to try a change you can undo? [Try a change safely](/java-academy-docs/handouts/mysql-workbench#_9-try-a-change-safely-wednesday){target="_blank"}.
@@ -82,6 +82,7 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 - **`BasicDataSource` or `org.apache.commons` is red?** The dependency isn't in `pom.xml`, or Maven wasn't reloaded (the Maven icon, top right of the pom).
 - **`Unknown database 'northwind'`?** The URL's database name, or Northwind isn't installed: check Workbench.
 - **Part 4 crashes on `1 OR 1=1`?** `Integer.parseInt` throws a `NumberFormatException` on text that isn't a number. Catch it (Week 3's `try`/`catch`) and ask again.
+- **`Duplicate entry` (error 1062)?** You pressed **Cmd+Enter**, which ran every statement in the file again. Run one statement at a time with **Cmd+Shift+Enter** / **Ctrl+Shift+Enter**. Data looks wrong? Run `Northwind.MySQL8.sql` again, from the command line.
 - **Error 1175 (safe update mode)?** Your `UPDATE` or `DELETE` needs a `WHERE` on the ID.
 - **A join gives thousands of rows?** The `ON` is missing or joins the wrong columns. Check the [Northwind diagram](/java-academy-docs/handouts/mysql-workbench#the-northwind-tables){target="_blank"}.
 

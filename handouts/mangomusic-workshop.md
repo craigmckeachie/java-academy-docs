@@ -26,14 +26,13 @@ group: Week 9
 
 - [ ] Download **`mangomusic-cli-broken.zip`** from the Week 9 materials in Brightspace and unzip it into your `workbook-7` folder.
 - [ ] In IntelliJ: **File → Open…**, pick the **`mangomusic-cli-broken`** folder, and wait for Maven to finish.
-- [ ] **Create the database.** It comes as one big script: `db/mangomusic_dbdump.sql` (15 MB). Run it like the Northwind script: **File → Open SQL Script**, nothing selected, the **plain lightning bolt** ([how](/handouts/mysql-workbench#_2-create-the-sakila-and-northwind-databases)). It takes a few minutes. Then **Refresh All**: `mangomusic` appears.
-  - Workbench struggles with a file that big? Use the command line instead, from the `db` folder:
+- [ ] **Create the database from the command line**, the same way you loaded Northwind on Monday ([how](/handouts/mysql-workbench#run-the-northwind-script-from-the-command-line)). The script is `db/mangomusic_dbdump.sql` (15 MB), too big to open in Workbench. Open Terminal (Mac) or Git Bash (Windows), `cd` into the project's `db` folder, and run:
 
     | Mac (Terminal) | Windows (Git Bash) |
     |---|---|
-    | `/usr/local/mysql/bin/mysql -u root -p < mangomusic_dbdump.sql` | `"/c/Program Files/MySQL/MySQL Server 8.4/bin/mysql.exe" -u root -p < mangomusic_dbdump.sql` |
+    | `/usr/local/mysql/bin/mysql -u root -p < mangomusic_dbdump.sql` | `"/c/Program Files/MySQL/MySQL Server "*/bin/mysql.exe -u root -p < mangomusic_dbdump.sql` |
 
-    Type your MySQL password when it asks (nothing shows while you type). No output means it worked.
+    When it asks for a password, type the **MySQL root password**: the one you made when you installed MySQL Server, **not** your computer's login password (nothing shows while you type). No output means it worked. Then in Workbench, click the refresh icon by **SCHEMAS**: `mangomusic` appears.
 - [ ] **The password.** The workshop says to type your password into `application.properties`. **Don't.** In `config/DatabaseConfig.java`, change one line:
   ```java
   dataSource.setPassword(props.getProperty("db.password"));
