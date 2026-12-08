@@ -43,11 +43,16 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 
 ## After lunch: Git commands (40 min)
 
-A We Do: [SQL Exercises Repo](/java-academy-docs/handouts/sql-exercises-repo){target="_blank"}, **Part 2**. You make `sql-exercises` a Git repo and put it on GitHub, all with commands.
+A We Do: [Git on the Command Line](/java-academy-docs/handouts/git-command-line-exercise){target="_blank"}. We go one step at a time: your instructor does a step, then you do it in your own `sql-exercises` folder. Red **Instructor only** boxes: just watch.
 
-- [ ] `git init -b main`, then `git status`, `git add` and `git commit -m "..."` for `basic-queries.sql` and `aggregates-and-grouping.sql`
+- [ ] First, one time: [Show the Staging Area](/java-academy-docs/handouts/intellij-staging-area){target="_blank"} in IntelliJ (**Settings → Version Control → Git → Enable staging area**)
+- [ ] **Windows:** IntelliJ's terminal uses [Git Bash](/java-academy-docs/handouts/intellij-terminal-git-bash){target="_blank"}, not PowerShell (**Settings → Tools → Terminal → Shell path**)
+- [ ] `sql-exercises` open in IntelliJ, with IntelliJ's terminal open
+- [ ] `git init`, then `ls -a` to see the `.git` folder (the repo itself; never delete it)
+- [ ] Stage and unstage a file in IntelliJ, and watch `git status` change
+- [ ] Two commits: `basic-queries.sql` in IntelliJ, then `aggregates-and-grouping.sql` with `git add` and `git commit -m "..."`
 - [ ] A new, empty `sql-exercises` repo on GitHub, then its three lines (`git remote add`, `git branch -M main`, `git push -u origin main`)
-- [ ] Your commit is on GitHub, and the repo link is on the class GitHub sheet
+- [ ] Both commits are on GitHub, and the repo link is on the class GitHub sheet
 - [ ] **From now on, commit `sql-exercises` with commands.** (Java projects stay in IntelliJ.)
 
 ## Afternoon: joins (Workbook 7a §4-1, 1 hour 25 min)
@@ -76,7 +81,7 @@ A We Do: [SQL Exercises Repo](/java-academy-docs/handouts/sql-exercises-repo){ta
 - **`Invalid use of group function`?** An aggregate in `WHERE`. Use `HAVING` for conditions on `COUNT(...)`, `SUM(...)` and so on.
 - **`isn't in GROUP BY`?** Every column in the `SELECT` must be in the `GROUP BY` or inside an aggregate.
 - **`... is ambiguous`?** The column is in both joined tables: write `table.column`.
-- **Git command trouble?** The [Stuck? table](/java-academy-docs/handouts/sql-exercises-repo#stuck){target="_blank"} on the repo page.
+- **Git command trouble?** The [Stuck? table](/java-academy-docs/handouts/git-command-line-exercise#stuck){target="_blank"} on the Git on the Command Line page.
 
 ## End of day
 

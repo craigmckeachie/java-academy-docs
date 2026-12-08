@@ -2,7 +2,7 @@
 publish: true
 title: "MangoMusic: 2-Hour Version"
 section: "Exercises & Workshops"
-order: 3
+order: 4
 group: Week 9
 ---
 
