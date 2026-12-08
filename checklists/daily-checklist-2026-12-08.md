@@ -21,7 +21,7 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 
 - [ ] **Basic Queries, questions 8–16** (p. 50), in `basic-queries.sql`
 - [ ] Q16 (Tokyo Traders): look up its `SupplierID` in `suppliers` first, then use that number in the products query
-- [ ] Commit and push in IntelliJ
+- [ ] Save in Workbench. Don't commit yet: after lunch you make the repo with Git commands
 
 > [!TIP] Remember
 > `BETWEEN 2000 AND 2500` includes both ends. `LIKE '%manager%'` finds "manager" anywhere (`%` = any characters). For NULL, write `IS NULL` or `IS NOT NULL`: `= NULL` never matches.
@@ -43,10 +43,11 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 
 ## After lunch: Git commands (40 min)
 
-A We Do: [SQL Exercises Repo](/java-academy-docs/handouts/sql-exercises-repo){target="_blank"}, **Part 2**.
+A We Do: [SQL Exercises Repo](/java-academy-docs/handouts/sql-exercises-repo){target="_blank"}, **Part 2**. You make `sql-exercises` a Git repo and put it on GitHub, all with commands.
 
-- [ ] `git status`, `git add`, `git commit -m "..."`, `git push` for `aggregates-and-grouping.sql`
-- [ ] The commit is on GitHub, and `git log --oneline` shows it
+- [ ] `git init -b main`, then `git status`, `git add` and `git commit -m "..."` for `basic-queries.sql` and `aggregates-and-grouping.sql`
+- [ ] A new, empty `sql-exercises` repo on GitHub, then its three lines (`git remote add`, `git branch -M main`, `git push -u origin main`)
+- [ ] Your commit is on GitHub, and the repo link is on the class GitHub sheet
 - [ ] **From now on, commit `sql-exercises` with commands.** (Java projects stay in IntelliJ.)
 
 ## Afternoon: joins (Workbook 7a §4-1, 1 hour 25 min)

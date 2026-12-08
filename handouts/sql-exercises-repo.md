@@ -12,20 +12,17 @@ This week's SQL exercises all go in **one repository**, `sql-exercises`, with **
 
 ```
 sql-exercises/
-├── README.md
 ├── basic-queries.sql
 ├── aggregates-and-grouping.sql
 ├── joins.sql
 └── insert-update-delete.sql
 ```
 
-The workbook suggests a file per question, or a repo per exercise uploaded on GitHub's website. We're doing one file per exercise in one repo: it's quicker, and you commit the way you always do.
+The workbook suggests a file per question, or a repo per exercise uploaded on GitHub's website. We're doing one file per exercise in one repo: it's quicker, and there's only one repo to commit.
 
-It isn't a Java project, so the setup is a little different. **Part 1** (Monday) uses Workbench and IntelliJ. **Part 2** (Tuesday) commits with Git commands on the command line.
+It isn't a Java project, so the setup is a little different. **Part 1** (Monday) saves your files from Workbench. **Part 2** (Tuesday) makes the folder a Git repo and puts it on GitHub, all with **Git commands** on the command line.
 
-## Part 1: Set up the repo (Monday, about 10 minutes)
-
-### Save your first file from Workbench, in a new folder
+## Part 1: Save your files (Monday)
 
 - [ ] In Workbench, open a new query tab, and type the top of your first file:
   ```sql
@@ -41,26 +38,11 @@ It isn't a Java project, so the setup is a little different. **Part 1** (Monday)
 
 From now on, **Cmd+S** / **Ctrl+S** saves it again (the dot on the tab means unsaved changes). Each new exercise is a new tab, saved as its own file in the same folder. ([How to lay out a file](/handouts/mysql-workbench#_8-save-your-queries).)
 
-### Open the folder in IntelliJ, and put it on GitHub
+Don't commit anything yet. Tuesday you make the repo with Git commands.
 
-- [ ] In IntelliJ: **File → Open…**, pick the **`sql-exercises`** folder (the folder, not a file in it), and click **Open**. Choose **This Window** or **New Window**, either is fine. If IntelliJ asks whether to trust the project, click **Trust Project**.
-- [ ] Add a `README.md`: right-click `sql-exercises` in the **Project** window → **New → File** → `README.md`. One line is enough for now: `# SQL Exercises` and a sentence on what's in the repo.
-- [ ] **Git → GitHub → Share Project on GitHub** (on some versions: **VCS → Share Project on GitHub**). Uncheck **Private**, so the repo is **public**. Click **Share**.
-- [ ] IntelliJ asks which files go in the first commit. Check **`basic-queries.sql`** and **`README.md`**. If you see anything in a **`.idea`** folder, leave it **unchecked** (and see [Ignore IntelliJ Files](/handouts/git-ignore-idea)). Commit message: `Add basic queries`. Click **Add**.
-- [ ] Open the repo on GitHub (IntelliJ shows a link). Add the link to the **class GitHub sheet**.
+## Part 2: Make the repo and put it on GitHub, with commands (Tuesday)
 
-**Check:** on GitHub you see `basic-queries.sql` and `README.md`, and no `.idea` folder.
-
-### Commit as you go (Monday)
-
-Write your queries in **Workbench**, save the file, then commit in **IntelliJ** as usual (**Cmd+K** / **Ctrl+K**, then **Commit and Push**). IntelliJ notices the changes because the file is in the folder it has open.
-
-> [!TIP] Workbench writes, IntelliJ commits
-> Keep both open. Workbench is where you write and run SQL. IntelliJ (and tomorrow the command line) is where you commit. If IntelliJ doesn't show your change, save in Workbench first.
-
-## Part 2: Commit with Git commands (Tuesday)
-
-You've committed with IntelliJ's buttons for weeks. Each button runs a **Git command** for you. Today you type the commands yourself, in the command line. **From now on, commit `sql-exercises` this way.** Your Java projects stay in IntelliJ.
+You've used Git through IntelliJ's buttons for weeks. Each button runs a **Git command** for you. Today you type the commands yourself, in the command line. **From now on, `sql-exercises` is done this way.** Your Java projects stay in IntelliJ.
 
 | Command | What it does | IntelliJ does the same with |
 |---|---|---|
@@ -70,21 +52,56 @@ You've committed with IntelliJ's buttons for weeks. Each button runs a **Git com
 | `git push` | Sends your commits to GitHub | **Push** |
 | `git log --oneline` | Lists the commits, newest first | the **Git → Log** tab |
 
-### Steps
+Two more commands, used once per repo:
 
-Save `aggregates-and-grouping.sql` from Workbench first, and **don't commit it in IntelliJ**: it's your practice file.
+| Command | What it does |
+|---|---|
+| `git init -b main` | Makes this folder a Git repo, with a branch named `main` |
+| `git remote add origin <url>` | Tells your repo where its GitHub copy lives |
 
-- [ ] Open the command line (Terminal or Git Bash) and go to the repo: `cd ~/pluralsight/workbook-7/sql-exercises`
-- [ ] `pwd`: it ends in `sql-exercises`.
-- [ ] `git status`. Your new file is listed in **red**, under **Untracked files**: Git sees it, but it isn't in a commit yet.
-- [ ] `git add aggregates-and-grouping.sql`
-- [ ] `git status` again. The file is **green** now, under **Changes to be committed**.
-- [ ] `git commit -m "Add aggregate queries"`
-- [ ] `git push`
-- [ ] Refresh the repo on GitHub: the file and your commit are there.
-- [ ] `git log --oneline`: your commits, newest at the top. (If it fills the window and shows `:` at the bottom, press **q** to get back.)
+> [!NOTE] Already set it up on Monday?
+> - **With IntelliJ (Share Project on GitHub):** skip to [Commit as you go](#commit-as-you-go).
+> - **By uploading files on GitHub's website:** on GitHub, open that repo's **Settings**, rename it `sql-exercises-old`, and follow the steps below.
 
-The rhythm, for every commit from now on:
+### Make the folder a repo
+
+- [ ] Save both files from Workbench: `basic-queries.sql` and `aggregates-and-grouping.sql`.
+- [ ] Open the command line (Terminal or Git Bash) and go to the folder: `cd ~/pluralsight/workbook-7/sql-exercises`
+- [ ] `pwd`: it ends in `sql-exercises`. `ls`: your two `.sql` files.
+- [ ] `git status`. You get `fatal: not a git repository`. That's expected: Git doesn't know this folder yet.
+- [ ] `git init -b main`. It says `Initialized empty Git repository`.
+- [ ] `git status` again. Both files are listed in **red**, under **Untracked files**: Git sees them, but they aren't in a commit yet.
+
+### Your first commit
+
+- [ ] `git add basic-queries.sql`
+- [ ] `git status`. That file is **green** now, under **Changes to be committed**. The other is still red.
+- [ ] `git add aggregates-and-grouping.sql`, then `git status`: both green.
+- [ ] `git commit -m "Add basic and aggregate queries"`
+- [ ] `git log --oneline`: your commit. (If it fills the window and shows `:` at the bottom, press **q** to get back.)
+
+The commit is only on your computer so far.
+
+### Put it on GitHub
+
+- [ ] On [github.com](https://github.com){target="_blank"}: **+** (top right) → **New repository**.
+- [ ] Name it **`sql-exercises`**. Choose **Public**. Leave everything else **off**: no README, no .gitignore, no license. The repo has to be empty. Click **Create repository**.
+- [ ] GitHub shows a page of commands. Find **"…or push an existing repository from the command line"**, click its **copy** button, paste the three lines into the command line, and press **Enter**:
+  ```bash
+  git remote add origin https://github.com/your-name/sql-exercises.git
+  git branch -M main
+  git push -u origin main
+  ```
+  (Your copy has your GitHub name in the address.)
+- [ ] **Windows:** the first push opens a browser window to sign in to GitHub. Sign in, and the push finishes. **Mac:** if it asks for a **username** and **password**, see [Stuck?](#stuck).
+- [ ] Refresh the repo on GitHub: your two files and your commit are there.
+- [ ] Add the repo link to the **class GitHub sheet**.
+
+`-u origin main` tells Git to remember where to push. From now on, plain `git push` is enough.
+
+### Commit as you go
+
+For every commit from now on:
 
 ```bash
 git status
@@ -102,11 +119,13 @@ Changed more than one file? `git add .` picks every changed file in this folder.
 
 | What you see | Fix |
 |---|---|
-| `fatal: not a git repository` | You're in the wrong folder. `cd ~/pluralsight/workbook-7/sql-exercises`, then `pwd`. |
+| `fatal: not a git repository` | Before `git init`, that's expected. After it, you're in the wrong folder: `cd ~/pluralsight/workbook-7/sql-exercises`, then `pwd`. |
 | `nothing to commit, working tree clean` | Everything is already committed, or you didn't save in Workbench. Save, then `git status`. |
 | `git status` lists `.idea/` | Don't add it. Do the one-time [Ignore IntelliJ Files](/handouts/git-ignore-idea) setup. |
-| `git push` asks for a **username** and **password** | GitHub doesn't accept your account password here. Push from IntelliJ this time (**Git → Push**) and tell your instructor. |
+| `git push` asks for a **username** and **password** | GitHub doesn't accept your account password here. Press **Ctrl+C**. In IntelliJ: **File → Open…** the `sql-exercises` folder, then **Git → Push** (IntelliJ signs in for you). Tell your instructor. |
+| `error: remote origin already exists` | You ran `git remote add` twice. That's fine: go on to `git push -u origin main`. |
+| `error: src refspec main does not match any` | No commit yet. Do [Your first commit](#your-first-commit), then push again. |
+| `! [rejected] ... (fetch first)` | The GitHub repo wasn't empty (a README was added). On GitHub, open its **Settings** and rename it `sql-exercises-old`. Make a new, empty `sql-exercises`, then run `git push -u origin main` again. |
 | A screen full of text opens after `git commit` | You left off `-m "..."`, and Git opened a text editor. Type `:q!` and press **Enter** to leave it, then run the commit again with `-m "Your message"`. |
 | `Please tell me who you are` | Git needs your name and email once. Ask your instructor, or use the commands in the message with your GitHub email. |
-| IntelliJ shows no changes after you save | Make sure IntelliJ opened the **`sql-exercises`** folder, and the file is saved inside it. |
 | Something else | Screenshot the whole window and post it in the class chat, or bring it to the [Help Desk](/handouts/help-desk). |

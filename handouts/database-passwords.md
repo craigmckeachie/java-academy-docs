@@ -2,7 +2,7 @@
 publish: true
 title: Database Passwords
 section: SQL
-order: 4
+order: 6
 ---
 
 <!-- Instructor note: published for Week 9 (Wed 12/9, the first JDBC demo). Decided 11/19: environment variables plus the course password. -->

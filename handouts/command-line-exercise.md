@@ -100,7 +100,7 @@ This afternoon you made `sql-exercises` in Workbench's Save window. Tomorrow you
 - [ ] Go back to your class folder: `cd ..`, then `pwd` (it ends in `/pluralsight`)
 - [ ] `cd workbook-7`, then `ls`: you see `sql-exercises`
 - [ ] `cd sql-exercises`, then `pwd`
-- [ ] `ls`: you see `basic-queries.sql` and `README.md`
+- [ ] `ls`: you see `basic-queries.sql`
 
 **Check:** `pwd` ends in `/pluralsight/workbook-7/sql-exercises`. No folder? Ask for help: it's where tomorrow starts.
 

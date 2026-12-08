@@ -2,7 +2,7 @@
 publish: true
 title: SQL Joins
 section: SQL
-order: 3
+order: 5
 ---
 
 # SQL Joins
