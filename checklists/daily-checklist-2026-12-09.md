@@ -38,7 +38,8 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 **Instructor demo: Changing Data.** Watch first; the finished code is [changing-data-demo.sql](https://github.com/craigmckeachie/java-academy-demos/blob/main/sql/workbook7a/changingdata/solutions/changing-data-demo.sql){target="_blank"}. Then read pp. 86–92.
 
 - [ ] New file **`insert-update-delete.sql`**: **Insert, Update and Delete Exercise 2** (p. 93), on Northwind
-- [ ] After adding your supplier, `SELECT` it to find its new `SupplierID`, and use that ID in your `WHERE`s
+- [ ] Run `DESCRIBE suppliers;` first: `SupplierID` is `auto_increment`, so leave it out of your `INSERT` and let MySQL pick it
+- [ ] Right after the `INSERT`, `SELECT LAST_INSERT_ID();` gives your new `SupplierID`: use that ID in your `WHERE`s
 - [ ] Commit and push with Git commands
 - [ ] Northwind looks wrong afterwards? Run `Northwind.MySQL8.sql` again from the command line: it starts the database over ([how](/java-academy-docs/handouts/mysql-workbench#run-the-northwind-script-from-the-command-line){target="_blank"})
 
