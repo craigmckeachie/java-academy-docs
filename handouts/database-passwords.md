@@ -67,18 +67,55 @@ spring.datasource.password=${DB_PASSWORD}
 
 ## Set the variable in IntelliJ
 
-Do this once for each program you run (each run configuration has its own variables).
+The value goes in your program's **run configuration**: the settings IntelliJ uses when you click **Run** (which class to start, and with what). Each program you run has its own, so do this once per program.
 
-1. Run the program once, so IntelliJ creates its run configuration. It's fine if it fails to connect.
-2. Choose **Run → Edit Configurations…**, and select your program on the left.
-3. Find **Environment variables**. If you don't see it, click **Modify options → Environment variables**.
-4. Type:
-   ```
-   DB_PASSWORD=your-mysql-password
-   ```
-   Put your real MySQL password after the `=`.
-5. Leave **Store as project file** unticked. Ticking it saves the configuration, password included, into your project, where it would get committed.
-6. Click **OK**, and run the program again.
+### 1. Make the run configuration
+
+Run the program once (the green **▶** next to `main`). It's fine if it fails to connect: running it is what creates its run configuration.
+
+### 2. Open it
+
+Either way works:
+
+- **Run → Edit Configurations…**
+- At the top of the window, click the **name of your program** next to the **▶** button, then **Edit Configurations…**
+
+The **Run/Debug Configurations** window opens. On the left, under **Application**, click your program (it has the same name as the class with `main`, like `App`).
+
+### 3. Find the Environment variables box
+
+On the right, look under **Build and run** for a box labeled **Environment variables**.
+
+Not there? Click **Modify options** (top right of that section, or **Alt+M** / **Option+M**), and under **Operating System** pick **Environment variables**. The box appears.
+
+### 4. Add `DB_PASSWORD`
+
+Click the small **list icon** at the right end of the Environment variables box. A table opens:
+
+1. Click **+**.
+2. **Name:** `DB_PASSWORD` (exactly that: capitals, underscore).
+3. **Value:** your MySQL password.
+4. Click **OK**.
+
+The box now shows `DB_PASSWORD=` followed by your password. (You can also type that straight into the box. More than one variable? Separate them with `;`.)
+
+### 5. Don't store it as a project file
+
+At the top of the window, leave **Store as project file** **unticked**. Ticking it saves the configuration, password included, in a file inside your project, where it would get committed.
+
+### 6. Run it
+
+Click **OK**, and run the program again. It connects.
+
+> [!TIP] Several programs in one project?
+> Each `main` class gets its own run configuration, and each one needs `DB_PASSWORD`. To set it once for every **new** one in this project: in the Run/Debug Configurations window, click **Edit configuration templates…** (bottom left), pick **Application**, and add `DB_PASSWORD` there. Configurations that already exist don't change: set those one at a time.
+
+> [!NOTE] Check that it's set
+> Not sure the variable reaches your program? Add this line at the top of `main`, run, then delete it:
+> ```java
+> System.out.println("DB_PASSWORD set: " + (System.getenv("DB_PASSWORD") != null));
+> ```
+> `true` means it's set. It prints only whether it's set, never the password itself.
 
 ## Before you push
 
@@ -88,7 +125,8 @@ Search your whole project for the password: **Edit → Find → Find in Files** 
 
 | Problem | Fix |
 |---|---|
-| `Access denied for user 'root'@'localhost' (using password: NO)` | The variable isn't set for this run configuration. Check the steps above, for the program you're running. |
+| `Access denied for user 'root'@'localhost' (using password: NO)` | The variable isn't set for this run configuration. Check the steps above, for the program you're running: look at the name next to the **▶** at the top. |
+| It works for one class, but not another | Each `main` class has its own run configuration. Set `DB_PASSWORD` in that one too (or use the template tip above for new ones). |
 | `Could not resolve placeholder 'DB_PASSWORD'` (Spring Boot) | The same: set `DB_PASSWORD` in this program's run configuration. |
 | `Access denied ... (using password: YES)` | The variable is set, but the value is wrong. Check for typos and spaces. |
 | You already pushed a password | Tell your instructor. Replace it with `System.getenv("DB_PASSWORD")` or `${DB_PASSWORD}`, and commit. If it was a personal password, change that password. |
