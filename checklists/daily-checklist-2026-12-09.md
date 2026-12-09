@@ -46,16 +46,47 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 > [!WARNING] UPDATE and DELETE need a WHERE
 > Without one, **every row** changes. Workbench's Safe Updates stops most of these (error 1175): add a `WHERE` that uses the ID. Want to try a change you can undo? [Try a change safely](/java-academy-docs/handouts/mysql-workbench#_9-try-a-change-safely-wednesday){target="_blank"}.
 
-## After lunch: JDBC (Workbook 7a §6-1 and §6-2, 1 hour 25 min)
+## After lunch: JDBC setup (Workbook 7a §6-1, 40 min)
 
-**Instructor demo: JDBC.** Watch first, and we set the database password **together**; the finished code is [FirstQueryDemo.java](https://github.com/craigmckeachie/java-academy-demos/blob/main/src/main/java/com/pluralsight/workbook7a/jdbc/solutions/FirstQueryDemo.java){target="_blank"}. Then read pp. 104–116 and the [Database Passwords](/java-academy-docs/handouts/database-passwords){target="_blank"} page.
+**Instructor demo: JDBC Setup.** Watch first: adding two **dependencies** to `pom.xml`, and the database password in an **environment variable**. The finished code is [EnvironmentVariablesDemo.java](https://github.com/craigmckeachie/java-academy-demos/blob/main/src/main/java/com/pluralsight/workbook7a/jdbc/solutions/EnvironmentVariablesDemo.java){target="_blank"}. Then read pp. 104–106 and the [Database Passwords](/java-academy-docs/handouts/database-passwords){target="_blank"} page.
 
-- [ ] **NorthwindTraders Part 1** (p. 117): a new Maven project, **`northwind-traders`**, in `workbook-7`, GroupId `com.pluralsight`
-- [ ] Add p. 117's two dependencies to `pom.xml`, and **reload Maven**
-- [ ] Connect to Northwind and print every product's name
-- [ ] The password comes from **`System.getenv("DB_PASSWORD")`**, set in the run configuration ([how](/java-academy-docs/handouts/database-passwords#set-the-variable-in-intellij){target="_blank"})
+**JDBC Setup** (NorthwindTraders Part 1, steps 1–2, p. 117, plus a password check):
+
+- [ ] A new Maven project, **`northwind-traders`**, in `workbook-7`, GroupId `com.pluralsight`, with a main class named `App`
+- [ ] Add the two dependencies to `pom.xml`, below `</properties>`. Copy them from here (copying from the PDF can break the XML):
+
+  ```xml
+  <dependencies>
+      <dependency>
+          <groupId>com.mysql</groupId>
+          <artifactId>mysql-connector-j</artifactId>
+          <version>8.4.0</version>
+      </dependency>
+      <dependency>
+          <groupId>org.apache.commons</groupId>
+          <artifactId>commons-dbcp2</artifactId>
+          <version>2.12.0</version>
+      </dependency>
+  </dependencies>
+  ```
+- [ ] Click **Load Maven Changes** (the Maven icon, top right of the pom). Both jars show up under **External Libraries**.
+- [ ] In `App`, read the password with **`System.getenv("DB_PASSWORD")`** and print whether it's set and how many characters it has, like the demo. **Never print the password itself.**
+- [ ] Run it: **`DB_PASSWORD is not set`**. Then set `DB_PASSWORD` in `App`'s run configuration ([how](/java-academy-docs/handouts/database-passwords#set-the-variable-in-intellij){target="_blank"}), and run again: **set**, with the right number of characters.
+- [ ] Commit, push (IntelliJ is fine for Java projects), and link `northwind-traders` on the class GitHub sheet
+
+> [!TIP] Finished early?
+> In the Run/Debug Configurations window, **Edit configuration templates…** sets `DB_PASSWORD` once for every **new** run configuration. Make a second class with a `main` and check it gets the variable.
+
+## After lunch: your first query (Workbook 7a §6-2, 45 min)
+
+**Instructor demo: JDBC.** Watch first; the finished code is [FirstQueryDemo.java](https://github.com/craigmckeachie/java-academy-demos/blob/main/src/main/java/com/pluralsight/workbook7a/jdbc/solutions/FirstQueryDemo.java){target="_blank"}. Then read pp. 107–116.
+
+**NorthwindTraders Part 1, steps 3–5** (p. 117), in `northwind-traders`:
+
+- [ ] Connect to Northwind (`jdbc:mysql://localhost:3306/northwind`), with `dataSource.setPassword(System.getenv("DB_PASSWORD"))`
+- [ ] Select all products and print each product's name. Your password check can go once this works.
 - [ ] **Before you push:** **Find in Files** for your password. **No results.**
-- [ ] Commit, push (IntelliJ is fine for Java projects), and link it on the class GitHub sheet
+- [ ] Commit and push
 
 > [!NOTE] Part 2 is optional
 > Part 2 (p. 124) formats the product list. Part 4 shows the same four columns, so you'll practice it there.
