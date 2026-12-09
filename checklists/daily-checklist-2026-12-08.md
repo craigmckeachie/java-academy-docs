@@ -59,7 +59,7 @@ A We Do: [Git on the Command Line](/java-academy-docs/handouts/git-command-line-
 
 **Instructor demo: Inner Join.** Watch first; the finished code is [inner-join-demo.sql](https://github.com/craigmckeachie/java-academy-demos/blob/main/sql/workbook7a/joins/solutions/inner-join-demo.sql){target="_blank"}. Then read pp. 74–77 and the [SQL Joins](/java-academy-docs/handouts/sql-joins){target="_blank"} page, sections 1–3.
 
-- [ ] Run [join-demo-setup.sql](https://github.com/craigmckeachie/java-academy-demos/blob/main/sql/workbook7a/joins/join-demo-setup.sql){target="_blank"} once, the whole file (you'll use it again tomorrow)
+- [ ] Run [shop-setup.sql](https://github.com/craigmckeachie/java-academy-demos/blob/main/sql/workbook7a/joins/shop-setup.sql){target="_blank"} once, the whole file (you'll use it again tomorrow)
 - [ ] New file **`joins.sql`**: **Joins Exercise 3, questions 1–3** (p. 83)
 - [ ] Commit and push with Git commands
 

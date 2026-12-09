@@ -117,3 +117,31 @@
 .viz-item.viz-out { opacity: .4; text-decoration: line-through; border-style: dashed; }
 .viz-item.viz-gap { visibility: hidden; }
 @media (max-width: 640px) { .viz-item.viz-gap { display: none; } }
+
+/* Join diagrams (reference/sql-joins.md): inline SVG tables, match lines and Venn circles.
+   orders = --viz-b (blue), customers = --viz-a (purple), the shared key = --viz-c (orange), no match = --viz-6 (red). */
+.vz-svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto 12px; font-family: var(--vp-font-family-base); }
+.vz-svg text { fill: var(--vp-c-text-1); font-size: 14px; }
+.vz-svg .vz-mono { font-family: var(--vp-font-family-mono); font-size: 13px; }
+.vz-svg .vz-tname { font-family: var(--vp-font-family-mono); font-size: 15px; font-weight: 700; }
+.vz-svg .vz-hdt { font-weight: 700; }
+.vz-svg .vz-bold { font-weight: 700; }
+.vz-svg .vz-big { font-size: 20px; font-weight: 700; }
+.vz-svg .vz-note { fill: var(--vp-c-text-2); font-size: 13px; }
+.vz-svg .vz-a { fill: var(--viz-a); }
+.vz-svg .vz-b { fill: var(--viz-b); }
+.vz-svg .vz-keyt { fill: var(--viz-c); font-weight: 700; }
+.vz-svg .vz-misst { fill: var(--viz-6); }
+.vz-svg .vz-fade { fill: var(--vp-c-text-3); }
+.vz-svg .vz-grid { fill: var(--vp-c-bg); stroke: var(--vp-c-divider); stroke-width: 1.5; }
+.vz-svg .vz-rule { stroke: var(--vp-c-divider); stroke-width: 1; }
+.vz-svg .vz-hd-a { fill: var(--viz-a-bg); stroke: var(--viz-a); stroke-width: 1.5; }
+.vz-svg .vz-hd-b { fill: var(--viz-b-bg); stroke: var(--viz-b); stroke-width: 1.5; }
+.vz-svg .vz-key { fill: var(--viz-c-bg); }
+.vz-svg .vz-link { fill: none; stroke: var(--viz-c); stroke-width: 2.5; }
+.vz-svg .vz-arrowhead { fill: var(--viz-c); }
+.vz-svg .vz-miss { stroke: var(--viz-6); stroke-width: 2.5; stroke-dasharray: 6 5; }
+.vz-svg .vz-vb { fill: none; stroke: var(--viz-b); stroke-width: 3; }
+.vz-svg .vz-va { fill: none; stroke: var(--viz-a); stroke-width: 3; }
+.vz-svg .vz-vfill { fill: var(--viz-c-bg); stroke: none; }
+.vz-caption { font-size: 14px; line-height: 1.5; color: var(--vp-c-text-2); text-align: center; max-width: 600px; margin: 4px auto 0; }
