@@ -13,11 +13,11 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 ## First thing (5 min)
 
 - [ ] `basic-queries.sql`, `aggregates-and-grouping.sql` and `joins.sql` (Q1–3) are pushed with Git commands
-- [ ] `join_demo` is under SCHEMAS (you ran `join-demo-setup.sql` yesterday). If not, run [join-demo-setup.sql](https://github.com/craigmckeachie/java-academy-demos/blob/main/sql/workbook7a/joins/join-demo-setup.sql){target="_blank"} now.
+- [ ] `join_demo` is under SCHEMAS (you ran `join-demo-setup.sql` yesterday; click the refresh arrows to check). Not there? Make it now: on [join-demo-setup.sql](https://github.com/craigmckeachie/java-academy-demos/blob/main/sql/workbook7a/joins/join-demo-setup.sql){target="_blank"}, click **Copy raw file** (the copy icon above the code), paste it into a new Workbench tab, and run it **all** (the blue **⚡ Run** button).
 
 ## Morning: three tables and outer joins (Workbook 7a §4-1, 2 hours)
 
-**Instructor demo: Outer Joins.** Watch first; the finished code is [outer-join-demo.sql](https://github.com/craigmckeachie/java-academy-demos/blob/main/sql/workbook7a/joins/solutions/outer-join-demo.sql){target="_blank"}. Then read pp. 77–81 and the [SQL Joins](/java-academy-docs/handouts/sql-joins){target="_blank"} page, sections 4–8.
+**Instructor demo: Outer Joins.** Watch first; the finished code is [outer-join-demo.sql](https://github.com/craigmckeachie/java-academy-demos/blob/main/sql/workbook7a/joins/solutions/outer-join-demo.sql){target="_blank"}. Then read pp. 77–81 and the [SQL Joins](/java-academy-docs/handouts/sql-joins){target="_blank"} page, sections 4–7.
 
 - [ ] **Joins, questions 5–6** (p. 83), in `joins.sql`
 - [ ] Q5: orders connect to shippers through `orders.ShipVia = shippers.ShipperID` (different names, same ID)

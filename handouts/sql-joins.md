@@ -34,91 +34,77 @@ Look closely: Alice has **two** orders. Bob and Carol have **none**. Order 203 i
 ## 2. INNER JOIN: only the rows that match
 
 ```sql
-SELECT customers.customer_id, name, order_id, item
-FROM customers
-INNER JOIN orders
-    ON customers.customer_id = orders.customer_id;
+SELECT order_id, item, orders.customer_id, name
+FROM orders
+INNER JOIN customers
+    ON orders.customer_id = customers.customer_id;
 ```
 
-| customer_id | name | order_id | item |
+| order_id | item | customer_id | name |
 |---|---|---|---|
-| 1 | Alice | 201 | Book |
-| 1 | Alice | 202 | Pen |
+| 201 | Book | 1 | Alice |
+| 202 | Pen | 1 | Alice |
 
-- **`ON`** says which rows match: a customer's ID equals an order's `customer_id`.
-- **Alice appears twice**: one row per match. A join can repeat a row.
-- **Bob, Carol and order 203 are left out**: nothing matches them.
+- **Start `FROM` the table your rows are about.** Each row here is an **order**, with its customer's name, so `orders` comes first. The workbook does the same: `FROM employee JOIN pay_grade` (p. 77), `FROM order JOIN customer` (p. 78).
+- **`ON`** says which rows match: an order's `customer_id` equals a customer's ID.
+- **Alice appears twice**: one row per order. A join can repeat a row.
+- **Order 203 is left out**: its customer 4 doesn't exist. **Bob and Carol** are left out too: they have no orders.
 
 > [!TIP] Name the table when a column is in both
-> `customer_id` is in both tables, so the `SELECT` says `customers.customer_id`. Plain `customer_id` gives `Error Code: 1052 ... is ambiguous`.
+> `customer_id` is in both tables, so the `SELECT` says `orders.customer_id`. Plain `customer_id` gives `Error Code: 1052 ... is ambiguous`.
 
 ## 3. JOIN means INNER JOIN
 
 Leave out the word `INNER` and you get the same join:
 
 ```sql
-SELECT customers.customer_id, name, order_id, item
-FROM customers
-JOIN orders
-    ON customers.customer_id = orders.customer_id;
+SELECT order_id, item, orders.customer_id, name
+FROM orders
+JOIN customers
+    ON orders.customer_id = customers.customer_id;
 ```
 
 Same two rows. The workbook writes it both ways.
 
 ## 4. LEFT JOIN: every row from the left table
 
-The **left** table is the one after `FROM`. Every one of its rows comes back, matched or not.
+The **left** table is the one after `FROM`. Every one of its rows comes back, matched or not. "Every order, with its customer if there is one":
 
 ```sql
-SELECT customers.customer_id, name, order_id, item
-FROM customers
-LEFT JOIN orders
-    ON customers.customer_id = orders.customer_id;
+SELECT order_id, item, orders.customer_id, name
+FROM orders
+LEFT JOIN customers
+    ON orders.customer_id = customers.customer_id;
 ```
 
-| customer_id | name | order_id | item |
+| order_id | item | customer_id | name |
 |---|---|---|---|
-| 1 | Alice | 201 | Book |
-| 1 | Alice | 202 | Pen |
-| 2 | Bob | NULL | NULL |
-| 3 | Carol | NULL | NULL |
+| 201 | Book | 1 | Alice |
+| 202 | Pen | 1 | Alice |
+| 203 | Keyboard | 4 | NULL |
 
-Bob and Carol are back. They have no orders, so the order columns are **NULL** (no value).
+Order 203 is back. Its customer 4 doesn't exist, so `name` is **NULL** (no value). It's the workbook's p. 81 example: every order, even the ones with no customer.
 
-## 5. RIGHT JOIN: every row from the right table
+> [!TIP] Which table goes first?
+> The one your question is about: **every order** → `FROM orders`. **Every customer** → `FROM customers` (see [section 6](#_6-using-a-left-join-to-find-what-s-missing)). With a LEFT JOIN, that first table is the one that keeps all its rows.
 
-```sql
-SELECT customers.customer_id, name, order_id, item
-FROM customers
-RIGHT JOIN orders
-    ON customers.customer_id = orders.customer_id;
-```
-
-| customer_id | name | order_id | item |
-|---|---|---|---|
-| 1 | Alice | 201 | Book |
-| 1 | Alice | 202 | Pen |
-| NULL | NULL | 203 | Keyboard |
-
-Every order is here, including 203. Its customer doesn't exist, so the customer columns are NULL.
-
-Most people write LEFT joins: put the table you want every row of first. A RIGHT join is the same LEFT join with the tables swapped.
-
-## 6. The defaults
+## 5. The defaults
 
 | You write | It means |
 |---|---|
 | `JOIN` | `INNER JOIN` |
 | `LEFT JOIN` | `LEFT OUTER JOIN` |
-| `RIGHT JOIN` | `RIGHT OUTER JOIN` |
 
-- **SQL assumes inner.** You only get LEFT or RIGHT if you write `LEFT` or `RIGHT`.
-- **LEFT and RIGHT are outer joins.** The word `OUTER` is optional; it changes nothing.
+- **SQL assumes inner.** You only get a LEFT join if you write `LEFT`.
+- **The word `OUTER` is optional;** it changes nothing.
 - **`FULL OUTER JOIN`** (every row from both tables) exists in other databases, but **MySQL doesn't have it**.
 
-## 7. Using a LEFT JOIN to find what's missing
+> [!NOTE] What about RIGHT JOIN?
+> You'll see it on p. 80 and in the DataLemur picture. It keeps every row of the **second** table instead of the first. You never need it: swap the two tables and write a LEFT JOIN. We only use LEFT.
 
-"Which customers have never ordered?" Keep every customer with a LEFT JOIN, then keep only the rows where the order side is NULL:
+## 6. Using a LEFT JOIN to find what's missing
+
+"Which customers have never ordered?" This question is about **customers**, so customers go first. Keep every customer with a LEFT JOIN, then keep only the rows where the order side is NULL:
 
 ```sql
 SELECT customers.customer_id, name
@@ -135,7 +121,7 @@ WHERE orders.order_id IS NULL;
 
 The same idea works on Northwind: which customers have no orders, which products were never ordered.
 
-## 8. More than two tables
+## 7. More than two tables
 
 Add one `JOIN ... ON` per table. Each product with its category and its supplier, on Northwind:
 
@@ -155,7 +141,7 @@ Find the connecting columns on the [Northwind diagram](/handouts/mysql-workbench
 
 | Problem | Fix |
 |---|---|
-| `Column '...' in field list is ambiguous` | That column is in both tables. Put the table name in front: `customers.customer_id`. |
+| `Column '...' in field list is ambiguous` | That column is in both tables. Put the table name in front: `orders.customer_id`. |
 | Way too many rows (thousands) | The `ON` is missing or wrong, so every row matched every row. Check it joins a primary key to its foreign key. |
 | Fewer rows than you expected | An inner join drops rows with no match. Need them? Use a LEFT JOIN. |
 | `` `order details` `` gives an error | It has a space: wrap it in backticks. |
