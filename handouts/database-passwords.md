@@ -80,13 +80,17 @@ Either way works:
 - **Run → Edit Configurations…**
 - At the top of the window, click the **name of your program** next to the **▶** button, then **Edit Configurations…**
 
+![The run configuration menu at the top of IntelliJ, opened from App, with Edit Configurations at the bottom](/images/database-passwords/run-config-menu.png){.screenshot}
+
 The **Run/Debug Configurations** window opens. On the left, under **Application**, click your program (it has the same name as the class with `main`, like `App`).
 
 ### 3. Find the Environment variables box
 
-On the right, look under **Build and run** for a box labeled **Environment variables**.
+On the right, find the box labeled **Environment variables**. Until you fill it in, it shows gray placeholder text.
 
-Not there? Click **Modify options** (top right of that section, or **Alt+M** / **Option+M**), and under **Operating System** pick **Environment variables**. The box appears.
+![The Run/Debug Configurations window with App selected on the left and the empty Environment variables box on the right](/images/database-passwords/run-config-window.png){.screenshot}
+
+Not there? Click **Modify options** (above the boxes, on the right; or **Alt+M** / **Option+M**), and under **Operating System** pick **Environment variables**. The box appears.
 
 ### 4. Add `DB_PASSWORD`
 
@@ -97,11 +101,15 @@ Click the small **list icon** at the right end of the Environment variables box.
 3. **Value:** your MySQL password.
 4. Click **OK**.
 
+![The Environment Variables table with the + button and one row: Name DB_PASSWORD, Value your-password-here](/images/database-passwords/env-var-table.png){.screenshot}
+
 The box now shows `DB_PASSWORD=` followed by your password. (You can also type that straight into the box. More than one variable? Separate them with `;`.)
 
 ### 5. Don't store it as a project file
 
 At the top of the window, leave **Store as project file** **unticked**. Ticking it saves the configuration, password included, in a file inside your project, where it would get committed.
+
+![The Run/Debug Configurations window with Store as project file unticked and the Environment variables box showing DB_PASSWORD=your-password-here](/images/database-passwords/env-var-filled.png){.screenshot}
 
 ### 6. Run it
 
@@ -116,6 +124,8 @@ Click **OK**, and run the program again. It connects.
 > System.out.println("DB_PASSWORD set: " + (System.getenv("DB_PASSWORD") != null));
 > ```
 > `true` means it's set. It prints only whether it's set, never the password itself.
+>
+> ![The Run window showing DB_PASSWORD set: true](/images/database-passwords/env-var-check.png){.screenshot}
 
 ## Before you push
 
