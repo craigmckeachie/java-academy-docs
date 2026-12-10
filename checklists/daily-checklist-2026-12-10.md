@@ -42,6 +42,7 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 
 ## Catch-up (1 hour 15 min)
 
+- [ ] **Check Insomnia (5 min):** open it and sign in with your GitHub account ([Check Insomnia Setup](/java-academy-docs/handouts/insomnia-setup){target="_blank"}). We use it from tomorrow on. Not installed? The page shows where the install steps are.
 - [ ] Finish Part 4
 - [ ] Any SQL exercise not pushed yet (`basic-queries.sql`, `aggregates-and-grouping.sql`, `joins.sql`, `insert-update-delete.sql`)? Finish and push it with Git commands.
 
@@ -60,3 +61,4 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 
 - [ ] `northwind-traders` (Parts 1 and 4) is pushed, with no password in the code
 - [ ] Every `sql-exercises` file is pushed
+- [ ] Insomnia opens, and you're signed in
