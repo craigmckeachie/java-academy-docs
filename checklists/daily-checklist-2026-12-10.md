@@ -43,6 +43,7 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 ## Catch-up (1 hour 15 min)
 
 - [ ] **Check Insomnia (5 min):** open it and sign in with your GitHub account ([Check Insomnia Setup](/java-academy-docs/handouts/insomnia-setup){target="_blank"}). We use it from tomorrow on. Not installed? The page shows where the install steps are.
+- [ ] **Read your exercise feedback (10 min):** your instructor sent you a **new link** in a Teams message. It's your private feedback page for this period, with the newest exercise on top. Fix anything it asks you to, then commit and push.
 - [ ] Finish Part 4
 - [ ] Any SQL exercise not pushed yet (`basic-queries.sql`, `aggregates-and-grouping.sql`, `joins.sql`, `insert-update-delete.sql`)? Finish and push it with Git commands.
 

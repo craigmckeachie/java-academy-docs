@@ -34,7 +34,7 @@ For when you've **finished the required exercises** and want more. Stretch work 
 - **Level Up:** NorthwindTraders Part 2 (formatting) and Part 3 (the menu), pp. 124–125.
 - **Level Up:** AI for test data (pp. 99–101): write a `CREATE TABLE` for something you know (games, songs, recipes; p. 97 shows how), ask an AI for 10 `INSERT` statements, **read every one** before you run it, and fix anything wrong by hand. Write in a comment what you had to fix.
 - **Challenge:** NorthwindTraders: add a menu option that searches products by part of their name, with `LIKE ?` and `setString(1, "%" + text + "%")` (p. 120).
-- **Challenge:** [Lost at SQL](https://lost-at-sql.therobinlord.com/) or the [DataLemur SQL game](https://datalemur.com/sql-game).
+- **Challenge:** [Lost at SQL](https://lost-at-sql.therobinlord.com/), the [DataLemur SQL game](https://datalemur.com/sql-game), or [Pokémon SQL Academy](https://www.skills4-it.nl/online-leeromgeving/pokemon-sql-academy/).
 
 ## Optional: MangoMusic (Workshop 7w)
 
