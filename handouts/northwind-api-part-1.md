@@ -77,7 +77,7 @@ This week you build a **Northwind API** one layer at a time. Today is the top la
 
 ## Test it in Insomnia
 
-In Insomnia, make a collection **Northwind API** and save one request per row. Run them in order.
+In Insomnia, make a collection **Northwind API** and save one request per row. Run them in order. Not working? Check the [REST Cheat Sheet](/java-academy-docs/handouts/rest-cheat-sheet){target="_blank"}.
 
 | # | Verb | URL | Body (JSON) | You should get |
 |---|---|---|---|---|

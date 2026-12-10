@@ -10,7 +10,7 @@ order: 1
 
 Before you build your own API, practice sending requests to someone else's. **JSONPlaceholder** is a free fake API: it answers every verb like a real one, but **nothing actually saves**. About **20 minutes**.
 
-**Watch first:** the demo "The Four Verbs, in Insomnia". Keep [HTTP and REST](/java-academy-docs/handouts/http-and-rest){target="_blank"} open beside you.
+**Watch first:** the demo "The Four Verbs, in Insomnia". Keep [HTTP and REST](/java-academy-docs/handouts/http-and-rest){target="_blank"} and the [REST Cheat Sheet](/java-academy-docs/handouts/rest-cheat-sheet){target="_blank"} open beside you.
 
 ## Set up
 
@@ -29,7 +29,7 @@ Before each **Send**, guess the status code. Then check. Read the **status code 
 | 3 | GET | `https://jsonplaceholder.typicode.com/users/99` | | 404: there's no user 99 |
 | 4 | GET | `https://jsonplaceholder.typicode.com/users?username=Bret` | | 200, a list with one user (a **query parameter** filters) |
 | 5 | POST | `https://jsonplaceholder.typicode.com/users` | `{ "name": "Your Name", "email": "you@example.com" }` | 201 Created, your user with `"id": 11` |
-| 6 | PUT | `https://jsonplaceholder.typicode.com/users/1` | `{ "id": 1, "name": "New Name", "email": "new@example.com" }` | 200, the updated user |
+| 6 | PUT | `https://jsonplaceholder.typicode.com/users/1` | `{ "name": "New Name", "email": "new@example.com" }` | 200, the updated user |
 | 7 | DELETE | `https://jsonplaceholder.typicode.com/users/1` | | 200 and `{}` |
 
 ## Questions

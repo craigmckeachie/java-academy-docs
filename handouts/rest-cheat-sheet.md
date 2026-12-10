@@ -1,0 +1,86 @@
+---
+publish: true
+title: REST Cheat Sheet
+section: Spring
+order: 3
+---
+
+# REST Cheat Sheet: Sending Each Verb
+
+Request not working in Insomnia? Find your verb and check every line. The examples use the actors API from the demos. (Why these rules: [HTTP and REST](/handouts/http-and-rest))
+
+## GET (read)
+
+```http
+GET http://localhost:8080/api/actors
+GET http://localhost:8080/api/actors/2
+```
+
+- Make sure the HTTP method is **GET**.
+- The URL comes after the HTTP method.
+- Getting **all** of them (a list, `[ ]`)? **No id** at the end of the URL.
+- Getting **one** (an object, `{ }`)? **Put the id** at the end of the URL.
+- No headers needed.
+- No body needed.
+
+## POST (insert)
+
+```http
+POST http://localhost:8080/api/actors
+Content-Type: application/json
+
+{
+  "firstName": "JOHN",
+  "lastName": "DOE"
+}
+```
+
+- Make sure the HTTP method is **POST**.
+- **No id** in the URL.
+- You need an HTTP header to tell the server the body is JSON:
+  ```http
+  Content-Type: application/json
+  ```
+- You need a **JSON object in the body**.
+- The JSON object should **not have an id** property: the API makes the id on the server.
+- **No comma after the last property** in a JSON object.
+
+## PUT (update)
+
+```http
+PUT http://localhost:8080/api/actors/2
+Content-Type: application/json
+
+{
+  "firstName": "NICK",
+  "lastName": "WAHLBERG-SMITH"
+}
+```
+
+- Make sure the HTTP method is **PUT**.
+- You **do want an id** in the URL, so you tell the server which one to update.
+- You need an HTTP header to tell the server the body is JSON:
+  ```http
+  Content-Type: application/json
+  ```
+- You need a **JSON object in the body**.
+- The JSON object should **not have an id** property: the id is already in the URL.
+- **No comma after the last property** in a JSON object.
+
+## DELETE
+
+```http
+DELETE http://localhost:8080/api/actors/2
+```
+
+- Make sure the HTTP method is **DELETE**.
+- The URL comes after the HTTP method.
+- **Put the id** at the end of the URL.
+- No headers needed.
+- No body needed.
+
+## In Insomnia
+
+- The **method** is the dropdown to the left of the URL.
+- Picking **Body → JSON** adds the `Content-Type: application/json` header for you. Check the **Headers** tab if a POST or PUT gives **400** or **415**.
+- Body text turns red? Look for a missing double quote, a missing comma between properties, or an extra comma after the last one.

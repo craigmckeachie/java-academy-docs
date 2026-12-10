@@ -31,7 +31,7 @@ A **client** (your browser, Insomnia, a website's code) sends a request. A **ser
 <div class="viz-line"><b>Request</b>&nbsp;(client → server)</div>
 <div class="viz-line"><span class="viz-chip viz-p1"><b>1</b><span>POST</span></span><span class="viz-chip viz-p3"><b>2</b><span>http://localhost:8080/api/actors</span></span></div>
 <div class="viz-line"><span class="viz-chip viz-p4"><b>3</b><span>{ "firstName": "JOHN", "lastName": "DOE" }</span></span></div>
-<div class="viz-line">&nbsp;</div>
+<div style="border-top:2px dashed var(--vp-c-text-3);margin:16px 0 12px"></div>
 <div class="viz-line"><b>Response</b>&nbsp;(server → client)</div>
 <div class="viz-line"><span class="viz-chip viz-p5"><b>4</b><span>200 OK</span></span></div>
 <div class="viz-line"><span class="viz-chip viz-p6"><b>5</b><span>{ "actorId": 4, "firstName": "JOHN", "lastName": "DOE" }</span></span></div>
@@ -91,6 +91,9 @@ REST uses one URL per kind of thing (`/api/actors`) and the **verb** to say what
 
 Create, Read, Update, Delete: **CRUD**. Notice that `POST` has no ID in the URL (the server picks the ID), while `PUT` and `DELETE` do (they change one that already exists).
 
+> [!TIP] Sending one in Insomnia?
+> The [REST Cheat Sheet](/handouts/rest-cheat-sheet) lists what each verb needs: the ID in the URL, the header, and the body.
+
 ## 4. Status codes: how did it go?
 
 The first digit tells you who's responsible:
@@ -101,6 +104,7 @@ The first digit tells you who's responsible:
 | `201` | Created | It worked; a new one was made (a good answer to `POST`) | Nobody's: success |
 | `204` | No Content | It worked; nothing to send back (a good answer to `DELETE`) | Nobody's: success |
 | `400` | Bad Request | The request didn't make sense (for example, broken JSON) | **The client's** (4xx) |
+| `415` | Unsupported Media Type | The body was sent without `Content-Type: application/json` | **The client's** (4xx) |
 | `404` | Not Found | There's nothing at that URL, or no thing with that ID | **The client's** (4xx) |
 | `500` | Internal Server Error | The server crashed while answering | **The server's** (5xx): check the server's console |
 

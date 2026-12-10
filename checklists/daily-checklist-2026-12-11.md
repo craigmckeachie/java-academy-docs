@@ -17,7 +17,7 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 
 ## Morning: how the web talks (Workbook 8a §1-1, §1-3, §1-5, 1 hour 55 min)
 
-**Kickoff and talk: requests and responses.** Then **instructor demo: the four verbs in Insomnia.** Keep the [HTTP and REST](/java-academy-docs/handouts/http-and-rest){target="_blank"} page open all week.
+**Kickoff and talk: requests and responses.** Then **instructor demo: the four verbs in Insomnia.** Keep the [HTTP and REST](/java-academy-docs/handouts/http-and-rest){target="_blank"} page and the [REST Cheat Sheet](/java-academy-docs/handouts/rest-cheat-sheet){target="_blank"} open all week.
 
 - [ ] [Insomnia Practice](/java-academy-docs/handouts/insomnia-practice){target="_blank"}: all seven requests saved in a collection, with the status codes you expected
 - [ ] You can say what each part of a URL is: host, port, path, path variable, query parameter ([HTTP and REST §2](/java-academy-docs/handouts/http-and-rest#_2-the-parts-of-a-url){target="_blank"})
