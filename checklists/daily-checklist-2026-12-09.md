@@ -6,7 +6,7 @@ section: Daily Checklists
 
 # Wednesday 12/9: Today's Checklist
 
-**Today:** joins across three tables and **outer joins** in the morning, then **changing data** (`INSERT`, `UPDATE`, `DELETE`). After lunch, your **Java program** runs SQL for the first time (JDBC), and you learn the one rule that keeps it safe: the **PreparedStatement**.
+**Today:** joins across three tables and **outer joins** in the morning, then **changing data** (`INSERT`, `UPDATE`, `DELETE`). After lunch, you set up your first **JDBC** project: two dependencies and the database password in an environment variable.
 
 Check items off as you go. **"Done" = it works, it's committed, it's pushed to GitHub, and its link is on the class GitHub sheet.**
 
@@ -77,35 +77,12 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 > [!TIP] Finished early?
 > In the Run/Debug Configurations window, **Edit configuration templates…** sets `DB_PASSWORD` once for every **new** run configuration. Make a second class with a `main` and check it gets the variable.
 
-## After lunch: your first query (Workbook 7a §6-2, 45 min)
-
-**Instructor demo: JDBC.** Watch first; the finished code is [FirstQueryDemo.java](https://github.com/craigmckeachie/java-academy-demos/blob/main/src/main/java/com/pluralsight/workbook7a/jdbc/solutions/FirstQueryDemo.java){target="_blank"}. Then read pp. 107–116.
-
-**NorthwindTraders Part 1, steps 3–5** (p. 117), in `northwind-traders`:
-
-- [ ] Connect to Northwind (`jdbc:mysql://localhost:3306/northwind`), with `dataSource.setPassword(System.getenv("DB_PASSWORD"))`
-- [ ] Select all products and print each product's name. Your password check can go once this works.
-- [ ] **Before you push:** **Find in Files** for your password. **No results.**
-- [ ] Commit and push
-
-> [!NOTE] Part 2 is optional
-> Part 2 (p. 124) formats the product list. Part 4 shows the same four columns, so you'll practice it there.
-
-## Afternoon: PreparedStatement and SQL injection (Workbook 7a §6-3 and §6-4, 1 hour 25 min)
-
-**Instructor demo: PreparedStatement.** Watch first; the finished code is [SafeSearchDemo.java](https://github.com/craigmckeachie/java-academy-demos/blob/main/src/main/java/com/pluralsight/workbook7a/preparedstatements/solutions/SafeSearchDemo.java){target="_blank"}, and the unsafe one it replaces, [UnsafeSearchDemo.java](https://github.com/craigmckeachie/java-academy-demos/blob/main/src/main/java/com/pluralsight/workbook7a/preparedstatements/solutions/UnsafeSearchDemo.java){target="_blank"}. Then read pp. 119–129.
-
-- [ ] **NorthwindTraders Part 4** (p. 130), in `northwind-traders`. **Skip Part 3's menu**: list the categories, then ask for a category id.
-- [ ] Show that category's products (id, name, price, stock) with a **PreparedStatement**: `WHERE CategoryID = ?`
-- [ ] Try all three of p. 130's test inputs. None may crash the program or show the wrong products.
-- [ ] Commit and push. Not finished? It's first thing tomorrow.
-
-> [!TIP] Remember
-> **Anything a user types goes into SQL through a `?`, never with `+`.** Put a `?` in the SQL, then `setInt(1, ...)` or `setString(1, ...)` before `executeQuery()`. The first `?` is number **1**.
+> [!NOTE] Moved to tomorrow
+> Your first query (JDBC) and the PreparedStatement are on **Thursday**. Today ends with JDBC Setup.
 
 ## Finished early?
 
-- [ ] NorthwindTraders Part 2 (formatting) and Part 3 (the menu)
+- [ ] Read ahead for tomorrow: pp. 107–116 (your first query)
 - [ ] Joins question 4, or Nested Queries (p. 71)
 - [ ] [SQL Murder Mystery](https://mystery.knightlab.com/){target="_blank"}, [Lost at SQL](https://lost-at-sql.therobinlord.com/){target="_blank"}
 
@@ -115,8 +92,6 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 - **Your instructor** is always available. Ask early!
 - **`Access denied ... (using password: NO)`?** `DB_PASSWORD` isn't set for **this** program's run configuration. [Database Passwords: Stuck?](/java-academy-docs/handouts/database-passwords#stuck){target="_blank"}
 - **`BasicDataSource` or `org.apache.commons` is red?** The dependency isn't in `pom.xml`, or Maven wasn't reloaded (the Maven icon, top right of the pom).
-- **`Unknown database 'northwind'`?** The URL's database name, or Northwind isn't installed: check Workbench.
-- **Part 4 crashes on `1 OR 1=1`?** `Integer.parseInt` throws a `NumberFormatException` on text that isn't a number. Catch it (Week 3's `try`/`catch`) and ask again.
 - **`Duplicate entry` (error 1062)?** You pressed **Cmd+Enter**, which ran every statement in the file again. Run one statement at a time with **Cmd+Shift+Enter** / **Ctrl+Shift+Enter**. Data looks wrong? Run `Northwind.MySQL8.sql` again, from the command line.
 - **Error 1175 (safe update mode)?** Your `UPDATE` or `DELETE` needs a `WHERE` on the ID.
 - **A join gives thousands of rows?** The `ON` is missing or joins the wrong columns. Check the [Northwind diagram](/java-academy-docs/handouts/mysql-workbench#the-northwind-tables){target="_blank"}.
@@ -124,4 +99,4 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 ## End of day
 
 - [ ] `sql-exercises` has `joins.sql` and `insert-update-delete.sql`, pushed with Git commands
-- [ ] `northwind-traders` (Part 1, and Part 4 or as far as you got) is pushed and linked on the class GitHub sheet, with no password in the code
+- [ ] `northwind-traders` (JDBC Setup) is pushed and linked on the class GitHub sheet, with no password in the code

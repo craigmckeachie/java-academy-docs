@@ -29,16 +29,16 @@ For when you've **finished the required exercises** and want more. Stretch work 
 - **Level Up:** [SQLBolt](https://sqlbolt.com/), through lesson 12 (grouping and joins).
 - **Challenge:** [SQL Murder Mystery](https://mystery.knightlab.com/): solve a crime with joins and `WHERE`. Keep your queries in a `murder-mystery.sql` file.
 
-## Wednesday: changing data, JDBC, PreparedStatement (Workbook 7a §5–§6)
+## Wednesday–Thursday: changing data, JDBC, PreparedStatement (Workbook 7a §5–§6)
 
 - **Level Up:** NorthwindTraders Part 2 (formatting) and Part 3 (the menu), pp. 124–125.
 - **Level Up:** AI for test data (pp. 99–101): write a `CREATE TABLE` for something you know (games, songs, recipes; p. 97 shows how), ask an AI for 10 `INSERT` statements, **read every one** before you run it, and fix anything wrong by hand. Write in a comment what you had to fix.
 - **Challenge:** NorthwindTraders: add a menu option that searches products by part of their name, with `LIKE ?` and `setString(1, "%" + text + "%")` (p. 120).
 - **Challenge:** [Lost at SQL](https://lost-at-sql.therobinlord.com/) or the [DataLemur SQL game](https://datalemur.com/sql-game).
 
-## Thursday: MangoMusic (Workshop 7w)
+## Optional: MangoMusic (Workshop 7w)
 
-- **Level Up:** Bugs #4, #1 and #6, in that order.
+- **Level Up:** set it up and fix Bugs #2, #5 and #3 ([MangoMusic page](/java-academy-docs/handouts/mangomusic-workshop){target="_blank"}), then #4, #1 and #6, in that order.
 - **Challenge:** Feature #1, the Album Performance Leaderboard (p. 8). Write and check the SQL in Workbench first, then add it to `ReportsDao`.
 
 ## More practice

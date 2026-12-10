@@ -1,28 +1,31 @@
 ---
 publish: true
-title: "MangoMusic: 2-Hour Version"
+title: "MangoMusic (Optional)"
 section: "Exercises & Workshops"
 order: 4
 group: Week 9
 ---
 
-# Workshop: MangoMusic (2-Hour Version)
+# Workshop: MangoMusic (Optional)
 
 **MangoMusic** (Workshop 7w) is a music app that's already built, and mostly works. Your job is the one most developers do every day: open someone else's code, find what's broken, and fix it. It uses everything from this week: SQL, JDBC, and the PreparedStatement.
 
-**Time:** setup before lunch, then about 2 hours. **This week we do part of the workshop.** The table below says which tickets.
+> [!NOTE] Optional
+> We're not doing MangoMusic in class. Next week's StagePass workshop practices the same skill, finding and fixing bugs in someone else's code, in Spring Boot, like Capstone 3. Want more JDBC practice first? Do it on your own.
 
-| Ticket | Workshop page | This week |
+**Time:** about 25 minutes of setup, then about 2 hours. The table below says where to start.
+
+| Ticket | Workshop page | Order |
 |---|---|---|
-| Setup | p. 3 | **Required** |
-| **Bug #2**: View Artist Albums (Critical) | p. 6 | **Required**, first: the quick win |
-| **Bug #5**: Find Albums by Genre, SQL injection (Critical) | p. 7 | **Required** |
-| **Bug #3**: User Search, parameter binding (Medium) | p. 6 | **Required** |
+| Setup | p. 3 | First |
+| **Bug #2**: View Artist Albums (Critical) | p. 6 | First: the quick win |
+| **Bug #5**: Find Albums by Genre, SQL injection (Critical) | p. 7 | Next |
+| **Bug #3**: User Search, parameter binding (Medium) | p. 6 | Next |
 | Bugs #4, #1, #6 | pp. 6–7 | Optional, in that order |
 | Feature #1: Album Performance Leaderboard | p. 8 | Optional, after the bugs |
-| Features #2–#4, Bonus #1–#2 | pp. 8–11 | **Skip.** Not this week. |
+| Features #2–#4, Bonus #1–#2 | pp. 8–11 | Skip for now. |
 
-## Setup (before lunch, about 25 minutes)
+## Setup (about 25 minutes)
 
 - [ ] Download **`mangomusic-cli-broken.zip`** from the Week 9 materials in Brightspace and unzip it into your `workbook-7` folder.
 - [ ] In IntelliJ: **File → Open…**, pick the **`mangomusic-cli-broken`** folder, and wait for Maven to finish.
@@ -43,7 +46,7 @@ group: Week 9
   ```
   Then set `DB_PASSWORD` in `Main`'s run configuration ([how](/handouts/database-passwords#set-the-variable-in-intellij)).
 - [ ] Run **`Main`**. The home menu appears. Click through the menus once.
-- [ ] Put it on GitHub before you change anything else: **Git → GitHub → Share Project on GitHub** (public), first commit `Add MangoMusic starter`. Link it on the class GitHub sheet.
+- [ ] Put it on GitHub before you change anything else: **Git → GitHub → Share Project on GitHub** (public), first commit `Add MangoMusic starter`.
 
 **Check:** the app starts at the home menu, with no connection error.
 
@@ -57,7 +60,7 @@ group: Week 9
 6. **Fix it**, then **make the bug happen again**: it shouldn't.
 7. **Commit**, one commit per bug: `Fix artist albums column name`.
 
-## The three required bugs: where to look
+## The first three bugs: where to look
 
 These point you in a direction. The fix is yours.
 
