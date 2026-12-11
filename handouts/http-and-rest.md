@@ -96,7 +96,9 @@ Create, Read, Update, Delete: **CRUD**. Notice that `POST` has no ID in the URL 
 
 ## 4. Status codes: how did it go?
 
-The first digit tells you who's responsible:
+Every response starts with a three-digit number. The first digit tells you who's responsible:
+
+![Three panels. 200, all went well: the request worked and here's your data. 400, error with blame, it's your fault: bad request, check your input and try again. 500, error with shame, it's my fault: internal server error, the problem is on the server.](/images/spring/status-codes-comic.png)
 
 | Code | Name | Means | Whose problem? |
 |---|---|---|---|
@@ -109,6 +111,18 @@ The first digit tells you who's responsible:
 | `500` | Internal Server Error | The server crashed while answering | **The server's** (5xx): check the server's console |
 
 **2xx** = all good, **4xx** = **your** request was wrong (fix it), **5xx** = **the server** broke (not you: check the server's console). Also out there: 1xx (information) and 3xx (redirect: look somewhere else), which you won't need this week.
+
+### Each verb's usual answer
+
+What a well-built API answers for each verb. The Capstone 3 API answers exactly like this. The first API you build answers a POST with **200** instead of 201: that works too, because APIs don't all agree on every code.
+
+![One row per request, from a client to the API server mailbox and back. GET /api/products: 200 OK. POST /api/products: 201 Created. PUT /api/products/1025: 200 OK. DELETE /api/products/1025: 204 No Content. GET /api/products/999: 404 Not Found. A POST with an invalid request: 400 Bad Request. A POST that isn't allowed without logging in: 401 Unauthorized. A POST that hits a server error: 500 Internal Server Error. 2xx is success, 4xx a client error, 5xx a server error.](/images/spring/api-status-codes-cheat-sheet.png){style="max-width:520px;width:100%"}
+
+### All the common codes, at once
+
+**401 Unauthorized** means you need to log in first. You'll meet it in Week 11, when APIs ask for a login.
+
+![HTTP status codes infographic. 200 OK: the request succeeded. 201 Created: a new resource was made. 204 No Content: it worked, nothing to send back. 404 Not Found: nothing at that URL. 401 Unauthorized: log in first. 500 Internal Server Error: something broke on the server. Plus the five families: 1xx information, 2xx success, 3xx redirection, 4xx client error, 5xx server error.](/images/spring/http-status-codes-infographic.png){style="max-width:520px;width:100%"}
 
 ## 5. JSON in 30 seconds
 
@@ -128,6 +142,7 @@ APIs send data as **JSON**: text that looks a lot like Java objects and lists.
 - `[ ]` is a **list**.
 - Text is in **double quotes**; numbers and `true`/`false` are not.
 - No comma after the last item.
+- A value can be **another object** (or a list) inside the first one: `"address": { "city": "Boston" }`. Read it from the outside in: the user's `address`, then its `city`.
 
 A Java object turns into a JSON object: each getter becomes a key (`getFirstName()` → `"firstName"`). Spring does this for you.
 

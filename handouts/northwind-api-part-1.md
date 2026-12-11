@@ -12,7 +12,7 @@ This week you build a **Northwind API** one layer at a time. Today is the top la
 
 **You'll practice:** making a Spring Boot project, `@RestController`, `@GetMapping`, `@PathVariable`, `@PostMapping`, `@RequestBody`, and testing in Insomnia.
 
-**Watch first:** the demos "Your First Spring Boot App" and "Add One with POST". The finished demo code is [sakila-api-1-list](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/sakila-api-1-list){target="_blank"}: same idea, with actors instead of products.
+**Watch first:** the demos "Your First Spring Boot App" and "Add One with POST". The finished demo code is [sakila-api-1-list](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/sakila-api-1-list){target="_blank"} (the GETs) and [sakila-api-1b-post](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/sakila-api-1b-post){target="_blank"} (adds the POST): same idea, with actors instead of products.
 
 ## Step 1: Make the project
 
@@ -21,9 +21,10 @@ This week you build a **Northwind API** one layer at a time. Today is the top la
    **[Make northwind-api on start.spring.io](https://start.spring.io/#!type=maven-project&language=java&platformVersion=4.0.10&packaging=jar&configurationFileFormat=properties&jvmVersion=17&groupId=com.pluralsight&artifactId=northwind-api&name=northwind-api&packageName=com.pluralsight.northwindapi&dependencies=web){target="_blank"}**
 
 2. Check that the version says **4.0.10** (not the newest), then click **Generate**.
-3. Unzip it into your **`workbook-8`** folder. In IntelliJ: **File → Open…**, pick the `northwind-api` folder, and wait for Maven to finish.
-4. Run `NorthwindApiApplication` (the green ▶ next to `main`). The console says **Tomcat started on port 8080**.
-5. In Chrome, open `localhost:8080`. A **Whitelabel Error Page** (404) means it works: the server is up, there's just nothing there yet.
+3. **Once, before you open it:** in IntelliJ, **File → New Projects Setup → Settings for New Projects…** → **Build, Execution, Deployment → Build Tools → Maven** → set **Maven home path** to **Bundled (Maven 3)** → **OK**. (Projects from start.spring.io ask for a newer Maven that IntelliJ can't load yet. Already did this this morning? Skip it.)
+4. Unzip it into your **`workbook-8`** folder. In IntelliJ: **File → Open…**, pick the `northwind-api` folder, and wait for Maven to finish.
+5. Run `NorthwindApiApplication` (the green ▶ next to `main`). The console says **Tomcat started on port 8080**.
+6. In Chrome, open `localhost:8080`. A **Whitelabel Error Page** (404) means it works: the server is up, there's just nothing there yet.
 
 > [!WARNING] Use 4.0.10
 > Capstone 3 uses Spring Boot 4.0. The newest version on start.spring.io is different enough to cause surprises. If the link didn't keep 4.0.10, pick it by hand.
@@ -108,6 +109,7 @@ You'll keep building in this same project all week.
 | POST gives **400 Bad Request** | Is `productId` an `Integer`? Is the JSON valid (commas between pairs, double quotes, none after the last)? Is the **Body** set to **JSON** in Insomnia? |
 | A field comes back `null` after POST | The JSON key doesn't match the field name exactly: `productName`, not `productname` or `name`. |
 | IntelliJ shows Spring classes in red | Maven didn't finish: click the Maven icon (top right of the pom) to reload. |
+| **Cannot compile module ... configured for JVM target 5** | IntelliJ couldn't load the project's Maven. **Settings → Build, Execution, Deployment → Build Tools → Maven → Maven home path: Bundled (Maven 3)** → **OK**, then the Maven icon to reload, and run again. |
 
 ## Finished early?
 

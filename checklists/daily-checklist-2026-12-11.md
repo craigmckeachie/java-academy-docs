@@ -14,16 +14,20 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 
 - [ ] **Insomnia** opens, and you're signed in ([Check Insomnia Setup](/java-academy-docs/handouts/insomnia-setup){target="_blank"})
 - [ ] Make a **`workbook-8`** folder next to `workbook-7`: this week's projects go there
+- [ ] **IntelliJ, once:** **File → New Projects Setup → Settings for New Projects…** → **Build, Execution, Deployment → Build Tools → Maven** → **Maven home path: Bundled (Maven 3)** → **OK**. Without it, today's Spring Boot project won't run (*JVM target 5*)
 
 ## Morning: how the web talks (Workbook 8a §1-1, §1-3, §1-5, 1 hour 55 min)
 
 **Kickoff and talk: requests and responses.** Then **instructor demo: the four verbs in Insomnia.** Keep the [HTTP and REST](/java-academy-docs/handouts/http-and-rest){target="_blank"} page and the [REST Cheat Sheet](/java-academy-docs/handouts/rest-cheat-sheet){target="_blank"} open all week.
 
-- [ ] [Insomnia Practice](/java-academy-docs/handouts/insomnia-practice){target="_blank"}: all seven requests saved in a collection, with the status codes you expected
+- [ ] **Read JSON (5 min):** [HTTP and REST §5, JSON in 30 seconds](/java-academy-docs/handouts/http-and-rest#_5-json-in-30-seconds){target="_blank"}. Every response you see today is JSON: know an **object** `{ }`, a **list** `[ ]`, a **key** and its **value**
+- [ ] [Insomnia Practice](/java-academy-docs/handouts/insomnia-practice){target="_blank"}: all thirteen requests saved in a collection, with the status codes you expected. On **restful-api.dev**, watch your POST, PUT and DELETE really change the data
 - [ ] You can say what each part of a URL is: host, port, path, path variable, query parameter ([HTTP and REST §2](/java-academy-docs/handouts/http-and-rest#_2-the-parts-of-a-url){target="_blank"})
 
 > [!TIP] Remember
 > **GET** reads, **POST** creates, **PUT** updates, **DELETE** deletes: like `SELECT`, `INSERT`, `UPDATE` and `DELETE` last week. **2xx** = it worked, **4xx** = the request was wrong, **5xx** = the server broke.
+>
+> **JSON:** `{ }` is an object of `"key": value` pairs, `[ ]` is a list. Keys and text go in double quotes; numbers and `true`/`false` don't. **No comma after the last one.**
 
 ## Late morning: your first Spring Boot app (1 hour 25 min)
 
@@ -38,10 +42,10 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 
 ## After lunch: add with POST, and test your own API (2 hours 55 min)
 
-**Instructor demo: Add One with POST.** Watch first; same finished code as above.
+**Instructor demo: Add One with POST.** Watch first; the finished code is [sakila-api-1b-post](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/sakila-api-1b-post){target="_blank"}.
 
 - [ ] **Part 1, Step 5:** `POST /api/products` adds a product
-- [ ] All six checks in the page's **Test it in Insomnia** table, against **your own API**, saved in a **Northwind API** collection
+- [ ] **Test your own API in Insomnia:** send the six requests listed in Part 1's [Test it in Insomnia](/java-academy-docs/handouts/northwind-api-part-1#test-it-in-insomnia){target="_blank"} section to `localhost:8080`, and save them in a new collection named **Northwind API**. A request not working? Check the [REST Cheat Sheet](/java-academy-docs/handouts/rest-cheat-sheet){target="_blank"}
 - [ ] **Share Project on GitHub** (public) as `northwind-api`, commit, push, and link it on the class GitHub sheet
 
 > [!TIP] Changed the code? Restart.
@@ -64,5 +68,5 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 
 ## End of day
 
-- [ ] Insomnia Practice saved
+- [ ] Insomnia Practice saved (all thirteen requests)
 - [ ] `northwind-api` (Part 1) answers all six Insomnia checks, and is pushed and linked on the class GitHub sheet
