@@ -10,7 +10,7 @@ order: 2
 
 This week you build a **Northwind API** one layer at a time. Today is the top layer: a **controller** that answers requests from a list in memory. No database yet: that's Monday.
 
-**You'll practice:** making a Spring Boot project, `@RestController`, `@GetMapping`, `@PathVariable`, `@PostMapping`, `@RequestBody`, and testing in Insomnia.
+**You'll practice:** making a Spring Boot project, `@RestController`, `@GetMapping`, `@PathVariable`, `@PostMapping`, `@RequestBody`, and testing in Insomnia. Each one is explained in [Spring Annotations by Layer](/handouts/spring-annotations).
 
 **Watch first:** the demos "Your First Spring Boot App" and "Add One with POST". The finished demo code is [sakila-api-1-list](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/sakila-api-1-list){target="_blank"} (the GETs) and [sakila-api-1b-post](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/sakila-api-1b-post){target="_blank"} (adds the POST): same idea, with actors instead of products.
 

@@ -23,6 +23,10 @@ Browser (front end)  ──request──▶  API (back end)  ──SQL──▶ 
 
 **This week you build the middle box**, in Java with Spring Boot. Last week's JDBC code was the arrow on the right. In **Capstone 3** the front end (a store website) is already built: you fix and finish the API behind it.
 
+The same picture, drawn out: the browser sends a request across the network to the back-end server, which asks the database. The lists name tools you might hear about; this course uses **Java with Spring** and **MySQL**.
+
+![A hand-drawn web architecture. On the left, a front-end client: a web browser running a web application (HTML and JavaScript, with frameworks like React, Angular and Vue). In the middle, the network: an HTTP request goes to the back-end server, and a response comes back. On the right, the back-end server talks to a relational database. Lists name API languages (JavaScript, Java with Spring, C#, PHP, Python and others) and databases (MySQL, PostgreSQL, SQL Server, Oracle, plus NoSQL ones like MongoDB and Redis).](/images/web/web-architecture-overview.png)
+
 ## 1. One request, one response
 
 A **client** (your browser, Insomnia, a website's code) sends a request. A **server** (an API, like the Spring Boot app you build this week) sends back a response.
@@ -91,6 +95,10 @@ REST uses one URL per kind of thing (`/api/actors`) and the **verb** to say what
 
 Create, Read, Update, Delete: **CRUD**. Notice that `POST` has no ID in the URL (the server picks the ID), while `PUT` and `DELETE` do (they change one that already exists).
 
+**Why an API needs all four:** every screen in a typical app uses one of them. A list page **GET**s all, a detail page **GET**s one by its ID, an add form **POST**s, an edit form **PUT**s, and a delete button **DELETE**s.
+
+![Wireframes of an app's screens, linked by arrows. Three list pages (cards, a grid of cards with an Add button, and rows with Details and Edit links) lead to a detail page, an edit form with Save and Cancel, an add form, and a delete confirmation that asks "Are you sure you want to delete?" with Yes and Cancel. Each page's URL carries the item's id, like courses/details.html?courseId=5.](/images/web/application-ui-patterns.png)
+
 > [!TIP] Sending one in Insomnia?
 > The [REST Cheat Sheet](/handouts/rest-cheat-sheet) lists what each verb needs: the ID in the URL, the header, and the body.
 
@@ -98,7 +106,7 @@ Create, Read, Update, Delete: **CRUD**. Notice that `POST` has no ID in the URL 
 
 Every response starts with a three-digit number. The first digit tells you who's responsible:
 
-![Three panels. 200, all went well: the request worked and here's your data. 400, error with blame, it's your fault: bad request, check your input and try again. 500, error with shame, it's my fault: internal server error, the problem is on the server.](/images/spring/status-codes-comic.png)
+![Three panels. 200, all went well: the request worked and here's your data. 400, error with blame, it's your fault: bad request, check your input and try again. 500, error with shame, it's my fault: internal server error, the problem is on the server.](/images/spring/status-codes-comic.webp)
 
 | Code | Name | Means | Whose problem? |
 |---|---|---|---|
@@ -116,13 +124,13 @@ Every response starts with a three-digit number. The first digit tells you who's
 
 What a well-built API answers for each verb. The Capstone 3 API answers exactly like this. The first API you build answers a POST with **200** instead of 201: that works too, because APIs don't all agree on every code.
 
-![One row per request, from a client to the API server mailbox and back. GET /api/products: 200 OK. POST /api/products: 201 Created. PUT /api/products/1025: 200 OK. DELETE /api/products/1025: 204 No Content. GET /api/products/999: 404 Not Found. A POST with an invalid request: 400 Bad Request. A POST that isn't allowed without logging in: 401 Unauthorized. A POST that hits a server error: 500 Internal Server Error. 2xx is success, 4xx a client error, 5xx a server error.](/images/spring/api-status-codes-cheat-sheet.png){style="max-width:520px;width:100%"}
+![One row per request, from a client to the API server mailbox and back. GET /api/products: 200 OK. POST /api/products: 201 Created. PUT /api/products/1025: 200 OK. DELETE /api/products/1025: 204 No Content. GET /api/products/999: 404 Not Found. A POST with an invalid request: 400 Bad Request. A POST that isn't allowed without logging in: 401 Unauthorized. A POST that hits a server error: 500 Internal Server Error. 2xx is success, 4xx a client error, 5xx a server error.](/images/spring/api-status-codes-cheat-sheet.webp){style="max-width:520px;width:100%"}
 
 ### All the common codes, at once
 
 **401 Unauthorized** means you need to log in first. You'll meet it in Week 11, when APIs ask for a login.
 
-![HTTP status codes infographic. 200 OK: the request succeeded. 201 Created: a new resource was made. 204 No Content: it worked, nothing to send back. 404 Not Found: nothing at that URL. 401 Unauthorized: log in first. 500 Internal Server Error: something broke on the server. Plus the five families: 1xx information, 2xx success, 3xx redirection, 4xx client error, 5xx server error.](/images/spring/http-status-codes-infographic.png){style="max-width:520px;width:100%"}
+![HTTP status codes infographic. 200 OK: the request succeeded. 201 Created: a new resource was made. 204 No Content: it worked, nothing to send back. 404 Not Found: nothing at that URL. 401 Unauthorized: log in first. 500 Internal Server Error: something broke on the server. Plus the five families: 1xx information, 2xx success, 3xx redirection, 4xx client error, 5xx server error.](/images/spring/http-status-codes-infographic.webp){style="max-width:520px;width:100%"}
 
 ## 5. JSON in 30 seconds
 
@@ -156,3 +164,11 @@ A Java object turns into a JSON object: each getter becomes a key (`getFirstName
 | `POST` with a JSON body | `@PostMapping` and a parameter `@RequestBody Actor actor` |
 | `?name=chase` | `@RequestParam String name` |
 | The response body | Whatever the method **returns**, turned into JSON |
+
+Every annotation you'll use, layer by layer: [Spring Annotations by Layer](/handouts/spring-annotations).
+
+## Extra: how we got here
+
+Why do apps split into a front end and an API at all? Computing has swung back and forth between doing the work on the server and doing it on your machine.
+
+![The history of client-server architecture, in five eras. Mainframes (1960s–1980s): dumb terminals, all the work on the server. PCs (1990s): desktop apps did the thinking, servers sent data. Web development (2000s): simple browsers, servers did all the logic. APIs (2010s): rich browser apps like React and Angular, servers serve data through REST APIs. AI (2020s): you type a prompt, huge data centers do the thinking.](/images/web/client-server-history.webp){style="max-width:520px;width:100%"}

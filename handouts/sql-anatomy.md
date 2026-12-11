@@ -55,6 +55,10 @@ You **write** `SELECT` first, but the database **runs** it almost last. Knowing 
 - **Why can't `WHERE` use `COUNT(*)`?** `WHERE` runs (step 2) before there are any groups to count (step 3). Use `HAVING`.
 - **Why can `ORDER BY` use a name from `AS`?** It runs last (step 6), after `SELECT` has named the column: `ORDER BY avg_rate` works.
 
+**The same order, as one picture** (handy before Assessment 3). Its example uses short **table aliases** (`employees e`), so `e.status` means the `status` column of `employees`.
+
+![The SQL SELECT statement cheat sheet. One query with SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING and ORDER BY, then a panel per clause. Order of events, how SQL runs it: 1 FROM and JOIN build the dataset, 2 WHERE filters rows, 3 GROUP BY groups the rows, 4 HAVING filters groups, 5 SELECT picks the columns, 6 ORDER BY sorts the results. A cooking version of the same order, and a mnemonic, F W G H S O.](/images/sql/sql-select-cheat-sheet.webp){style="max-width:520px;width:100%"}
+
 ## 3. Same parts, different shapes
 
 Most queries use only a few clauses. The highlighted part is what each one adds.

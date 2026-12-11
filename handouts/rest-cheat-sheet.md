@@ -84,3 +84,7 @@ DELETE http://localhost:8080/api/actors/2
 - The **method** is the dropdown to the left of the URL.
 - Picking **Body → JSON** adds the `Content-Type: application/json` header for you. Check the **Headers** tab if a POST or PUT gives **400** or **415**.
 - Body text turns red? Look for a missing double quote, a missing comma between properties, or an extra comma after the last one.
+
+The same ideas as one picture. Its **Authentication Testing** row (register, log in, send the token, 401) is Week 11: you'll log in to an API and send a **token** with each request. Capstone 3's API works that way.
+
+![Insomnia cheat sheet. Why Insomnia: test an API without building a front end. Standard CRUD operations, each with its request: create (POST /api/products with a JSON body and the Content-Type header), read (GET /api/products, GET /api/products/42), update (PUT /api/products/42 with a JSON body), delete (DELETE /api/products/42), and list, filter and search with query parameters like ?search=laptop. Authentication testing: register, log in to get a token, send the token in an Authorization: Bearer header, log out, and a 401 Unauthorized without a token. Quick tips: save requests in collections, check status codes.](/images/spring/insomnia-cheat-sheet.webp){style="max-width:520px;width:100%"}

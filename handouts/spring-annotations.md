@@ -1,0 +1,169 @@
+---
+publish: true
+title: Spring Annotations
+section: Spring
+order: 4
+---
+
+# Spring Annotations by Layer
+
+An **annotation** is a label that starts with `@`, written just above a class, a method or a parameter. It doesn't run any code itself. It tells Spring what that piece is for, and Spring does the work: `@GetMapping` tells Spring "send GET requests here", so you never write the code that reads requests yourself.
+
+This page lists the annotations you'll use, grouped by **layer**: the part of the app they belong to. Each section says when you meet it, so don't worry about the ones you haven't reached yet.
+
+## The layers
+
+A request comes in at the top and works its way down to the database. The answer comes back up the same way.
+
+```text
+Insomnia or a website
+        │  HTTP request
+        ▼
+  Controller    @RestController       reads the request, picks the method, returns the answer
+        │
+        ▼
+  Service       @Service              the app's rules (added Week 10, Tuesday)
+        │
+        ▼
+  Repository    JpaRepository         talks to the database for you
+        │  SQL
+        ▼
+  Database      MySQL                 the tables
+```
+
+The **model** (`Actor`, `Product`) is the data that travels between the layers. From Monday it's also an **entity**: a class that matches a table.
+
+## Startup
+
+Week 10. start.spring.io writes it for you.
+
+| Annotation | What it does |
+|---|---|
+| `@SpringBootApplication`<br>on the class with `main` | Starts Spring, and tells it to look for your other classes in **this package and the packages inside it** |
+
+That second part is why your `controller` and `model` packages must sit **inside** the package that holds this class. A controller outside it is never found, and its URLs give a Whitelabel 404.
+
+## Controller (the web layer)
+
+```java
+@RestController
+@RequestMapping("/api/actors")
+public class ActorController {
+
+    @GetMapping("/{id}")
+    public Actor getActorById(@PathVariable int id) { ... }
+
+    @PostMapping
+    public Actor addActor(@RequestBody Actor actor) { ... }
+}
+```
+
+Week 10, all of them.
+
+| Annotation | What it does | Example |
+|---|---|---|
+| `@RestController`<br>on the class | Makes it an API controller: what its methods **return** goes back as JSON | `@RestController` |
+| `@RequestMapping`<br>on the class | The start of every URL in the class | `@RequestMapping("/api/actors")` |
+| `@GetMapping`<br>on a method | Sends **GET** requests here. Extra path picks a different URL | `@GetMapping`<br>`@GetMapping("/{id}")` |
+| `@PostMapping`<br>on a method | Sends **POST** requests here (add one) | `@PostMapping` |
+| `@PutMapping`<br>on a method | Sends **PUT** requests here (change one) | `@PutMapping("/{id}")` |
+| `@DeleteMapping`<br>on a method | Sends **DELETE** requests here (remove one) | `@DeleteMapping("/{id}")` |
+| `@PathVariable`<br>on a parameter | Copies a piece of the **path** into the parameter. The name in `{ }` must match the parameter's | `/api/actors/2`<br>`@PathVariable int id` |
+| `@RequestParam`<br>on a parameter | Copies a **query string** value (after `?`). With `required = false` it's optional, and `null` when missing | `/api/actors?lastName=CHASE`<br>`@RequestParam(required = false) String lastName` |
+| `@RequestBody`<br>on a parameter | Turns the request's **JSON body** into a Java object | `@RequestBody Actor actor` |
+
+> [!TIP] @PathVariable or @RequestParam?
+> **Path** (`/actors/2`) picks **one** thing by its ID. **Query parameter** (`/actors?lastName=CHASE`) **filters** or searches a list. See [HTTP and REST §2](/handouts/http-and-rest#_2-the-parts-of-a-url).
+
+**Not an annotation, but it lives here: `ResponseEntity`.** Return a `ResponseEntity<Actor>` instead of an `Actor` when you need to choose the **status code**: `ResponseEntity.ok(actor)` for 200, `ResponseEntity.notFound().build()` for 404. Week 10.
+
+## Model and entity (the data)
+
+```java
+@Entity
+@Table(name = "actor")
+public class Actor {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "actor_id")
+    private Integer actorId;
+
+    @Column(name = "first_name")
+    private String firstName;
+    ...
+}
+```
+
+Week 10, from Monday.
+
+| Annotation | What it does | Example |
+|---|---|---|
+| `@Entity`<br>on the class | Says the class matches a **database table**: one object per row | `@Entity` |
+| `@Table`<br>on the class | The table's name, when it isn't the class name | `@Table(name = "products")` |
+| `@Id`<br>on a field | The **primary key** | `@Id` |
+| `@GeneratedValue`<br>on the `@Id` field | The **database** picks the ID (`AUTO_INCREMENT`), so a new object has none until it's saved | `@GeneratedValue(`<br>`strategy = GenerationType.IDENTITY)` |
+| `@Column`<br>on a field | The column's name, when Spring's guess is wrong | `@Column(name = "ProductName")` |
+| `@ManyToOne`<br>on a field | This row points to **one** row of another table (many cities, one country) | `@ManyToOne`<br>`private Country country;` |
+| `@JoinColumn`<br>with `@ManyToOne` | The column that holds the other row's ID (the foreign key) | `@JoinColumn(name = "country_id")` |
+
+> [!WARNING] Northwind needs @Column on every field
+> Spring guesses column names by turning `productName` into `product_name`. Sakila's columns look like that, so its guesses work. Northwind's columns are `ProductID`, `ProductName`, and so on, so **every** field needs `@Column(name = "...")` with the exact column name. A wrong guess shows up as `Unknown column`.
+
+## Repository (the database layer)
+
+```java
+public interface ActorRepository extends JpaRepository<Actor, Integer> {
+    List<Actor> findByLastName(String lastName);
+}
+```
+
+There's **no annotation to write here**. A repository is an **interface** that `extends JpaRepository<Entity, IdType>`, and Spring writes the class for you, with `findAll()`, `findById()`, `save()` and `deleteById()` already in it. A method named like `findByLastName` is a **derived query**: Spring builds the SQL from the name. (You may see `@Repository` on one; it does no harm, but it isn't needed.) Week 10, from Monday.
+
+## Service (the app's rules)
+
+```java
+@Service
+public class ActorService {
+    private final ActorRepository actorRepository;
+
+    public ActorService(ActorRepository actorRepository) {
+        this.actorRepository = actorRepository;
+    }
+}
+```
+
+Week 10, from Tuesday.
+
+| Annotation | What it does |
+|---|---|
+| `@Service`<br>on the class | Marks it as a service, so Spring makes **one** of it and hands it to any class that asks |
+| `@Autowired`<br>on a constructor | Tells Spring to fill the constructor's parameters. With only **one** constructor it's optional, so it's often left out |
+
+Asking for what you need in the **constructor**, and letting Spring hand it over, is called **dependency injection**. The controller asks for the service the same way, and the service asks for the repository. Week 11 explains how Spring does it.
+
+## Tests
+
+| Annotation | What it does | You meet it |
+|---|---|---|
+| `@Test`<br>on a method | Marks a test method (JUnit) | Week 5 |
+| `@DataJpaTest`<br>on a test class | Starts just the database layer, so a test can call a repository | Week 10 |
+
+## Security (Week 11 and Capstone 3)
+
+| Annotation | What it does | Example |
+|---|---|---|
+| `@PreAuthorize`<br>on a controller method | Lets the request in only if the user is allowed: otherwise **401** (not logged in) or **403** (logged in, wrong role) | `@PreAuthorize("hasRole('ROLE_ADMIN')")`<br>`@PreAuthorize("permitAll()")` |
+
+Capstone 3's starter already uses it on its products: anyone can read them, only an admin can add, change or delete one.
+
+## Stuck?
+
+| What you see | Look at |
+|---|---|
+| **Whitelabel 404** on a URL you wrote | `@RestController` on the class, the path in `@RequestMapping` and the method's mapping, and the package (inside the `@SpringBootApplication` one) |
+| **405 Method Not Allowed** | The URL is right but the verb isn't: a POST sent to a method with only `@GetMapping` |
+| **400** with a path ID | The URL has text where a number goes: `/api/actors/abc` |
+| **500** on a URL with an ID | The name in `{ }` and the `@PathVariable` parameter's name don't match: `{id}` with `Long num`. The console says `Missing URI template variable` |
+| A POST field comes back `null` | The JSON key doesn't match the field name exactly, or `@RequestBody` is missing |
+| **Unknown column** | The entity's `@Column` name (Northwind: the exact PascalCase name) |
