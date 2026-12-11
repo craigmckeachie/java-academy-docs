@@ -107,8 +107,16 @@ Week 10, from Monday.
 | `@ManyToOne`<br>on a field | This row points to **one** row of another table (many cities, one country) | `@ManyToOne`<br>`private Country country;` |
 | `@JoinColumn`<br>with `@ManyToOne` | The column that holds the other row's ID (the foreign key) | `@JoinColumn(name = "country_id")` |
 
-> [!WARNING] Northwind needs @Column on every field
-> Spring guesses column names by turning `productName` into `product_name`. Sakila's columns look like that, so its guesses work. Northwind's columns are `ProductID`, `ProductName`, and so on, so **every** field needs `@Column(name = "...")` with the exact column name. A wrong guess shows up as `Unknown column`.
+> [!WARNING] Northwind needs @Column on every field, plus one line
+> Spring guesses column names by turning `productName` into `product_name`. Sakila's columns look like that, so its guesses work. Northwind's columns are `ProductID`, `ProductName`, and so on, so **every** field needs `@Column(name = "...")` with the exact column name.
+>
+> And by default Spring rewrites even those names (`ProductName` becomes `product_name`). This line in `application.properties` makes it use them exactly as written:
+>
+> ```properties
+> spring.jpa.hibernate.naming.physical-strategy=org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+> ```
+>
+> A name Spring got wrong shows up as `Unknown column` in the console. Read the SQL just above it to see the name it used.
 
 ## Repository (the database layer)
 
@@ -166,4 +174,4 @@ Capstone 3's starter already uses it on its products: anyone can read them, only
 | **400** with a path ID | The URL has text where a number goes: `/api/actors/abc` |
 | **500** on a URL with an ID | The name in `{ }` and the `@PathVariable` parameter's name don't match: `{id}` with `Long num`. The console says `Missing URI template variable` |
 | A POST field comes back `null` | The JSON key doesn't match the field name exactly, or `@RequestBody` is missing |
-| **Unknown column** | The entity's `@Column` name (Northwind: the exact PascalCase name) |
+| **Unknown column** | Read the SQL above the error for the name Spring used. Then the entity's `@Column` name, and (Northwind) the `physical-strategy` line in `application.properties` |

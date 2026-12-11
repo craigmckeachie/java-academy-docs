@@ -14,7 +14,6 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 
 - [ ] **Insomnia** opens, and you're signed in ([Check Insomnia Setup](/java-academy-docs/handouts/insomnia-setup){target="_blank"})
 - [ ] Make a **`workbook-8`** folder next to `workbook-7`: this week's projects go there
-- [ ] **IntelliJ, once:** **File → New Projects Setup → Settings for New Projects…** → **Build, Execution, Deployment → Build Tools → Maven** → **Maven home path: Bundled (Maven 3)** → **OK**. Without it, today's Spring Boot project won't run (*JVM target 5*)
 
 ## Morning: how the web talks (Workbook 8a §1-1, §1-3, §1-5, 1 hour 55 min)
 
@@ -35,7 +34,9 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 
 **[Northwind API, Part 1](/java-academy-docs/handouts/northwind-api-part-1){target="_blank"}, Steps 1–4:**
 
-- [ ] `northwind-api` made from the page's link (**Spring Boot 4.0.10**), opened in IntelliJ, and running: `localhost:8080` shows a Whitelabel 404
+- [ ] `northwind-api` made from the page's link (**Spring Boot 4.0.10**) and opened in IntelliJ
+- [ ] Right after opening it, its Maven set to **Bundled** and reloaded ([Set Maven for Spring Boot](/java-academy-docs/handouts/spring-boot-maven){target="_blank"}). Do this for **every** new Spring Boot project
+- [ ] Running: `localhost:8080` shows a Whitelabel 404
 - [ ] `Product` in a `model` package, with an **`Integer`** `productId`
 - [ ] `ProductController`: `GET /api/products` shows four products as JSON
 - [ ] `GET /api/products/2` shows Chang

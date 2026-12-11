@@ -17,7 +17,7 @@ Keep [Spring Annotations by Layer](/handouts/spring-annotations) open: it has ev
 ## Step 1: Make the project
 
 1. **[Make interview-api on start.spring.io](https://start.spring.io/#!type=maven-project&language=java&platformVersion=4.0.10&packaging=jar&configurationFileFormat=properties&jvmVersion=17&groupId=com.pluralsight&artifactId=interview-api&name=interview-api&packageName=com.pluralsight.interviewapi&dependencies=web){target="_blank"}**: Spring Boot **4.0.10**, Java 17, the **Spring Web** dependency, all filled in. Click **Generate**.
-2. Unzip it into your **`workbook-8`** folder, then **File → Open…** in IntelliJ and wait for Maven. (If the first run says *JVM target 5*, set IntelliJ's Maven to **Bundled**: see [Northwind API Part 1's Stuck? table](/handouts/northwind-api-part-1#stuck).)
+2. Unzip it into your **`workbook-8`** folder, then **File → Open…** in IntelliJ then set its Maven to **Bundled** and reload: [Set Maven for Spring Boot](/handouts/spring-boot-maven) (every new Spring Boot project).
 3. Inside `com.pluralsight.interviewapi`, make two packages: **`model`** and **`controller`**.
 
 ## Step 2: Paste the starter code
