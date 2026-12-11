@@ -76,6 +76,40 @@ This week you build a **Northwind API** one layer at a time. Today is the top la
 2. Give it the next ID (`products.size() + 1`), add it to the list, and return it.
 3. Restart, then test it in **Insomnia** (next section).
 
+> [!TIP] JSON keys are camelCase, like your fields
+> Spring matches each JSON key to a field with **exactly** the same name. Write `"productName"` and `"unitPrice"`, the way they're spelled in `Product`, **not** Northwind's `ProductName` and `UnitPrice`. A key that doesn't match isn't an error: that field just comes back `null`. (Northwind's spelling only matters Monday, between Java and the database.)
+
+## Step 6 (optional): Update with PUT, then DELETE
+
+Done with the six checks? Add the last two verbs. Start with **PUT**.
+
+**PUT `/api/products/{id}`** changes a product's name and price:
+
+```java
+    @PutMapping("/{id}")
+    public Product updateProduct(@PathVariable int id, @RequestBody Product changes) {
+        // TODO: loop over products. When the ID matches,
+        //       copy the name and price from changes, and return the product.
+        // TODO: no match? return null
+    }
+```
+
+It takes **two** things: the ID from the URL (`@PathVariable`), and the new values from the body (`@RequestBody`). Look at `getProductById` for the loop.
+
+**DELETE `/api/products/{id}`** removes a product, and sends back nothing:
+
+```java
+    @DeleteMapping("/{id}")
+    public void deleteProduct(@PathVariable int id) {
+        // TODO: loop with an index. When the ID matches,
+        //       products.remove(index), then return.
+    }
+```
+
+Use a loop with an `index` (`for (int index = 0; ...)`), not a for-each loop: Java doesn't let you remove from a list while a for-each loop is walking through it.
+
+Restart, then test them with rows 7–10 of the table below.
+
 ## Test it in Insomnia
 
 In Insomnia, make a collection **Northwind API** and save one request per row. Run them in order. Not working? Check the [REST Cheat Sheet](/java-academy-docs/handouts/rest-cheat-sheet){target="_blank"}.
@@ -88,6 +122,17 @@ In Insomnia, make a collection **Northwind API** and save one request per row. R
 | 4 | POST | `http://localhost:8080/api/products` | `{ "productName": "Mishi Kobe Niku", "unitPrice": 97.00 }` | 200, the new product with `productId` 5 |
 | 5 | GET | `http://localhost:8080/api/products` | | Five products |
 | 6 | | *Restart the app*, then run request 5 again | | Four products again: the list lives in memory |
+
+**Optional (Step 6):** restart first, so you start from the four products.
+
+| # | Verb | URL | Body (JSON) | You should get |
+|---|---|---|---|---|
+| 7 | PUT | `http://localhost:8080/api/products/2` | `{ "productName": "Chang Tea", "unitPrice": 20.00 }` | 200, Chang Tea at 20.00 |
+| 8 | DELETE | `http://localhost:8080/api/products/3` | | 200, and an empty body |
+| 9 | GET | `http://localhost:8080/api/products` | | Three products, Chang Tea among them, and no 3 |
+| 10 | POST | `http://localhost:8080/api/products` | request 4's body | 200, but look at the new `productId` |
+
+**Notice:** after request 10 there are **two** products with ID 4. `products.size() + 1` only works if nothing is ever deleted. On Monday the database picks the IDs, and this can't happen.
 
 ## Commit and push
 
@@ -113,5 +158,6 @@ You'll keep building in this same project all week.
 
 ## Finished early?
 
+- Step 6, if you haven't: PUT, then DELETE.
 - Add `GET /api/products/count`, which returns how many products are in the list.
 - Add `GET /api/products/search?name=chai` with `@RequestParam String name`, returning the products whose name contains that text (ignore upper and lower case).

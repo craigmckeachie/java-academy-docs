@@ -54,6 +54,7 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 
 ## Finished early?
 
+- [ ] **Part 1, Step 6 (optional):** update a product with **PUT**, then remove one with **DELETE**, and test them with rows 7–10 of the Insomnia table
 - [ ] Part 1's **Finished early?** (a count, and a search with `@RequestParam`)
 - [ ] Workbook 8a p. 8 (DevTools Network tab) on a site you use, and pp. 16–21 (reading and writing JSON)
 - [ ] Workbook 8a p. 31, Exercise 4: free APIs in your browser
