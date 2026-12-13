@@ -69,13 +69,13 @@ Week 10, all of them.
 | `@PutMapping`<br>on a method | Sends **PUT** requests here (change one) | `@PutMapping("/{id}")` |
 | `@DeleteMapping`<br>on a method | Sends **DELETE** requests here (remove one) | `@DeleteMapping("/{id}")` |
 | `@PathVariable`<br>on a parameter | Copies a piece of the **path** into the parameter. The name in `{ }` must match the parameter's | `/api/actors/2`<br>`@PathVariable int id` |
-| `@RequestParam`<br>on a parameter | Copies a **query string** value (after `?`). With `required = false` it's optional, and `null` when missing | `/api/actors?lastName=CHASE`<br>`@RequestParam(required = false) String lastName` |
+| `@RequestParam`<br>on a parameter | Copies a **query string** value (after `?`). Required unless you write `@RequestParam(required = false)`: then it's optional, and `null` when missing | `/api/actors/search?name=chase`<br>`@RequestParam String name` |
 | `@RequestBody`<br>on a parameter | Turns the request's **JSON body** into a Java object | `@RequestBody Actor actor` |
 
 > [!TIP] @PathVariable or @RequestParam?
-> **Path** (`/actors/2`) picks **one** thing by its ID. **Query parameter** (`/actors?lastName=CHASE`) **filters** or searches a list. See [HTTP and REST §2](/handouts/http-and-rest#_2-the-parts-of-a-url).
+> **Path** (`/actors/2`) picks **one** thing by its ID. **Query parameter** (`/actors/search?name=chase`) **filters** or searches a list. See [HTTP and REST §2](/handouts/http-and-rest#_2-the-parts-of-a-url).
 
-**Not an annotation, but it lives here: `ResponseEntity`.** Return a `ResponseEntity<Actor>` instead of an `Actor` when you need to choose the **status code**: `ResponseEntity.ok(actor)` for 200, `ResponseEntity.notFound().build()` for 404. Week 10.
+**Not an annotation, but it lives here: `ResponseEntity`.** Return a `ResponseEntity<Actor>` instead of an `Actor` when you need to choose the **status code**: `ResponseEntity.ok(actor)` for 200, `ResponseEntity.notFound().build()` for 404, `ResponseEntity.status(HttpStatus.CREATED).body(actor)` for 201 (after a POST), and `ResponseEntity.noContent().build()` for 204 (after a DELETE; the method returns `ResponseEntity<Void>`). Week 10.
 
 ## Model and entity (the data)
 
@@ -126,7 +126,7 @@ public interface ActorRepository extends JpaRepository<Actor, Integer> {
 }
 ```
 
-There's **no annotation to write here**. A repository is an **interface** that `extends JpaRepository<Entity, IdType>`, and Spring writes the class for you, with `findAll()`, `findById()`, `save()` and `deleteById()` already in it. A method named like `findByLastName` is a **derived query**: Spring builds the SQL from the name. (You may see `@Repository` on one; it does no harm, but it isn't needed.) Week 10, from Monday.
+There's **no annotation to write here**. A repository is an **interface** that `extends JpaRepository<Entity, IdType>`, and Spring writes the class for you, with `findAll()`, `findById()`, `save()` and `deleteById()` already in it. A method named like `findByLastName` is a **derived query**: Spring builds the SQL from the name (see [Derived Queries](/handouts/derived-queries)). (You may see `@Repository` on one; it does no harm, but it isn't needed.) Week 10, from Monday.
 
 ## Service (the app's rules)
 

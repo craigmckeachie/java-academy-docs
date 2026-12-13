@@ -48,17 +48,17 @@ Content-Type: application/json
 ## PUT (update)
 
 ```http
-PUT http://localhost:8080/api/actors/2
+PUT http://localhost:8080/api/actors/201
 Content-Type: application/json
 
 {
-  "firstName": "NICK",
-  "lastName": "WAHLBERG-SMITH"
+  "firstName": "ADA",
+  "lastName": "LOVELACE-KING"
 }
 ```
 
 - Make sure the HTTP method is **PUT**.
-- You **do want an id** in the URL, so you tell the server which one to update.
+- You **do want an id** in the URL, so you tell the server which one to update. Once your API saves to a database, use a row **you created**: a PUT really changes it.
 - You need an HTTP header to tell the server the body is JSON:
   ```http
   Content-Type: application/json
@@ -70,12 +70,12 @@ Content-Type: application/json
 ## DELETE
 
 ```http
-DELETE http://localhost:8080/api/actors/2
+DELETE http://localhost:8080/api/actors/201
 ```
 
 - Make sure the HTTP method is **DELETE**.
 - The URL comes after the HTTP method.
-- **Put the id** at the end of the URL.
+- **Put the id** at the end of the URL. Once your API saves to a database, delete only a row **you created**: most real rows are used by other tables, and the database refuses (a 500).
 - No headers needed.
 - No body needed.
 

@@ -122,7 +122,7 @@ Every response starts with a three-digit number. The first digit tells you who's
 
 ### Each verb's usual answer
 
-What a well-built API answers for each verb. The Capstone 3 API answers exactly like this. The first API you build answers a POST with **200** instead of 201: that works too, because APIs don't all agree on every code.
+What a well-built API answers for each verb. The Capstone 3 API answers exactly like this. The first API you build answers a POST with **200** instead of 201 (from Week 10's Tuesday, yours answers 201): that works too, because APIs don't all agree on every code.
 
 ![One row per request, from a client to the API server mailbox and back. GET /api/products: 200 OK. POST /api/products: 201 Created. PUT /api/products/1025: 200 OK. DELETE /api/products/1025: 204 No Content. GET /api/products/999: 404 Not Found. A POST with an invalid request: 400 Bad Request. A POST that isn't allowed without logging in: 401 Unauthorized. A POST that hits a server error: 500 Internal Server Error. 2xx is success, 4xx a client error, 5xx a server error.](/images/spring/api-status-codes-cheat-sheet.webp){style="max-width:520px;width:100%"}
 
