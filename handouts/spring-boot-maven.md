@@ -8,9 +8,14 @@ order: 20
 
 # Set Maven for Every New Spring Boot Project
 
-Do this **every time** you open a new project made on **start.spring.io**: today's, tomorrow's, Capstone 3's. It takes 30 seconds.
+Do this **every time** you open a new project that has a **`.mvn`** folder in it. Every project you download from **start.spring.io** has one. It takes 30 seconds.
 
-**Why:** projects from start.spring.io ask for a newer Maven than IntelliJ can load yet. IntelliJ then can't read the project, and the first run fails. Setting it once in **New Projects Setup** doesn't help, because IntelliJ didn't make the project: start.spring.io did, and its project brings its own Maven choice. So the setting goes on **each** project.
+**Why:** the `.mvn` folder holds a **Maven wrapper**: a note saying which Maven version the project wants. IntelliJ follows that note instead of using its own Maven, and the version start.spring.io asks for is newer than IntelliJ can load yet. IntelliJ then can't read the project, and the first run fails. Picking **Bundled** tells IntelliJ to use its own Maven instead. Setting it once in **New Projects Setup** doesn't help, because the wrapper comes with each project. So the setting goes on **each** project.
+
+> [!TIP] Not sure? Look for `.mvn`
+> In IntelliJ's **Project** panel, look at the project's top folder, next to `src` and `pom.xml`.
+> - **`.mvn` is there** (start.spring.io downloads, the **demo-backend** zip): do the steps below.
+> - **No `.mvn`** (the **StagePass** zip, the **Capstone 3** starter): IntelliJ uses its own Maven already. Skip this page. If the errors in [Forgot?](#forgot-this-is-what-you-ll-see) show up anyway, do the steps.
 
 ## Steps
 
@@ -21,11 +26,13 @@ Do this **every time** you open a new project made on **start.spring.io**: today
 3. On the left: **Build, Execution, Deployment → Build Tools → Maven**.
 4. **Maven home path:** open the list and pick **Bundled (Maven 3)**. The line under it shows the version, **3.9** and something.
 5. Click **OK**.
-6. Reload the project: open the **Maven** panel (the **m** icon on the right edge of IntelliJ) and click **Reload All Maven Projects** (the circling arrows, first button at the top).
-7. Wait for the progress bar at the bottom to finish. Then run the `...Application` class (the green ▶ next to `main`).
+6. Wait for the progress bar at the bottom to finish. IntelliJ usually reloads the project by itself after **OK**.
+7. **Check it worked:** open the **Maven** panel (the **m** icon on the right edge of IntelliJ). Your project shows **Lifecycle** and **Dependencies** under it, and `import org.springframework...` lines aren't red.
+   - **Not yet?** Reload it yourself: click **Reload All Maven Projects** (the circling arrows, first button at the top of the Maven panel), and wait for the progress bar again.
+8. Run the `...Application` class (the green ▶ next to `main`).
 
-> [!TIP] Check it worked
-> The **Maven** panel lists your project with **Lifecycle** and **Dependencies** under it, and `import org.springframework...` lines aren't red.
+> [!TIP] Why step 7 is sometimes needed and sometimes not
+> Changing the Maven setting usually makes IntelliJ reload the project on its own. Sometimes it doesn't, for example when the first load had already failed before you changed the setting. Clicking reload when you didn't need to does no harm.
 
 ## Forgot? This is what you'll see
 
@@ -48,5 +55,5 @@ Sometimes IntelliJ doesn't load the dependencies by itself, even with Bundled se
 
 Added a dependency to `pom.xml` later (like Spring Data JPA on Monday)? It's the same: click the **m**, then the refresh icon. IntelliJ also shows a small floating **m** button with arrows in the top right of `pom.xml`: that does the same thing.
 
-> [!NOTE] Only Spring Boot projects
-> Your other Maven projects (made with IntelliJ's **New Project**) already use Bundled. A project you open again tomorrow keeps the setting: it's only for each **new** download from start.spring.io.
+> [!NOTE] Only projects with a wrapper
+> Your other Maven projects (made with IntelliJ's **New Project**) have no `.mvn` folder and already use Bundled. A project you open again tomorrow keeps the setting: it's only for each **new** project that has a `.mvn` folder.

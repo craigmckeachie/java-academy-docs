@@ -106,6 +106,8 @@ Week 10, from Monday.
 | `@Column`<br>on a field | The column's name, when Spring's guess is wrong | `@Column(name = "ProductName")` |
 | `@ManyToOne`<br>on a field | This row points to **one** row of another table (many cities, one country) | `@ManyToOne`<br>`private Country country;` |
 | `@JoinColumn`<br>with `@ManyToOne` | The column that holds the other row's ID (the foreign key) | `@JoinColumn(name = "country_id")` |
+| `fetch = FetchType.LAZY`<br>inside `@ManyToOne` | Load the other row only when something calls its getter. Without it, `@ManyToOne` loads it right away (eager) | `@ManyToOne(fetch = FetchType.LAZY)` |
+| `@JsonIgnoreProperties`<br>on the class | Leaves fields out of the JSON. With a lazy `@ManyToOne`, it hides Hibernate's placeholder field | `@JsonIgnoreProperties(`<br>`"hibernateLazyInitializer")` |
 
 > [!WARNING] Northwind needs @Column on every field, plus one line
 > Spring guesses column names by turning `productName` into `product_name`. Sakila's columns look like that, so its guesses work. Northwind's columns are `ProductID`, `ProductName`, and so on, so **every** field needs `@Column(name = "...")` with the exact column name.
@@ -127,6 +129,12 @@ public interface ActorRepository extends JpaRepository<Actor, Integer> {
 ```
 
 There's **no annotation to write here**. A repository is an **interface** that `extends JpaRepository<Entity, IdType>`, and Spring writes the class for you, with `findAll()`, `findById()`, `save()` and `deleteById()` already in it. A method named like `findByLastName` is a **derived query**: Spring builds the SQL from the name (see [Derived Queries](/handouts/derived-queries)). (You may see `@Repository` on one; it does no harm, but it isn't needed.) Week 10, from Monday.
+
+When a name can't say it, write the query yourself in **JPQL** (class and field names, not tables and columns):
+
+| Annotation | What it does | Example |
+|---|---|---|
+| `@Query`<br>on a repository method | Runs the JPQL you write. `LEFT JOIN FETCH` loads the related rows in the same query, so there's no N+1 problem | `@Query("SELECT c FROM City c`<br>`LEFT JOIN FETCH c.country")`<br>`List<City> findAllWithCountry();` |
 
 ## Service (the app's rules)
 

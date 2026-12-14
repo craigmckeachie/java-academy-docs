@@ -95,6 +95,9 @@ function buildSidebar() {
 
     const items: any[] = sorted.filter((p) => p.group === '').map(toItem)
     const groupNames = [...new Set(sorted.filter((p) => p.group !== '' && p.group !== SETUP_GROUP).map((p) => p.group))]
+    // Week groups go in week order (Week 3 before Week 11), so the newest week is last and starts open.
+    const weekNumber = (name: string) => Number(name.match(/^Week (\d+)/)?.[1] ?? NaN)
+    if (groupNames.every((name) => !Number.isNaN(weekNumber(name)))) groupNames.sort((a, b) => weekNumber(a) - weekNumber(b))
     groupNames.forEach((name, i) =>
       items.push({
         text: name,

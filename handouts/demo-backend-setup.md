@@ -33,7 +33,7 @@ Until now you built your own API, one layer at a time. Now you open **someone el
    - **Windows:** right-click the zip → **Extract All…** → **Browse** to `workbook-8`. Then delete `demo-backend` from the end of the path Windows suggests, so it doesn't make a folder inside a folder.
 3. Check you have **`workbook-8\demo-backend\src`** (Mac: `workbook-8/demo-backend/src`), not `demo-backend` inside another `demo-backend`. If there's a folder inside a folder of the same name, move the inner one up a level and delete the empty outer one.
 4. In IntelliJ: **File → Open…** → the **`demo-backend`** folder (the one with `pom.xml` in it) → **Open**.
-5. Set Maven to **Bundled** and reload, as for every new project: **Settings → Build, Execution, Deployment → Build Tools → Maven → Maven home path: Bundled (Maven 3)** → **OK**, then **Reload All Maven Projects**.
+5. Set Maven to **Bundled** and reload, as for every new project: **Settings → Build, Execution, Deployment → Build Tools → Maven → Maven home path: Bundled (Maven 3)** → **OK**. If `import org.springframework...` is still red when the progress bar finishes, click **Reload All Maven Projects** (the circling arrows in the **Maven** panel, the **m** on the right edge).
 
 The first time, Maven downloads a lot of libraries. Give it a few minutes, until the red in the code goes away.
 

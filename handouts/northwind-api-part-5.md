@@ -110,7 +110,7 @@ Commit (for example `Add ProductRepository test`) and push.
 ## Finished early?
 
 - **A second test** for `findByProductNameContainingIgnoreCase`: save "Test Tea" and "Coffee", search for `"TEA"`. What should come back, and why does the case not matter?
-- **After the @ManyToOne demo: Product → Category.** Give `Product` a `Category` object, like `City` got a `Country`:
+- **After the @ManyToOne demo: Product → Category** (a head start on Monday's Part 6, which finishes it). Give `Product` a `Category` object, like `City` got a `Country`:
   - Make a `Category` entity for the `categories` table (`CategoryID`, `CategoryName`), with `@Column` on each field like `Product`.
   - In `Product`, keep `categoryId` (your POST and `findByCategoryId` use it), and add the object next to it:
 

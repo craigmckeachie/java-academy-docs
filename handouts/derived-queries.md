@@ -87,6 +87,17 @@ When a field is another entity (a `@ManyToOne`), the name can walk into it: the 
 |---|---|---|
 | `findByCountryName(String name)` in `CityRepository` | a city → its `country` → that country's `name` | `LEFT JOIN country ... WHERE country.country = ?` |
 
+A name can't load the related rows **with** the list in one query. For that, see `@Query` with `LEFT JOIN FETCH` on [Spring Annotations](/handouts/spring-annotations#repository-the-database-layer).
+
+### Empty values
+
+| Keyword | Example | SQL, roughly |
+|---|---|---|
+| `IsNull` | `findByShippedDateIsNull()` | `WHERE shipped_date IS NULL` |
+| `IsNotNull` | `findByShippedDateIsNotNull()` | `WHERE shipped_date IS NOT NULL` |
+
+No parameter: there's nothing to compare with.
+
 ### Sorting and limiting
 
 | Keyword | Example | SQL, roughly |
