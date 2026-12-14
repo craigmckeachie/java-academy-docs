@@ -10,7 +10,7 @@ order: 11
 
 **StagePass** (Workbook 8w) is a Spring Boot API for booking concert tickets, written by someone else, with **5 bugs** hiding in different layers. Your job: find and fix them, one at a time. The bug tickets (BUG-01 to BUG-05) are **required**. The feature requests after them are a **bonus**.
 
-**You'll practice:** opening someone else's project, following a request through the layers, reading bug tickets, using the debugger, and one commit per fix.
+**You'll practice:** opening someone else's project, following a request through the layers, reading bug tickets, using the debugger, and a **feature branch** for each fix.
 
 **Watch first:** the **@ManyToOne** demo and the **StagePass kickoff**. StagePass's `Concert` and `Booking` use `@ManyToOne` everywhere.
 
@@ -54,11 +54,14 @@ order: 11
 ## Step 3: Put it on GitHub
 
 1. Check `application.properties` once more: it says `${DB_PASSWORD}`, not your password.
-2. This project has no `.gitignore`, so Git would upload the `target` folder (the built app). Right-click the **`debug-project`** folder at the top of the Project window → **New → File** → `.gitignore`, and put one line in it:
+2. This project has no `.gitignore`, so Git would upload the `target` folder (the built app) and the `.idea` folder (your IntelliJ settings). Right-click the **`debug-project`** folder at the top of the Project window → **New → File** → `.gitignore`, and put these two lines in it:
 
    ```text
    target/
+   .idea/
    ```
+
+   `.idea` files on GitHub cause trouble when you switch branches (Step 4). You may already ignore `.idea` for your whole computer ([Ignore IntelliJ Files](/handouts/git-ignore-idea)); the line here makes sure.
 
    If IntelliJ asks whether to add the file to Git, choose **Add**.
 3. **Git → GitHub → Share Project on GitHub**. IntelliJ fills in `debug-project` as the **Repository name**: change it to **`stagepass`**. Leave **Private** unchecked, so it's public.
@@ -66,12 +69,16 @@ order: 11
 
 ## Step 4: Fix the bugs, one at a time
 
-Make an Insomnia folder **stagepass**. Then, for each ticket, **in order**:
+Make an Insomnia folder **stagepass**. Then, for each ticket, **in order**, work on its own **feature branch**, like the [Branching exercise](/handouts/branching-exercise) in Week 6. If a fix goes wrong, `main` still works, and you can start the branch over.
 
-1. **Reproduce it:** follow the ticket's "How to reproduce" in Insomnia, and see the wrong answer yourself.
-2. **Find the layer and the line:** the ticket names the layer. Put a breakpoint in that method, start with **Debug**, send the request again, and step through.
-3. **Fix it**, restart, and send the request again: does it now meet the ticket's acceptance criteria?
-4. **Commit** with the ticket in the message, for example `Fix BUG-01: return 201 Created from POST`, and push.
+1. **Branch:** make sure you're on `main` (the branch name is at the top of IntelliJ). **Git → New Branch...**, name it after the ticket, like **`bug-01`**, keep **Checkout branch** checked, and click **Create**.
+2. **Reproduce it:** follow the ticket's "How to reproduce" in Insomnia, and see the wrong answer yourself.
+3. **Find the layer and the line:** the ticket names the layer. Put a breakpoint in that method, start with **Debug**, send the request again, and step through.
+4. **Fix it**, restart, and send the request again: does it now meet the ticket's acceptance criteria?
+5. **Commit** on the branch, with the ticket in the message, for example `Fix BUG-01: return 201 Created from POST`.
+6. **Merge and push:** **Git → Branches...** → **`main`** → **Checkout**. Then **Git → Branches...** → **`bug-01`** → **Merge 'bug-01' into 'main'**. Push `main` (**Git → Push...**).
+
+The next ticket starts again at 1, from `main`.
 
 | Ticket | After your fix, you should get |
 |---|---|
@@ -81,12 +88,12 @@ Make an Insomnia folder **stagepass**. Then, for each ticket, **in order**:
 | **BUG-04** | Book **3** tickets for concert 3 (65.00 each): the response's `totalPrice` is **195.00**. |
 | **BUG-05** | `GET /api/bookings/concert/3` → **2** bookings (Jan de Vries, Sophie Bakker). `/concert/4` → **1** (Emma Jansen). |
 
-The counts assume a fresh start (restart the app if you've changed things). The POST body for a booking is on 8w p. 7.
+Each row expects fresh data: **restart the app before checking each row**, because the rows change each other's data (a POST books seats, a DELETE removes a booking). The POST body for a booking is on 8w p. 7.
 
 > [!TIP] Derived queries follow relationships
 > In the @ManyToOne demo, `findByCountryName` read city → its `country` → that country's `name`. A derived query can follow any `@ManyToOne` field the same way.
 
-**You're done when** BUG-01 to BUG-05 meet the acceptance criteria, each fix is its own commit with the ticket in the message, and it's all pushed to your `stagepass` repo.
+**You're done when** BUG-01 to BUG-05 meet the acceptance criteria, each fix is its own commit with the ticket in the message (made on its own branch and merged into `main`), and `main` is pushed to your `stagepass` repo.
 
 ## Stuck?
 
@@ -99,6 +106,10 @@ The counts assume a fresh start (restart the app if you've changed things). The 
 | Red code everywhere, or `Project JDK is not defined` | Maven on **Bundled** and reloaded; Java 17 chosen as the project JDK. |
 | POST booking gives **400**, **415** or **500** | Check the body against 8w p. 7: the concert is `"concert": { "id": 3 }`, not `"concertId": 3`. Body set to **JSON** in Insomnia. |
 | Your fix "doesn't work" | Did you restart after changing the code? Then step through it with the debugger. |
+| `Your local changes would be overwritten by checkout` | You changed something and didn't commit it. Click **Don't Checkout** (never **Force Checkout**: it throws your changes away), commit on the branch you're on, then switch. |
+| No **Merge 'bug-01' into 'main'** option | You're not on `main`. Check out `main` first, then open **Git → Branches...** again. |
+| Merged, but GitHub doesn't show the fix | Merging happens on your computer. Push `main`. |
+| The `.idea` folder is on GitHub | It was committed before the `.gitignore` had `.idea/`. In IntelliJ's **Terminal**: `git rm -r --cached .idea`, then commit (`Stop tracking .idea`) and push. Your settings stay on your computer. |
 | Your test data disappeared | That's the restart: the data resets every time (the tip in Step 2). |
 | `/api/concerts/upcoming` or `/api/concerts/3/summary` doesn't work | Not bugs: those are bonus features (FEAT-03, FEAT-04). |
 
@@ -109,4 +120,4 @@ After **all five** bugs, try the feature requests on 8w pp. 11–17, in order: e
 - **FEAT-01, Overbooking protection:** the `exception` package already has `InsufficientSeatsException` and a `GlobalExceptionHandler`. It's like the try/catch from the **Your Own Exception** demo, written once for every controller. Read them first.
 - **FEAT-02 to FEAT-05:** concerts by artist, upcoming concerts, a booking summary, and input validation.
 
-One commit per feature, with its ticket in the message.
+One branch and one commit per feature (`feat-01` and so on), with its ticket in the message.

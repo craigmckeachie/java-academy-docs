@@ -33,14 +33,15 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 
 - [ ] Stop your other Spring apps first: StagePass also uses port 8080
 - [ ] `stagepass` runs, with `${DB_PASSWORD}` in `application.properties`, **not** your password
+- [ ] A `.gitignore` with `target/` and `.idea/`, **before** you share it
 - [ ] On GitHub as a **public** repo, `stagepass`, and linked on the class GitHub sheet
-- [ ] **BUG-01** fixed, committed and pushed
-- [ ] **BUG-02** fixed, committed and pushed
-- [ ] **BUG-03** fixed, committed and pushed
+- [ ] **BUG-01** fixed on branch `bug-01`, merged into `main`, pushed
+- [ ] **BUG-02** fixed on branch `bug-02`, merged into `main`, pushed
+- [ ] **BUG-03** fixed on branch `bug-03`, merged into `main`, pushed
 - [ ] BUG-04 and BUG-05: as far as you get; most of tomorrow is for StagePass too
 
-> [!TIP] Reproduce, find, fix, test, commit
-> For each bug: see the wrong answer in Insomnia first. Put a breakpoint in the layer the ticket names, start with **Debug**, and step until a value is wrong. Fix it, restart, send the request again, then commit with the ticket in the message.
+> [!TIP] Branch, reproduce, find, fix, test, commit, merge
+> For each bug: make a branch from `main` (`bug-01`), then see the wrong answer in Insomnia. Put a breakpoint in the layer the ticket names, start with **Debug**, and step until a value is wrong. Fix it, restart, send the request again, and commit on the branch. Then check out `main`, merge the branch into it, and push. The steps are on the StagePass page (Step 4).
 
 ## Finished early?
 
@@ -58,4 +59,4 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 
 - [ ] `northwind-api` Part 5's test is green and pushed
 - [ ] `stagepass` is public on GitHub and linked on the sheet
-- [ ] At least BUG-01 to BUG-03 fixed, one commit each, pushed
+- [ ] At least BUG-01 to BUG-03 fixed, each on its own branch, merged into `main`, pushed
