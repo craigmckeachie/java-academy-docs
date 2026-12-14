@@ -116,6 +116,7 @@ Every response starts with a three-digit number. The first digit tells you who's
 | `400` | Bad Request | The request didn't make sense (for example, broken JSON) | **The client's** (4xx) |
 | `415` | Unsupported Media Type | The body was sent without `Content-Type: application/json` | **The client's** (4xx) |
 | `404` | Not Found | There's nothing at that URL, or no thing with that ID | **The client's** (4xx) |
+| `409` | Conflict | The request is fine, but it clashes with what's already there (for example, an email that's taken) | **The client's** (4xx) |
 | `500` | Internal Server Error | The server crashed while answering | **The server's** (5xx): check the server's console |
 
 **2xx** = all good, **4xx** = **your** request was wrong (fix it), **5xx** = **the server** broke (not you: check the server's console). Also out there: 1xx (information) and 3xx (redirect: look somewhere else), which you won't need this week.

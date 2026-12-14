@@ -137,6 +137,6 @@ Search your whole project for the password: **Edit → Find → Find in Files** 
 |---|---|
 | `Access denied for user 'root'@'localhost' (using password: NO)` | The variable isn't set for this run configuration. Check the steps above, for the program you're running: look at the name next to the **▶** at the top. |
 | It works for one class, but not another | Each `main` class has its own run configuration. Set `DB_PASSWORD` in that one too (or use the template tip above for new ones). |
-| `Could not resolve placeholder 'DB_PASSWORD'` (Spring Boot) | The same: set `DB_PASSWORD` in this program's run configuration. |
-| `Access denied ... (using password: YES)` | The variable is set, but the value is wrong. Check for typos and spaces. |
+| JDBC (`System.getenv`): `Access denied ... (using password: YES)` | The variable is set, but the value is wrong. Check for typos and spaces. |
+| Spring Boot: `Access denied ... (using password: YES)` | Either the value is wrong, or `DB_PASSWORD` isn't set in this run configuration at all. When it's missing, Spring sends the text `${DB_PASSWORD}` itself as the password, so the message looks the same. Check the run configuration first. (The last line of the error says `Unable to determine Dialect without JDBC metadata`; `Access denied` is higher up.) |
 | You already pushed a password | Tell your instructor. Replace it with `System.getenv("DB_PASSWORD")` or `${DB_PASSWORD}`, and commit. If it was a personal password, change that password. |

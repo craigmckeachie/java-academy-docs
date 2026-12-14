@@ -79,6 +79,14 @@ You add the `%` signs yourself in SQL. With `Containing`, `StartingWith` and `En
 
 Each condition can have its own keyword: `findByRentalRateAndLengthLessThan(BigDecimal rentalRate, int length)`.
 
+### Following a relationship
+
+When a field is another entity (a `@ManyToOne`), the name can walk into it: the field's name, then a field of that entity.
+
+| Example | Reads as | SQL, roughly |
+|---|---|---|
+| `findByCountryName(String name)` in `CityRepository` | a city → its `country` → that country's `name` | `LEFT JOIN country ... WHERE country.country = ?` |
+
 ### Sorting and limiting
 
 | Keyword | Example | SQL, roughly |

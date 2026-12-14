@@ -150,8 +150,7 @@ Commit with a message like `Read products from the database`, and push. Check th
 | What you see | Fix |
 |---|---|
 | `jakarta.persistence` or `JpaRepository` is red | Maven wasn't reloaded after Step 2: click the Maven icon in the pom. |
-| `Could not resolve placeholder 'DB_PASSWORD'` | `DB_PASSWORD` isn't in **this** project's run configuration (Step 3). |
-| `Access denied for user 'root'` | The password in the run configuration is wrong. |
+| `Access denied for user 'root'@'localhost' (using password: YES)` | `DB_PASSWORD` isn't in **this** project's run configuration (Step 3), or its value is wrong. When it's missing, Spring sends the text `${DB_PASSWORD}` as the password, so the message is the same either way. The last line of the red text says `Unable to determine Dialect without JDBC metadata`: scroll up to the first `ERROR` line to see `Access denied`. |
 | `Unknown database 'northwind'` | The URL's database name, or Northwind isn't installed: check Workbench. |
 | A **500**, and `Unknown column` in the console | Read the SQL just above the error: it shows the name Spring used. Then check that `@Column` name against `DESCRIBE products;`, and that the `physical-strategy` line is in `application.properties`. |
 | `Table 'northwind.product' doesn't exist` | `@Table(name = "products")`, with the **s**. |

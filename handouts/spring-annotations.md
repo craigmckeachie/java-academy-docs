@@ -16,7 +16,7 @@ This page lists the annotations you'll use, grouped by **layer**: the part of th
 A request comes in at the top and works its way down to the database. The answer comes back up the same way.
 
 ```text
-Insomnia or a website
+Insomnia or a web browser
         │  HTTP request
         ▼
   Controller    @RestController       reads the request, picks the method, returns the answer
@@ -147,6 +147,7 @@ Week 10, from Tuesday.
 |---|---|
 | `@Service`<br>on the class | Marks it as a service, so Spring makes **one** of it and hands it to any class that asks |
 | `@Autowired`<br>on a constructor | Tells Spring to fill the constructor's parameters. With only **one** constructor it's optional, so it's often left out |
+| `@Autowired`<br>on a field, in a test class | Tells Spring to fill that field, for example with the repository the test checks |
 
 Asking for what you need in the **constructor**, and letting Spring hand it over, is called **dependency injection**. The controller asks for the service the same way, and the service asks for the repository. Week 11 explains how Spring does it.
 
