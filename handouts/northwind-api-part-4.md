@@ -112,7 +112,7 @@ Commit with a message like `Add POST, PUT and DELETE`, and push.
 2. In `ProductService`: `getProductsByCategory(int categoryId)`.
 3. In `ProductController`: `@GetMapping("/category/{categoryId}")`, with a `@PathVariable int categoryId`.
 
-Search uses a **query parameter** (`?name=ch`): it filters the whole list by any text. Category uses the **path**: "the products of category 1" points at one category by its ID, the way Capstone 3's `/categories/1/products` does.
+Search uses a **query parameter** (`?name=ch`): it filters the whole list by any text. Category uses the **path** (`/api/products/category/1`): "the products of category 1" points at one category by its ID.
 
 ## Test the search in Insomnia
 
