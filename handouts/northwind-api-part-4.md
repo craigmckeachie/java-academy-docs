@@ -16,7 +16,7 @@ Your API can read products. Today it adds them (**POST**), changes them (**PUT**
 - **Steps 1–4** (late morning): after the **CRUD** demo. Finished demo code: [sakila-api-4-crud](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/sakila-api-4-crud){target="_blank"}.
 - **Steps 5–6** (after lunch): after the **Search** demo. Finished demo code: [sakila-api-4b-search](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/sakila-api-4b-search){target="_blank"}.
 
-**Read:** Workbook 9a p. 47 (POST and DELETE in a controller), 8a p. 63 (`save`, `existsById`, `deleteById`), and 9a p. 36 (derived queries). Every keyword you can put in a name is on [Derived Queries](/handouts/derived-queries).
+**Read:** Workbook 9a p. 47 (POST and DELETE in a controller), 8a p. 63 (`save`, `existsById`, `deleteById`), and 9a p. 36 (derived queries). What `save`, `existsById` and `deleteById` do inside is on [Repository Methods](/handouts/repository-methods). Every keyword you can put in a name is on [Derived Queries](/handouts/derived-queries).
 
 ## Step 1: Four service methods
 

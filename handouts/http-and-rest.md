@@ -114,9 +114,11 @@ Every response starts with a three-digit number. The first digit tells you who's
 | `201` | Created | It worked; a new one was made (a good answer to `POST`) | Nobody's: success |
 | `204` | No Content | It worked; nothing to send back (a good answer to `DELETE`) | Nobody's: success |
 | `400` | Bad Request | The request didn't make sense (for example, broken JSON) | **The client's** (4xx) |
-| `415` | Unsupported Media Type | The body was sent without `Content-Type: application/json` | **The client's** (4xx) |
+| `401` | Unauthorized | You aren't logged in (see [Logging In (JWT)](/handouts/jwt)) | **The client's** (4xx) |
+| `403` | Forbidden | You're logged in, but you aren't allowed to do this | **The client's** (4xx) |
 | `404` | Not Found | There's nothing at that URL, or no thing with that ID | **The client's** (4xx) |
 | `409` | Conflict | The request is fine, but it clashes with what's already there (for example, an email that's taken) | **The client's** (4xx) |
+| `415` | Unsupported Media Type | The body was sent without `Content-Type: application/json` | **The client's** (4xx) |
 | `500` | Internal Server Error | The server crashed while answering | **The server's** (5xx): check the server's console |
 
 **2xx** = all good, **4xx** = **your** request was wrong (fix it), **5xx** = **the server** broke (not you: check the server's console). Also out there: 1xx (information) and 3xx (redirect: look somewhere else), which you won't need this week.
@@ -129,7 +131,7 @@ What a well-built API answers for each verb. The Capstone 3 API answers exactly 
 
 ### All the common codes, at once
 
-**401 Unauthorized** means you need to log in first. You'll meet it in Week 11, when APIs ask for a login.
+**401 Unauthorized** means you need to log in first. You'll meet it in Week 11, when [APIs ask for a login](/handouts/jwt).
 
 ![HTTP status codes infographic. 200 OK: the request succeeded. 201 Created: a new resource was made. 204 No Content: it worked, nothing to send back. 404 Not Found: nothing at that URL. 401 Unauthorized: log in first. 500 Internal Server Error: something broke on the server. Plus the five families: 1xx information, 2xx success, 3xx redirection, 4xx client error, 5xx server error.](/images/spring/http-status-codes-infographic.webp){style="max-width:520px;width:100%"}
 

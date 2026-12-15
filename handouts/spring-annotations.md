@@ -102,6 +102,7 @@ Week 10, from Monday.
 | `@Entity`<br>on the class | Says the class matches a **database table**: one object per row | `@Entity` |
 | `@Table`<br>on the class | The table's name, when it isn't the class name | `@Table(name = "products")` |
 | `@Id`<br>on a field | The **primary key** | `@Id` |
+| `@IdClass`<br>on the class | The primary key is **two columns**: names the small class that holds both IDs (Week 11) | `@IdClass(OrderDetailId.class)` |
 | `@GeneratedValue`<br>on the `@Id` field | The **database** picks the ID (`AUTO_INCREMENT`), so a new object has none until it's saved | `@GeneratedValue(`<br>`strategy = GenerationType.IDENTITY)` |
 | `@Column`<br>on a field | The column's name, when Spring's guess is wrong | `@Column(name = "ProductName")` |
 | `@ManyToOne`<br>on a field | This row points to **one** row of another table (many cities, one country) | `@ManyToOne`<br>`private Country country;` |
@@ -128,9 +129,9 @@ public interface ActorRepository extends JpaRepository<Actor, Integer> {
 }
 ```
 
-There's **no annotation to write here**. A repository is an **interface** that `extends JpaRepository<Entity, IdType>`, and Spring writes the class for you, with `findAll()`, `findById()`, `save()` and `deleteById()` already in it. A method named like `findByLastName` is a **derived query**: Spring builds the SQL from the name (see [Derived Queries](/handouts/derived-queries)). (You may see `@Repository` on one; it does no harm, but it isn't needed.) Week 10, from Monday.
+There's **no annotation to write here**. A repository is an **interface** that `extends JpaRepository<Entity, IdType>`, and Spring writes the class for you, with `findAll()`, `findById()`, `save()` and `deleteById()` already in it: see [Repository Methods](/handouts/repository-methods), which also shows roughly what that class looks like. A method named like `findByLastName` is a **derived query**: Spring builds the SQL from the name (see [Derived Queries](/handouts/derived-queries)). (You may see `@Repository` on one; it does no harm, but it isn't needed.) Week 10, from Monday.
 
-When a name can't say it, write the query yourself in **JPQL** (class and field names, not tables and columns):
+When a name can't say it, write the query yourself in [JPQL](/handouts/jpql) (class and field names, not tables and columns):
 
 | Annotation | What it does | Example |
 |---|---|---|
@@ -154,10 +155,11 @@ Week 10, from Tuesday.
 | Annotation | What it does |
 |---|---|
 | `@Service`<br>on the class | Marks it as a service, so Spring makes **one** of it and hands it to any class that asks |
+| `@Transactional`<br>on a method | Makes all the method's database changes **one** group: all saved, or, if it throws a `RuntimeException`, all undone (Week 11) |
 | `@Autowired`<br>on a constructor | Tells Spring to fill the constructor's parameters. With only **one** constructor it's optional, so it's often left out |
 | `@Autowired`<br>on a field, in a test class | Tells Spring to fill that field, for example with the repository the test checks |
 
-Asking for what you need in the **constructor**, and letting Spring hand it over, is called **dependency injection**. The controller asks for the service the same way, and the service asks for the repository. Week 11 explains how Spring does it.
+Asking for what you need in the **constructor**, and letting Spring hand it over, is called **dependency injection**. The controller asks for the service the same way, and the service asks for the repository.
 
 ## Tests
 
@@ -170,7 +172,10 @@ Asking for what you need in the **constructor**, and letting Spring hand it over
 
 | Annotation | What it does | Example |
 |---|---|---|
-| `@PreAuthorize`<br>on a controller method | Lets the request in only if the user is allowed: otherwise **401** (not logged in) or **403** (logged in, wrong role) | `@PreAuthorize("hasRole('ROLE_ADMIN')")`<br>`@PreAuthorize("permitAll()")` |
+| `@PreAuthorize`<br>on a controller method | Lets the request in only if the user is allowed: otherwise **401** (not logged in) or **403** (logged in, wrong role) | `@PreAuthorize("hasRole('ROLE_ADMIN')")`<br>`@PreAuthorize("isAuthenticated()")`<br>`@PreAuthorize("permitAll()")` |
+| `@EnableMethodSecurity`<br>on a settings class | Switches `@PreAuthorize` on. It's in the `SecurityConfig` class you're given | `@EnableMethodSecurity` |
+
+How logging in works, and what a token is: [Logging In (JWT)](/handouts/jwt).
 
 Capstone 3's starter already uses it on its products: anyone can read them, only an admin can add, change or delete one.
 

@@ -2,7 +2,8 @@
 publish: true
 title: Derived Queries
 section: Spring
-order: 5
+group: "Spring Data"
+order: 6
 ---
 
 # Derived Queries: The Method Name Is the Query
@@ -18,16 +19,22 @@ public interface ActorRepository extends JpaRepository<Actor, Integer> {
 
 That one line does what a whole DAO method did in Week 9: the connection, the `PreparedStatement`, the loop and copying each column into an object.
 
+Not sure this is what you need? See [Which one do I need?](/handouts/repository-methods#which-one-do-i-need)
+
 ## Reading a name
 
 Split the name into pieces. Each piece becomes part of the SQL:
 
-| Piece | Means | SQL, roughly |
-|---|---|---|
-| `findBy` | find the rows where... | `SELECT ... FROM actor WHERE` |
-| `LastName` | ...the `lastName` field... | `last_name` |
-| `Containing` | ...contains the text... | `LIKE '%berg%'` |
-| `IgnoreCase` | ...upper or lower case, it doesn't matter | `UPPER(last_name) LIKE UPPER(?)` |
+| Piece | Called the | Means | SQL, roughly |
+|---|---|---|---|
+| `findBy` | **subject** (the action) | find the rows where... | `SELECT ... FROM actor WHERE` |
+| `LastName` | **property** (the field) | ...the `lastName` field... | `last_name` |
+| `Containing` | **keyword** (the comparison) | ...contains the text... | `LIKE '%berg%'` |
+| `IgnoreCase` | **modifier** | ...upper or lower case, it doesn't matter | `UPPER(last_name) LIKE UPPER(?)` |
+
+Everything after `By` together is called the **predicate**: the condition, like a `WHERE`. These are the names the Spring documentation uses, so they help when you search or read an error message (`No property ... found`).
+
+**Where's the entity?** It isn't in the name. Spring knows it's `Actor` from `JpaRepository<Actor, Integer>`.
 
 The parameter, `String lastName`, fills in the `?`. Spring always uses a `PreparedStatement`, so derived queries are safe from SQL injection.
 
@@ -87,7 +94,7 @@ When a field is another entity (a `@ManyToOne`), the name can walk into it: the 
 |---|---|---|
 | `findByCountryName(String name)` in `CityRepository` | a city → its `country` → that country's `name` | `LEFT JOIN country ... WHERE country.country = ?` |
 
-A name can't load the related rows **with** the list in one query. For that, see `@Query` with `LEFT JOIN FETCH` on [Spring Annotations](/handouts/spring-annotations#repository-the-database-layer).
+A name can't load the related rows **with** the list in one query. For that, write a `LEFT JOIN FETCH` in [JPQL](/handouts/jpql#the-one-you-ll-need-most-left-join-fetch).
 
 ### Empty values
 
@@ -114,6 +121,7 @@ No parameter: there's nothing to compare with.
 |---|---|---|
 | `countBy` | `long countByLastName(String lastName)` | how many rows match: `SELECT COUNT(...)` |
 | `existsBy` | `boolean existsByLastName(String lastName)` | `true` if at least one row matches |
+| `deleteBy` | `void deleteByLastName(String lastName)` | nothing: deletes **every** row that matches. The service method that calls it needs `@Transactional` |
 
 ## When the name is wrong
 
@@ -131,7 +139,7 @@ No property 'lastname' found for type 'Actor'; Did you mean 'lastName'
 
 ## Keep names short
 
-A name with one or two conditions is easy to read. If it grows past that, like `findByFirstNameContainingIgnoreCaseAndLastNameStartingWithOrderByLastNameAsc`, think about whether the API really needs it.
+A name with one or two conditions is easy to read. If it grows past that, like `findByFirstNameContainingIgnoreCaseAndLastNameStartingWithOrderByLastNameAsc`, think about whether the API really needs it. If it does, write it in [JPQL](/handouts/jpql) and give the method a short name.
 
 ## More information
 

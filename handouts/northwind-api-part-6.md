@@ -73,7 +73,7 @@ Look at the JSON too: each category has an extra `"hibernateLazyInitializer": {}
        List<Product> findAllWithCategory();
    ```
 
-   This is **JPQL**: it names the class (`Product`) and the field (`p.category`), not the table and column. `FETCH` fills in each product's category from the same query.
+   This is **[JPQL](/handouts/jpql){target="_blank"}**: it names the class (`Product`) and the field (`p.category`), not the table and column. `FETCH` fills in each product's category from the same query.
 2. In `ProductService`, make `getAllProducts()` call `findAllWithCategory()` instead of `findAll()`.
 3. Restart, clear the console, send **GET** `/api/products`, and count again: **1** select, with `left join categories` in it.
 
