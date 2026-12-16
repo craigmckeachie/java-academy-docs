@@ -107,7 +107,7 @@ The POST body:
 
 Commit after each step that works (for example `Add the Order entity`, `Add order endpoints`) and push.
 
-**You're done when** all eight requests give the expected results, and it's pushed.
+**Done?** Check the list at the bottom: [Are you done?](#are-you-done)
 
 ## Stuck?
 
@@ -129,3 +129,11 @@ Commit after each step that works (for example `Add the Order entity`, `Add orde
 - **Unshipped orders:** `GET /api/orders/unshipped` returns the orders with no `ShippedDate` (21 of them). Spring has a keyword for "is null": look it up on the [Derived Queries](/handouts/derived-queries){target="_blank"} page.
 - **Orders by country:** `GET /api/orders/search?country=France`, with `@RequestParam`.
 - **A repository test** for `findByCustomerId`, like Part 5's: three orders, two for `ALFKI`.
+
+## Are you done?
+
+- [ ] The `Order` entity has all **14** columns
+- [ ] `OrderRepository`, `OrderService`, and `OrderController` with all **seven** endpoints
+- [ ] All eight requests give the expected results
+- [ ] You deleted only the order you created
+- [ ] Committed and pushed to your `northwind-api` repo

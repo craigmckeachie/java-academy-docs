@@ -197,7 +197,7 @@ Commit.
 
 Commit (for example `Save an order with its line items`) and push.
 
-**You're done when** all eight requests give the expected results, and it's pushed.
+**Done?** Check the list at the bottom: [Are you done?](#are-you-done)
 
 ## Stuck?
 
@@ -227,3 +227,14 @@ In this order:
 2. **Product names:** show each line item's product, not only its ID. Give `OrderDetail` a lazy `@ManyToOne` to `Product` (Part 6, Step 2), and load an order's line items in **one** query with `JOIN FETCH` and a `WHERE`. Your `Product` has a lazy `category` too: fetch it in the same query (`LEFT JOIN FETCH` again, on the product's `category`), or you'll see extra selects. The `count(*)` in the console is `orderExists`, so the request shows 2 in total.
 3. **The customer's name:** a `Customer` entity (`CustomerID` is a `String`), a lazy `@ManyToOne` on `Order`, and a `LEFT JOIN FETCH` so `GET /api/orders` still runs one query.
 4. **The same product twice:** send product 1 two times in one order. What gets saved, and why? What should happen instead?
+
+## Are you done?
+
+Not doing every step today? Today's checklist says how far to get.
+
+- [ ] `OrderDetail` has its key class, and `GET /api/orders/10248/details` gives **3** line items
+- [ ] `POST /api/orders/with-details` saves the order and one line item per product
+- [ ] You saw the half order in Workbench, then fixed it with `@Transactional`
+- [ ] `DELETE` removes the line items first, and you deleted **only your own** orders (IDs above 11077)
+- [ ] All eight requests give the expected results
+- [ ] Committed and pushed to your `northwind-api` repo

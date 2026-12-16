@@ -93,7 +93,7 @@ Each row expects fresh data: **restart the app before checking each row**, becau
 > [!TIP] Derived queries follow relationships
 > In the @ManyToOne demo, `findByCountryName` read city → its `country` → that country's `name`. A derived query can follow any `@ManyToOne` field the same way.
 
-**You're done when** BUG-01 to BUG-05 meet the acceptance criteria, each fix is its own commit with the ticket in the message (made on its own branch and merged into `main`), and `main` is pushed to your `stagepass` repo.
+**Done?** Check the list at the bottom: [Are you done?](#are-you-done)
 
 ## Stuck?
 
@@ -121,3 +121,18 @@ After **all five** bugs, try the feature requests on 8w pp. 11–17, in order: e
 - **FEAT-02 to FEAT-05:** concerts by artist, upcoming concerts, a booking summary, and input validation.
 
 One branch and one commit per feature (`feat-01` and so on), with its ticket in the message.
+
+## Are you done?
+
+StagePass takes more than one day. Today's checklist says how far to get.
+
+- [ ] `application.properties` says `${DB_PASSWORD}`, **not** your password
+- [ ] `.gitignore` has `target/` and `.idea/`
+- [ ] `stagepass` is a **public** repo on GitHub, and linked on the class GitHub sheet
+- [ ] **BUG-01** is fixed and merged into `main`
+- [ ] **BUG-02** is fixed and merged into `main`
+- [ ] **BUG-03** is fixed and merged into `main`
+- [ ] **BUG-04** is fixed and merged into `main`
+- [ ] **BUG-05** is fixed and merged into `main`
+- [ ] Every row of the **After your fix** table (Step 4) matches, with a restart before each one
+- [ ] Each fix is its own commit, with the ticket in the message, and `main` is pushed

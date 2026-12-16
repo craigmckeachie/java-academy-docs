@@ -12,6 +12,9 @@ section: Daily Checklists
 
 Check items off as you go. **"Done" = it works, it's committed, it's pushed to GitHub, and its link is on the class GitHub sheet.**
 
+> [!NOTE] One checkbox per exercise
+> The steps are on the exercise's page. At the bottom of that page, **Are you done?** lists what to check before you check it off here.
+
 ## First thing (5 min)
 
 - [ ] `stagepass` runs, and your fixes from yesterday are pushed
@@ -20,23 +23,18 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 
 ## Morning: StagePass bugs (3 hours 25 min)
 
-**[StagePass](/java-academy-docs/handouts/stagepass){target="_blank"}**: keep going from where you stopped. The tickets are on Workbook 8w pp. 6–10.
-
-- [ ] **BUG-01:** POSTs return **201 Created**
-- [ ] **BUG-02:** booking tickets lowers the concert's available seats
-- [ ] **BUG-03:** DELETEs return **204 No Content**
-- [ ] **BUG-04:** a booking's `totalPrice` is the number of tickets × the ticket price
-- [ ] **BUG-05:** `/api/bookings/concert/3` gives only concert 3's bookings
-- [ ] Each fix is on its own branch (`bug-04`), committed with the ticket in the message (`Fix BUG-04: ...`), merged into `main`, and `main` is pushed
+- [ ] **Exercise: [StagePass](/java-academy-docs/handouts/stagepass){target="_blank"}**, all five bugs: keep going from where you stopped, and finish after lunch if you need to. The tickets are on Workbook 8w pp. 6–10.
 
 > [!TIP] Branch, reproduce, find, fix, test, commit, merge
 > For each bug: make a branch from `main` (`bug-01`), then see the wrong answer in Insomnia. Put a breakpoint in the layer the ticket names, start with **Debug**, and step until a value is wrong. Fix it, restart, send the request again, and commit on the branch. Then check out `main`, merge the branch into it, and push. The steps are on the StagePass page (Step 4).
 
 ## After lunch: finish up (1 hour 30 min)
 
-- [ ] Any bug that's left, then check every row of the StagePass page's [**"After your fix"** table](/java-academy-docs/handouts/stagepass#step-4-fix-the-bugs-one-at-a-time){target="_blank"} one last time. **Restart before each row:** each one expects fresh data, and the rows change each other's data.
-- [ ] All five done? The bonus features in **Finished early?** (below)
-- [ ] Anything else from this week that isn't pushed yet: Northwind API Parts 1–5 (in the sidebar, under **Exercises & Workshops → Week 10**), `demo-backend`
+In this order:
+
+1. **StagePass:** any bug that's left, then its **Are you done?** list. Check it off above.
+2. **Anything else from this week that isn't pushed yet:** Northwind API Parts 1–5 (in the sidebar, under **Exercises & Workshops → Week 10**), `demo-backend`
+3. **All done?** The bonus features in **Finished early?** (below)
 
 ## Together: Assessment 3 review (45 min)
 
@@ -70,9 +68,9 @@ Practice for Monday with the **[Assessment 3 Review](https://wayground.com/join?
 
 ## Finished early?
 
-- [ ] The StagePass bonus features, FEAT-01 to FEAT-05 (8w pp. 11–17), in order, one branch each
-- [ ] Northwind API: Part 5's **Finished early?** list: a second test, then Product → Category with `@ManyToOne`
-- [ ] Explain the layers out loud: what does the controller, the service and the repository each do in StagePass? Or have an AI quiz you on this week's topics (Flipped Interaction)
+- The StagePass bonus features, FEAT-01 to FEAT-05 (8w pp. 11–17), in order, one branch each
+- Northwind API: Part 5's **Finished early?** list: a second test, then Product → Category with `@ManyToOne`
+- Explain the layers out loud: what does the controller, the service and the repository each do in StagePass? Or have an AI quiz you on this week's topics (Flipped Interaction)
 
 ## Stuck?
 
@@ -82,6 +80,6 @@ Practice for Monday with the **[Assessment 3 Review](https://wayground.com/join?
 
 ## End of day
 
-- [ ] `stagepass`: BUG-01 to BUG-05 fixed, each merged into `main`, pushed
+- [ ] StagePass is checked off, and its last commit is on GitHub
 - [ ] Your missed review topics are written down, to look up before Monday
 - [ ] The Friday survey is done

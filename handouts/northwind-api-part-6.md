@@ -119,7 +119,7 @@ A **POST** still works, and its response shows `"category": null`: the new produ
 
 Commit (for example `Load each product's category in one query`) and push.
 
-**You're done when** the table above matches, your test is green, and it's pushed.
+**Done?** Check the list at the bottom: [Are you done?](#are-you-done)
 
 ## Stuck?
 
@@ -137,3 +137,12 @@ Commit (for example `Load each product's category in one query`) and push.
 
 - **The other lists:** `GET /api/products/category/1` and the search still use derived queries. Count their selects. Can you write a second `@Query`, with `JOIN FETCH` and a `WHERE`, that makes the category list one query? (Hint: `WHERE p.categoryId = :categoryId`, and the method takes an `int categoryId`.)
 - **Supplier:** give `Product` its `Supplier` the same way (`SupplierID`), and add it to the fetch join.
+
+## Are you done?
+
+- [ ] There's a `Category` entity, and `Product` has a **lazy** `@ManyToOne` to it
+- [ ] You counted **9** selects for `GET /api/products` before the fetch join, and **1** after
+- [ ] `GET /api/products/1` shows Chai's category, with no `hibernateLazyInitializer`
+- [ ] Every row in **Check your work** matches
+- [ ] `ProductRepositoryTest` is green again
+- [ ] Committed and pushed to your `northwind-api` repo

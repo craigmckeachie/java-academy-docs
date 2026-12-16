@@ -10,6 +10,9 @@ section: Daily Checklists
 
 Check items off as you go. **"Done" = it works, it's committed, it's pushed to GitHub, and its link is on the class GitHub sheet.**
 
+> [!NOTE] One checkbox per exercise
+> The steps are on the exercise's page. At the bottom of that page, **Are you done?** lists what to check before you check it off here.
+
 ## First thing (5 min)
 
 - [ ] **Assessment 3** is **today at 3:00**: SQL, JDBC and Spring Boot. It's open book: only the resources on the [Assessment Policy](/java-academy-docs/handouts/assessment-policy){target="_blank"}.
@@ -18,30 +21,18 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 ## Morning: one query, then orders (3 hours 25 min)
 
 - [ ] **Instructor demo: Lazy Loading and the Fetch Join** (25 min): 600 cities cost 110 queries; a `LEFT JOIN FETCH` makes it one. Code: [sakila-api-8-fetch-join](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/sakila-api-8-fetch-join){target="_blank"}
+- [ ] **Exercise: [Northwind API: Part 6](/java-academy-docs/handouts/northwind-api-part-6){target="_blank"}** (1 hour 30 min)
 
-**[Northwind API: Part 6](/java-academy-docs/handouts/northwind-api-part-6){target="_blank"}** (1 hour 30 min)
-
-- [ ] A `Category` entity, and `Product` has a lazy `@ManyToOne` to it
-- [ ] You counted **9** selects for `GET /api/products` before the fetch join, and **1** after
-- [ ] `GET /api/products/1` shows Chai's category, with no `hibernateLazyInitializer`
-- [ ] `ProductRepositoryTest` is green again (it saves the categories first)
-- [ ] Commit and push
-
-**[Northwind API: Part 7](/java-academy-docs/handouts/northwind-api-part-7){target="_blank"}** (1 hour 30 min now, more after lunch). Orders, on your own, with your product code as the model.
-
-- [ ] The `Order` entity, all 14 columns
-- [ ] `OrderRepository` and `OrderService`
-- [ ] Commit and push after each one that works
+**Start [Northwind API: Part 7](/java-academy-docs/handouts/northwind-api-part-7){target="_blank"}** (1 hour 30 min now, more after lunch). Orders, on your own, with your product code as the model.
 
 > [!TIP] Copy the pattern, not the code
 > Open each `Product` class next to the `Order` one you're writing. Write each method yourself, reading the product version line by line. If you just copy, paste and rename, you won't remember it at 3:00.
 
 ## After lunch: finish orders (1 hour 30 min)
 
-- [ ] `OrderController`, with all seven endpoints
-- [ ] Part 7's eight Insomnia requests give the expected results
-- [ ] Commit and push
-- [ ] **Optional, if Part 7 is done:** anything left of StagePass (BUG-01 to BUG-05), each on its own branch, merged into `main`
+- [ ] **Exercise: [Northwind API: Part 7](/java-academy-docs/handouts/northwind-api-part-7){target="_blank"}**, as far as you get. Steps 1–5 and the first five requests is a good day: Tuesday has time to finish it before Part 8.
+
+**Optional, if Part 7 is done:** anything left of StagePass (BUG-01 to BUG-05), each on its own branch, merged into `main`.
 
 ## Assessment 3 review (30 min)
 
@@ -58,8 +49,8 @@ The **[Assessment 3 Review](https://wayground.com/join?gc=05072107){target="_bla
 
 ## Finished early?
 
-- [ ] Part 6's and Part 7's **Finished early?** lists: a fetch join for the category list, the supplier, unshipped orders, orders by country
-- [ ] The StagePass bonus features, FEAT-01 to FEAT-05 (8w pp. 11–17), one branch each
+- Part 6's and Part 7's **Finished early?** lists: a fetch join for the category list, the supplier, unshipped orders, orders by country
+- The StagePass bonus features, FEAT-01 to FEAT-05 (8w pp. 11–17), one branch each
 
 ## Stuck?
 
@@ -70,6 +61,5 @@ The **[Assessment 3 Review](https://wayground.com/join?gc=05072107){target="_bla
 
 ## End of day
 
-- [ ] Part 6 works and is pushed
-- [ ] Part 7: as far as you got, committed and pushed (Steps 1–5 and the first five requests is a good day). Tuesday has time to finish it before Part 8
+- [ ] Part 6 is checked off, and your last commit on Part 7 is on GitHub
 - [ ] Assessment 3 is done

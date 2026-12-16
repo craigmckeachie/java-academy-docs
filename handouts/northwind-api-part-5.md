@@ -94,7 +94,7 @@ Fill in the three parts, like the demo:
 
 Commit (for example `Add ProductRepository test`) and push.
 
-**You're done when** `ProductRepositoryTest` is green, you've seen it go red and back, and it's pushed to your `northwind-api` repo.
+**Done?** Check the list at the bottom: [Are you done?](#are-you-done)
 
 ## Stuck?
 
@@ -124,3 +124,10 @@ Commit (for example `Add ProductRepository test`) and push.
   - A POST shows `"category": null`: only a GET loads it. `GET /api/products/1` now shows Chai with `"category": { ... "categoryName": "Beverages" }` inside.
   - Run your test again. It fails now, with `Referential integrity constraint violation`. Why? (Hint: in the empty test database, is there a category 1?) Fix the test so it passes again.
   - Then count the `select` lines in the console for `GET /api/products`. More than one? Search for "N+1 problem".
+
+## Are you done?
+
+- [ ] The two test dependencies are in `pom.xml`
+- [ ] `ProductRepositoryTest` saves three products, two of them in category 1
+- [ ] You saw it go **red** (`expected: <3> but was: <2>`), and it's **green** again
+- [ ] Committed and pushed to your `northwind-api` repo

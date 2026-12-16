@@ -148,7 +148,7 @@ Your product requests from Part 4 need the admin token from now on, too.
 
 Commit (for example `Let only admins change products`) and push.
 
-**You're done when** all seven requests give the expected results, and it's pushed.
+**Done?** Check the list at the bottom: [Are you done?](#are-you-done)
 
 ## Stuck?
 
@@ -180,3 +180,12 @@ Commit (for example `Let only admins change products`) and push.
       }
   ```
 - **Break a token:** change one letter in the middle of the admin token and send request 4 again. Why is it a 401 and not a 403?
+
+## Are you done?
+
+- [ ] The dependencies and the `security` package are in, and the app still runs
+- [ ] You can log in as `user` and as `admin`, and you looked inside both tokens at jwt.io
+- [ ] `@PreAuthorize` is on POST, PUT and DELETE for products
+- [ ] All seven requests give the expected results
+- [ ] You can say why one is a **401** and the other a **403**
+- [ ] Committed and pushed to your `northwind-api` repo
