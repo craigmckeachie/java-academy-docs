@@ -104,6 +104,8 @@ Spring checks it **before** the method runs. If the answer is no, your method ne
 
 Insomnia then adds this header to the request: `Authorization: Bearer eyJhbGci...`
 
+Tired of copying it? Insomnia can [save the token when you log in](/handouts/insomnia#save-the-token-when-you-log-in).
+
 **Bearer** means "the person carrying this": whoever sends the token gets in. So keep a real token private, like a password.
 
 ## In Capstone 3

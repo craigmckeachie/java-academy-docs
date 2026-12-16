@@ -115,7 +115,7 @@ Only paste practice tokens there: a real token is like a password.
 
 To send a token: open the request's **Auth** tab, choose **Bearer Token**, and paste the token into **Token**. "No token" means the Auth tab has no token in it (**None**).
 
-You'll switch tokens a few times: keep both in a note, labeled **user** and **admin**.
+You'll switch tokens a few times: keep both in a note, labeled **user** and **admin**. Or let Insomnia [save them for you](/handouts/insomnia#save-the-token-when-you-log-in){target="_blank"}.
 
 | # | Request | Token | Expected |
 |---|---|---|---|

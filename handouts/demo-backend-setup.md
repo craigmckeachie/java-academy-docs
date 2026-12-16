@@ -14,7 +14,7 @@ Until now you built your own API, one layer at a time. Now you open **someone el
 - **Spinning up the Backend** (8a p. 37): get it running, with one change to keep your password off GitHub.
 - **Draw the Architecture** (8a p. 69): draw its layers.
 
-**Watch first:** the **Open Someone Else's App** demo. The finished demo code is [demo-backend-1-setup](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/demo-backend-1-setup){target="_blank"}.
+**I do, then you do:** your instructor sets up this same project in the **Open Someone Else's App** demo. Watch first, then do the same steps here on your computer. The finished demo code is [demo-backend-1-setup](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/demo-backend-1-setup){target="_blank"}.
 
 **Read:** Workbook 8a pp. 33–38 (running the backend) and pp. 55–68 (the layers and the request flow).
 
@@ -117,7 +117,7 @@ Then:
 - **Check yours** against the layers picture on [Spring Annotations by Layer: The layers](/java-academy-docs/handouts/spring-annotations#the-layers){target="_blank"}. Did you put the model in the right place? (The workbook's last hint is about that.)
 - **Save it into the project's top folder**, next to `pom.xml`, as `architecture.png` or `architecture.jpg`. A phone photo of paper is fine. From Excalidraw: **Export image → PNG**. Drag the file from Finder or File Explorer onto the project name in IntelliJ, then commit and push it.
 
-**You're done when** `/api/candidates` gives 3 candidates, `/api/internships` gives 3 internships, `application.properties` says `${DB_PASSWORD}`, the repo is public and linked on the class GitHub sheet, and your architecture picture is pushed.
+**Done?** Check the list at the bottom: [Are you done?](#are-you-done)
 
 ## Stuck?
 
@@ -131,3 +131,11 @@ Then:
 | Every candidate appears twice | The inserts ran twice. Delete the extras in Workbench (keep IDs 1–3), or your counts on Change an Endpoint will be off. |
 | Lots of red in the code, and `pom.xml` has errors | Maven is still downloading, or isn't set to Bundled (Step 1, point 5). Reload the Maven projects. |
 | No `src` folder in IntelliJ, just another `demo-backend` folder | The zip made a folder inside a folder (Step 1, point 3). Close the project, fix the folders, then open the inner `demo-backend`. |
+
+## Are you done?
+
+- [ ] `/api/candidates` gives **3** candidates
+- [ ] `/api/internships` gives **3** internships, and you know why not 4
+- [ ] `application.properties` says `${DB_PASSWORD}`, **not** your password
+- [ ] `demo-backend` is a **public** repo on GitHub, and linked on the class GitHub sheet
+- [ ] Your architecture picture (`architecture.png` or `.jpg`) is in the project's top folder, committed and pushed

@@ -66,7 +66,7 @@ Then delete your test candidate: `DELETE http://localhost:8080/api/candidates/{y
 
 Commit (for example `Reject duplicate candidate emails`) and push.
 
-**You're done when** requests 1–6 give the answers in the table, `reflection.md` has your three answers, and both are pushed to your `demo-backend` repo.
+**Done?** Check the list at the bottom: [Are you done?](#are-you-done)
 
 ## Stuck?
 
@@ -86,3 +86,11 @@ Commit (for example `Reject duplicate candidate emails`) and push.
 
 - **Fix `PUT`:** reflection question 2 for real. Careful: a candidate who keeps **their own** email must still be allowed to change their name.
 - **Clean the email before saving:** trim the spaces and store it in lowercase, so `" Test@Example.com "` is saved as `test@example.com`. Which layer does that belong in?
+
+## Are you done?
+
+- [ ] A second POST with a taken email gives **409**, and a new email is still saved
+- [ ] Requests 1–6 give the answers in the table
+- [ ] `reflection.md` has your three answers
+- [ ] Your test candidate is deleted
+- [ ] Committed and pushed to your `demo-backend` repo

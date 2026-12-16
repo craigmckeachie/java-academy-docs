@@ -8,13 +8,13 @@ order: 6
 
 # Northwind API, Part 4: Add, Change, Delete, Search
 
-Your API can read products. Today it adds them (**POST**), changes them (**PUT**) and deletes them (**DELETE**), all saved in the database. After lunch it **searches**. Keep working in your **`northwind-api`** project.
+Your API can read products. Now it adds them (**POST**), changes them (**PUT**) and deletes them (**DELETE**), all saved in the database. Then it **searches**. Keep working in your **`northwind-api`** project.
 
 **You'll practice:** `save()`, `existsById()` and `deleteById()` in the service; 201 Created, 204 No Content and 404 in the controller; derived queries; and `@RequestParam`.
 
 **Two parts, two demos:**
-- **Steps 1–4** (late morning): after the **CRUD** demo. Finished demo code: [sakila-api-4-crud](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/sakila-api-4-crud){target="_blank"}.
-- **Steps 5–6** (after lunch): after the **Search** demo. Finished demo code: [sakila-api-4b-search](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/sakila-api-4b-search){target="_blank"}.
+- **Steps 1–4:** after the **CRUD** demo. Finished demo code: [sakila-api-4-crud](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/sakila-api-4-crud){target="_blank"}.
+- **Steps 5–6:** after the **Search** demo. Finished demo code: [sakila-api-4b-search](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/sakila-api-4b-search){target="_blank"}.
 
 **Read:** Workbook 9a p. 47 (POST and DELETE in a controller), 8a p. 63 (`save`, `existsById`, `deleteById`), and 9a p. 36 (derived queries). What `save`, `existsById` and `deleteById` do inside is on [Repository Methods](/handouts/repository-methods). Every keyword you can put in a name is on [Derived Queries](/handouts/derived-queries).
 
@@ -133,7 +133,7 @@ Look at the console after request 8: `upper(p1_0.ProductName) like upper(?)` is 
 1. Export your **Northwind API** collection again over `insomnia-collection.yaml` in the project (the steps are in [Part 2](/handouts/northwind-api-part-2#save-your-insomnia-collection-in-the-project)).
 2. Commit with a message like `Add search and products by category`, and push.
 
-**You're done when** all twelve requests match, and it's pushed with your collection and **no password** in `application.properties`.
+**Done?** Check the list at the bottom: [Are you done?](#are-you-done)
 
 ## Stuck?
 
@@ -158,3 +158,11 @@ Look at the console after request 8: `upper(p1_0.ProductName) like upper(?)` is 
 - Add `findByUnitPriceLessThan(BigDecimal price)` and `GET /api/products/cheaper-than?price=10`. How many products cost less than 10?
 - Sort the category list: `findByCategoryIdOrderByProductName`. What changes in the SQL?
 - Give suppliers the same POST, PUT and DELETE (`DESCRIBE suppliers;`: only `CompanyName` is required). Every supplier has products, so delete only a supplier you created.
+
+## Are you done?
+
+- [ ] **Steps 1–4:** requests 1–7 match the table: POST gives **201**, PUT **200**, DELETE **204**, and a missing product **404**
+- [ ] **Steps 5–6:** requests 8–12 match: the search `ch` gives **14** products, and category 1 gives **12**
+- [ ] Your Insomnia collection is exported again into the project
+- [ ] **No password** in `application.properties`
+- [ ] Committed and pushed to your `northwind-api` repo

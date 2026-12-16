@@ -58,7 +58,7 @@ Question 2 is about the workbook's stream version (p. 95): what would `toLowerCa
 
 Commit (for example `Add name and email search to candidates`) and push.
 
-**You're done when** requests 1–6 give the answers in the table, your three answers are in `reflection.md`, and both are pushed to your `demo-backend` repo.
+**Done?** Check the list at the bottom: [Are you done?](#are-you-done)
 
 ## Stuck?
 
@@ -76,3 +76,11 @@ Commit (for example `Add name and email search to candidates`) and push.
 - **The Insomnia exercises on 8a pp. 76–79:** POST, PUT and DELETE candidates, then the bonus challenge for internships. Do these **last**: Exercises 11 and 12 change and delete Jan de Vries, and this page's counts need him.
 - **8a p. 98, Adding to the Data Model:** a new field on a model, and what `ddl-auto=update` does with it.
 - **8a p. 100, Changing the Model and Working with Config Values.**
+
+## Are you done?
+
+- [ ] `/search/name/jan` and `/search/name/JAN` both give **2** candidates
+- [ ] Requests 1–5 give the answers in the table
+- [ ] Your own search by email (Step 5) works
+- [ ] Your answers to the workbook's three questions are in `reflection.md`
+- [ ] Committed and pushed to your `demo-backend` repo
