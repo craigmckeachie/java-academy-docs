@@ -13,25 +13,33 @@ This page lists the annotations you'll use, grouped by **layer**: the part of th
 
 ## The layers
 
-A request comes in at the top and works its way down to the database. The answer comes back up the same way.
+A request comes in on the left and works its way to the database. The answer comes back the same way. Follow the numbers:
 
-```text
-Insomnia or a web browser
-        │  HTTP request
-        ▼
-  Controller    @RestController       reads the request, picks the method, returns the answer
-        │
-        ▼
-  Service       @Service              the app's rules (added Week 10, Tuesday)
-        │
-        ▼
-  Repository    JpaRepository         talks to the database for you
-        │  SQL
-        ▼
-  Database      MySQL                 the tables
-```
+<a href="/java-academy-docs/diagrams/spring-layers.png" target="_blank"><img src="/diagrams/spring-layers.png" alt="One GET /api/actors request in 8 steps. 1: the client (Insomnia or a web browser) sends GET /api/actors to the controller. 2: the controller calls getAllActors() on the service. 3: the service calls findAll() on the repository. 4: the repository sends a SELECT to the database. 5: the database returns rows of the table. 6: the repository returns a List of Actor to the service. 7: the service returns it to the controller. 8: the controller answers the client with 200 OK and JSON."></a>
+
+**Too small to read?** Click the picture to open it full size in a new tab.
+
+| Layer | Look for | What it does |
+|---|---|---|
+| **Controller** | `@RestController` | Reads the request, picks the method, returns the answer |
+| **Service** | `@Service` | Holds the app's rules |
+| **Repository** | `JpaRepository` | Talks to the database for you |
 
 The **model** (`Actor`, `Product`) is the data that travels between the layers. From Monday it's also an **entity**: a class that matches a table.
+
+### Sending data: POST and PUT
+
+With a GET, the data only travels back. With a POST or a PUT, the client **sends** data too, as JSON in the request's body, so an `Actor` travels in both directions. Both use the same repository method, `save()`. What decides between adding and changing is whether the `Actor` has an **ID**.
+
+**POST adds a new one.** The `Actor` goes in with no ID and comes back with the one the database picked:
+
+<a href="/java-academy-docs/diagrams/spring-layers-post.png" target="_blank"><img src="/diagrams/spring-layers-post.png" alt="One POST /api/actors request in 8 steps. 1: the client sends POST /api/actors with JSON. 2: the controller calls addActor() on the service with an Actor that has no ID. 3: the service calls save() on the repository with the same Actor. 4: the repository sends an INSERT to the database. 5: the database returns the new ID. 6 and 7: the Actor, now with its ID, goes back to the service and then the controller. 8: the controller answers with 201 Created and JSON."></a>
+
+**PUT changes one that's already there.** The ID comes from the URL, and the new values come from the JSON:
+
+<a href="/java-academy-docs/diagrams/spring-layers-put.png" target="_blank"><img src="/diagrams/spring-layers-put.png" alt="One PUT /api/actors/&#123;id&#125; request in 8 steps. 1: the client sends PUT /api/actors/&#123;id&#125; with JSON. 2: the controller calls updateActor() on the service with the ID and an Actor. 3: the service puts the ID on the Actor and calls save() on the repository. 4: the repository sends an UPDATE to the database. 5: the database answers that 1 row was updated. 6 and 7: the Actor goes back to the service and then the controller. 8: the controller answers with 200 OK and JSON. If the actor does not exist, the controller answers 404 before step 2."></a>
+
+The PUT picture leaves one thing out: in the console you'll also see `select` statements before the `update`. The app checks that the actor exists, and loads its row before changing it.
 
 ## Startup
 
