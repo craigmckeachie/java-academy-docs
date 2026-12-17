@@ -28,7 +28,7 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 > [!TIP] Branch, reproduce, find, fix, test, commit, merge
 > For each bug: make a branch from `main` (`bug-01`), then see the wrong answer in Insomnia. Put a breakpoint in the layer the ticket names, start with **Debug**, and step until a value is wrong. Fix it, restart, send the request again, and commit on the branch. Then check out `main`, merge the branch into it, and push. The steps are on the StagePass page (Step 4).
 
-## After lunch: finish up (1 hour 30 min)
+## After lunch: finish up (1 hour 50 min)
 
 In this order:
 
@@ -58,9 +58,9 @@ Practice for Monday with the **[Assessment 3 Review](https://wayground.com/join?
 - [ ] Look up each missed topic: Workbook 7a for SQL and JDBC; this week's Northwind API pages and Workbook 8a for Spring; or reread that demo's code on GitHub (the links are on this week's checklists)
 - [ ] **Take it again** until you score **80% or higher**
 
-## Late afternoon: the Friday survey (30 min)
+## Late afternoon: the Friday survey (10 min)
 
-- [ ] Fill out the **Friday survey** (the link is in Teams). Be honest: it shapes how next week runs.
+- [ ] Fill out the **Friday survey** (the link is in Teams)
 
 ## Wrap-up (15 min)
 

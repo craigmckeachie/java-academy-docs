@@ -109,6 +109,23 @@ Adding or deleting through the website changes your data, and then the counts on
 
 Every change you make to `demo-backend` from now on is a commit in this repo.
 
+## Running the project's tests (optional)
+
+`demo-backend` comes with its own tests, in `src/test/java` (Workbook 8a, Module 4). We don't use them in class. If you run them or write your own, make this change to `pom.xml` first. Find `<properties>` near the top, and add the `byte-buddy.version` line:
+
+```xml
+<properties>
+    <java.version>17</java.version>
+    <byte-buddy.version>1.17.5</byte-buddy.version>
+</properties>
+```
+
+Then click **Load Maven Changes** (the small "m" with arrows, top right of the editor).
+
+**Why:** the tests use a library called Byte Buddy to make stand-in objects. The version this project comes with doesn't work on **Java 25**, so the tests fail there. On Java 17 they pass either way.
+
+Only change `demo-backend`. Your `northwind-api` already has a newer version.
+
 ## Draw the Architecture (8a p. 69)
 
 Draw the four layers of `demo-backend` and how a request moves through them. Use whatever you like: paper, Excalidraw, Paint. Follow the workbook's list: each layer's name and job, the real class names (`InternshipController`, `CandidateService`…), where the database goes, and where the client (Chrome, Insomnia, the frontend) goes.
@@ -128,6 +145,7 @@ Then:
 | `Unknown database 'internships'` | `setup.sql` hasn't been run yet (Step 2). |
 | In Workbench: `Table 'internships.internships' doesn't exist` | You ran the `INSERT`s before the app had run once. Run the app first (Step 4), then the inserts. |
 | In Workbench: `Error Code: 1046. No database selected` | Only the `INSERT` lines ran. Click in the editor so nothing is selected, then run the whole file: it starts with `USE internships;`. |
+| A test fails with `Java 25 (69) is not supported by the current version of Byte Buddy` | Add the `byte-buddy.version` line to `pom.xml`: [Running the project's tests](#running-the-project-s-tests-optional). |
 | Every candidate appears twice | The inserts ran twice. Delete the extras in Workbench (keep IDs 1–3), or your counts on Change an Endpoint will be off. |
 | Lots of red in the code, and `pom.xml` has errors | Maven is still downloading, or isn't set to Bundled (Step 1, point 5). Reload the Maven projects. |
 | No `src` folder in IntelliJ, just another `demo-backend` folder | The zip made a folder inside a folder (Step 1, point 3). Close the project, fix the folders, then open the inner `demo-backend`. |
