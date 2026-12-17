@@ -16,7 +16,7 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 ## First thing (5 min)
 
 - [ ] **Assessment 3** is **today at 3:00**: SQL, JDBC and Spring Boot. It's open book: only the resources on the [Assessment Policy](/java-academy-docs/handouts/assessment-policy){target="_blank"}.
-- [ ] Your `northwind-api` runs, and Part 5's test is green (not yet? Finish it first: Part 6's Step 6 builds on it)
+- [ ] Your `northwind-api` runs, and everything in it is committed and pushed
 
 ## Morning: one query, then orders (3 hours 25 min)
 

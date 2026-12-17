@@ -11,15 +11,16 @@ So far, anyone who could reach your API could delete from it. This page shows ho
 
 ## The big picture
 
-You log in **once**, and the API gives you a **token**: a long string of text that says who you are. You send that token with every later request.
+You log in **once**, and the API gives you a **token**: a long string of text that says who you are. You send that token with every later request, and the API checks it before it runs the method.
 
 ```text
-1. Log in      Insomnia ── POST /login  (username + password) ──▶ API
-                        ◀── 200 { "token": "eyJhbGci..." } ──────
+1. Log in      Insomnia ── POST /login ───────────────────────────▶ API
+                           { "username": "jdoe", "password": "asecret" }
+                        ◀── 200 { "token": "eyJhbGci..." } ───────
 
-2. Use it      Insomnia ── DELETE /api/actors/210 ──────────────▶ API
-                           Authorization: Bearer eyJhbGci...        checks the token,
-                        ◀── 204 No Content ──────────────────────   then runs the method
+2. Use it      Insomnia ── DELETE /api/actors/210 ────────────────▶ API
+                           Authorization: Bearer eyJhbGci...
+                        ◀── 204 No Content ───────────────────────
 ```
 
 It works like a **wristband at a concert**. You show your ticket once, at the door (log in). After that, the staff only look at your wristband (the token), and its color says where you may go (your **role**).

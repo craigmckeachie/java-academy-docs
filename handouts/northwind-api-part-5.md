@@ -8,7 +8,10 @@ order: 10
 
 # Northwind API, Part 5: One Repository Test
 
-So far you've checked your API by hand, in Insomnia. Today you write a **test**: code that checks your `findByCategoryId` for you, in a second, every time you run it. Keep working in your **`northwind-api`** project.
+So far you've checked your API by hand, in Insomnia. Here you write a **test**: code that checks your `findByCategoryId` for you, in a second, every time you run it. Keep working in your **`northwind-api`** project.
+
+> [!NOTE] This part is optional
+> Nothing later depends on it. Do it if you watched the demo, or if you want to try writing a test of your own.
 
 **You'll practice:** test dependencies, a test class, `@DataJpaTest` on an empty in-memory database, arrange / act / assert, and reading a failing test.
 
@@ -110,7 +113,7 @@ Commit (for example `Add ProductRepository test`) and push.
 ## Finished early?
 
 - **A second test** for `findByProductNameContainingIgnoreCase`: save "Test Tea" and "Coffee", search for `"TEA"`. What should come back, and why does the case not matter?
-- **After the @ManyToOne demo: Product → Category** (a head start on Monday's Part 6, which finishes it). Give `Product` a `Category` object, like `City` got a `Country`:
+- **Product → Category, with `@ManyToOne`** (a head start on Monday's Part 6, which finishes it). Give `Product` a `Category` object, like `City` got a `Country`:
   - Make a `Category` entity for the `categories` table (`CategoryID`, `CategoryName`), with `@Column` on each field like `Product`.
   - In `Product`, keep `categoryId` (your POST and `findByCategoryId` use it), and add the object next to it:
 

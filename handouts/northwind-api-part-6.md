@@ -19,7 +19,7 @@ Your products come back with `"categoryId": 1`. Nobody knows what category 1 is.
 ## Step 1: A Category entity
 
 1. In MySQL Workbench, look at the table: `DESCRIBE northwind.categories;`
-2. In your **`model`** package, create **`Category`**, mapped like `Product`: `@Entity`, `@Table(name = "categories")`, and an `@Column` on each field. One difference: **no `@GeneratedValue`** on `categoryId`. We never add categories, and your test (Step 6) sets the IDs itself.
+2. In your **`model`** package, create **`Category`**, mapped like `Product`: `@Entity`, `@Table(name = "categories")`, and an `@Column` on each field. One difference: **no `@GeneratedValue`** on `categoryId`. We never add categories, and the test in Step 6 sets the IDs itself.
 3. Map three columns:
 
    | Column | Java field |
@@ -89,7 +89,9 @@ Above `@Entity` in `Category`, add:
 
 Restart and send it again: clean.
 
-## Step 6: Fix your Part 5 test
+## Step 6: Fix your Part 5 test (only if you did Part 5)
+
+**Skipped Part 5?** It was optional. You have no `ProductRepositoryTest`, so skip this step.
 
 Run `ProductRepositoryTest`. It fails now, with `Referential integrity constraint violation`.
 
@@ -111,7 +113,7 @@ Restart first, then:
 | `GET /api/products` | 77 products, each with a `category` object (Chai: `"categoryName": "Beverages"`). **1** select in the console |
 | `GET /api/products/1` | Chai, with `"category": {"categoryId": 1, "categoryName": "Beverages", "description": "Soft drinks, coffees, teas, beers, and ales"}`, no `hibernateLazyInitializer` |
 | `GET /api/products/category/2` | 12 products, each with Condiments as its category |
-| `ProductRepositoryTest` | green |
+| `ProductRepositoryTest` (if you did Part 5) | green |
 
 A **POST** still works, and its response shows `"category": null`: the new product was saved with `categoryId`, and nobody loaded its category. `GET` it by its ID to see the category filled in.
 
@@ -144,5 +146,5 @@ Commit (for example `Load each product's category in one query`) and push.
 - [ ] You counted **9** selects for `GET /api/products` before the fetch join, and **1** after
 - [ ] `GET /api/products/1` shows Chai's category, with no `hibernateLazyInitializer`
 - [ ] Every row in **Check your work** matches
-- [ ] `ProductRepositoryTest` is green again
+- [ ] If you did Part 5: `ProductRepositoryTest` is green again
 - [ ] Committed and pushed to your `northwind-api` repo

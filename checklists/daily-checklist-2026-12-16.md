@@ -6,7 +6,7 @@ section: Daily Checklists
 
 # Wednesday 12/16: Today's Checklist
 
-**Today:** first you finish **search** in your Northwind API. Then you open **someone else's** Spring Boot app, the workbook's `demo-backend`: you get it running, find its layers, give one of its endpoints a new rule, and add a new endpoint.
+**Today:** first you finish **search** in your Northwind API. Then you open **someone else's** Spring Boot app, the workbook's `demo-backend`: you get it running, find its layers, and give one of its endpoints a new rule.
 
 Check items off as you go. **"Done" = it works, it's committed, it's pushed to GitHub, and its link is on the class GitHub sheet.**
 
@@ -31,22 +31,19 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 - [ ] **Exercise (you do): [Demo Backend: Setup](/java-academy-docs/handouts/demo-backend-setup){target="_blank"}** (1 hour 15 min), with **Draw the Architecture**. Read Workbook 8a pp. 33–38 and 55–68 as you go.
 - [ ] **Instructor demo: Your Own Exception** (20 min): a rule in the service, a class that `extends RuntimeException`, and a 400. Code: [sakila-api-5-exception](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/sakila-api-5-exception){target="_blank"}
 
-## After lunch: change it, then extend it (3 hours)
+## After lunch: change it, then catch up (3 hours)
 
 - [ ] **Instructor demo: Change an Existing Endpoint** (25 min): a new rule, no duplicate internships, and a 409. Code: [demo-backend-2-change-endpoint](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/demo-backend-2-change-endpoint){target="_blank"}
 - [ ] **Exercise: [Demo Backend: Change an Endpoint](/java-academy-docs/handouts/demo-backend-change-endpoint){target="_blank"}** (1 hour 5 min). Read Workbook 8a pp. 82–84 first; skip its exercise.
-- [ ] **Instructor demo: Add an Endpoint** (20 min): a new search by company. Code: [demo-backend-3-add-endpoint](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/demo-backend-3-add-endpoint){target="_blank"}
-- [ ] **Exercise: [Demo Backend: Add an Endpoint](/java-academy-docs/handouts/demo-backend-add-endpoint){target="_blank"}** (50 min). Read Workbook 8a pp. 92–93 first.
 
 > [!TIP] Which layer?
 > **Searches and filters** go in the **repository** (a derived query). **Rules and decisions** go in the **service**. The **controller** turns the answer into a status code.
 
-**Finish up** (20 min): anything from today, or from Northwind API Parts 1–4, that isn't pushed yet.
+**Finish up** (1 hour 30 min): anything from today, or from Northwind API Parts 1–4, that isn't done and pushed yet. All caught up? See **Finished early?** below.
 
 ## Finished early?
 
-- The **Finished early?** lists at the end of Part 4, Change an Endpoint and Add an Endpoint
-- The workbook's Insomnia exercises on 8a pp. 76–79: POST, PUT and DELETE candidates in `demo-backend`, **after** Add an Endpoint (they change and delete Jan de Vries)
+- The **Finished early?** lists at the end of Part 4 and Change an Endpoint
 - Monday's optional [Interview API](/java-academy-docs/handouts/interview-api-lab){target="_blank"}, if you skipped it
 
 ## Stuck?
@@ -56,7 +53,6 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 - **Part 4's [Stuck? table](/java-academy-docs/handouts/northwind-api-part-4#stuck){target="_blank"}:** a 400 on `/search`, `No property ... found`, an empty category list.
 - **Demo Backend: Setup's [Stuck? table](/java-academy-docs/handouts/demo-backend-setup#stuck){target="_blank"}:** port 8080 in use, `Access denied`, `Unknown database`, a folder inside a folder.
 - **Change an Endpoint's [Stuck? table](/java-academy-docs/handouts/demo-backend-change-endpoint#stuck){target="_blank"}:** a duplicate still saved, a 500 instead of a 409, a derived query name that doesn't match.
-- **Add an Endpoint's [Stuck? table](/java-academy-docs/handouts/demo-backend-add-endpoint#stuck){target="_blank"}:** a 404 on the new URL, a search that ignores the name.
 
 ## End of day
 

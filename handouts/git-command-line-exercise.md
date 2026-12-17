@@ -32,6 +32,8 @@ You use your [SQL exercises](/handouts/sql-exercises-repo) folder. It isn't a re
 | **Git → Manage Remotes** | `git remote add origin <url>` | Tells your repo where its GitHub copy lives (once per repo) |
 | **Git → Push** | `git push` | Sends your commits to GitHub |
 
+Branches, cloning and the rest: [Git Commands](/handouts/git-commands).
+
 ## Before you start
 
 - [ ] Both files are saved from Workbench, in `pluralsight/workbook-7/sql-exercises`: `basic-queries.sql` and `aggregates-and-grouping.sql`.

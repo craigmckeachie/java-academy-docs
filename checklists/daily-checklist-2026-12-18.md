@@ -33,7 +33,7 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 In this order:
 
 1. **StagePass:** any bug that's left, then its **Are you done?** list. Check it off above.
-2. **Anything else from this week that isn't pushed yet:** Northwind API Parts 1–5 (in the sidebar, under **Exercises & Workshops → Week 10**), `demo-backend`
+2. **Anything else from this week that isn't pushed yet:** Northwind API Parts 1–4 (in the sidebar, under **Exercises & Workshops → Week 10**), `demo-backend`
 3. **All done?** The bonus features in **Finished early?** (below)
 
 ## Together: Assessment 3 review (45 min)
@@ -69,7 +69,7 @@ Practice for Monday with the **[Assessment 3 Review](https://wayground.com/join?
 ## Finished early?
 
 - The StagePass bonus features, FEAT-01 to FEAT-05 (8w pp. 11–17), in order, one branch each
-- Northwind API: Part 5's **Finished early?** list: a second test, then Product → Category with `@ManyToOne`
+- The optional [Northwind API: Part 5](/java-academy-docs/handouts/northwind-api-part-5){target="_blank"}: one repository test, then its **Finished early?** list
 - Explain the layers out loud: what does the controller, the service and the repository each do in StagePass? Or have an AI quiz you on this week's topics (Flipped Interaction)
 
 ## Stuck?
