@@ -74,7 +74,7 @@ Make an Insomnia folder **stagepass**. Then, for each ticket, **in order**, work
 1. **Branch:** make sure you're on `main` (the branch name is at the top of IntelliJ). **Git → New Branch...**, name it after the ticket, like **`bug-01`**, keep **Checkout branch** checked, and click **Create**.
 2. **Reproduce it:** follow the ticket's "How to reproduce" in Insomnia, and see the wrong answer yourself.
 3. **Find the layer and the line:** the ticket names the layer. Put a breakpoint in that method, start with **Debug**, send the request again, and step through.
-4. **Fix it**, restart, and send the request again: does it now meet the ticket's acceptance criteria?
+4. **Fix it**, restart, and send the request again: does it now meet the ticket's acceptance criteria? Then check it with the [Insomnia tests](#check-your-fixes-with-the-insomnia-tests).
 5. **Commit** on the branch, with the ticket in the message, for example `Fix BUG-01: return 201 Created from POST`.
 6. **Merge and push:** **Git → Branches...** → **`main`** → **Checkout**. Then **Git → Branches...** → **`bug-01`** → **Merge 'bug-01' into 'main'**. Push `main` (**Git → Push...**).
 
@@ -121,6 +121,22 @@ After **all five** bugs, try the feature requests on 8w pp. 11–17, in order: e
 - **FEAT-02 to FEAT-05:** concerts by artist, upcoming concerts, a booking summary, and input validation.
 
 One branch and one commit per feature (`feat-01` and so on), with its ticket in the message.
+
+## Check your fixes with the Insomnia tests
+
+This Insomnia collection checks your fixes for you. It has one folder per bug, and each request checks its own answer. Capstone 3 comes with a collection like it.
+
+**Use it to check a fix, not to find the bug.** Reproduce the bug by hand and fix it first (Step 4).
+
+1. Download <a href="/java-academy-docs/downloads/stagepass-insomnia-tests.yaml" download>stagepass-insomnia-tests.yaml</a>.
+2. In Insomnia, click the **⋯** next to your **project's** name (not a collection's), and choose to import **From File**.
+3. Go to your **Downloads** folder, choose **`stagepass-insomnia-tests.yaml`**, and click **Scan**.
+4. It should find **1 API Collection** and **19 Requests**. Leave **Select API Collection** on **New API Collection**, and click **Import**. You get a collection named **StagePass Tests**.
+5. Restart StagePass, so it runs your latest code.
+6. Run the folder of a bug you fixed, like **BUG-01** ([how to run a whole folder](/handouts/insomnia#run-a-whole-folder)). Run the whole folder, in order: some requests use a value saved by an earlier one.
+7. **A test failed?** Read its message. `expected 200 to equal 201` means your app answered **200**, and the test wanted **201**.
+
+The folders of bugs you haven't fixed yet fail. That's expected.
 
 ## Are you done?
 

@@ -14,8 +14,8 @@ Do this **every time** you open a new project that has a **`.mvn`** folder in it
 
 > [!TIP] Not sure? Look for `.mvn`
 > In IntelliJ's **Project** panel, look at the project's top folder, next to `src` and `pom.xml`.
-> - **`.mvn` is there** (start.spring.io downloads, the **demo-backend** zip): do the steps below.
-> - **No `.mvn`** (the **StagePass** zip, the **Capstone 3** starter): IntelliJ uses its own Maven already. Skip this page. If the errors in [Forgot?](#forgot-this-is-what-you-ll-see) show up anyway, do the steps.
+> - **`.mvn` is there** (start.spring.io downloads, the **demo-backend** zip, the **Capstone 3** starter): do the steps below.
+> - **No `.mvn`** (the **StagePass** zip): IntelliJ uses its own Maven already. Skip this page. If the errors in [Forgot?](#forgot-this-is-what-you-ll-see) show up anyway, do the steps.
 
 ## Steps
 
