@@ -89,6 +89,13 @@ Above `@Entity` in `Category`, add:
 
 Restart and send it again: clean.
 
+> [!TIP] The rule: put it on the class the lazy field points to
+> When a `@ManyToOne` is **lazy**, add this line to the class it **points to**. `Product` points to `Category`, so it goes on `Category`, not on `Product`.
+>
+> Add it **every time**, even if the JSON looks clean now. `GET /api/products` is already clean because of the fetch join, but `GET /api/products/1` wasn't.
+>
+> It only **hides the field**: it doesn't remove any queries. The fetch join (Step 4) does that.
+
 ## Step 6: Fix your Part 5 test (only if you did Part 5)
 
 **Skipped Part 5?** It was optional. You have no `ProductRepositoryTest`, so skip this step.
