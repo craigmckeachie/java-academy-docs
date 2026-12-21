@@ -23,10 +23,17 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 - [ ] **Instructor demo: Lazy Loading and the Fetch Join** (25 min): 600 cities cost 110 queries; a `LEFT JOIN FETCH` makes it one. Code: [sakila-api-8-fetch-join](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/sakila-api-8-fetch-join){target="_blank"}
 - [ ] **Exercise: [Northwind API: Part 6](/java-academy-docs/handouts/northwind-api-part-6){target="_blank"}** (1 hour 30 min)
 
-**Start [Northwind API: Part 7](/java-academy-docs/handouts/northwind-api-part-7){target="_blank"}** (1 hour 30 min now, more after lunch). Orders, on your own, with your product code as the model.
+**Start [Northwind API: Part 7](/java-academy-docs/handouts/northwind-api-part-7){target="_blank"}** (45 min now, more after lunch). Orders, on your own, with your product code as the model.
 
 > [!TIP] Copy the pattern, not the code
 > Open each `Product` class next to the `Order` one you're writing. Write each method yourself, reading the product version line by line. If you just copy, paste and rename, you won't remember it at 3:00.
+
+### Assessment 3 Review: first try (45 min, right before lunch)
+
+Stop where you are in Part 7 and take the **[Assessment 3 Review](https://wayground.com/join?gc=05072107){target="_blank"}** on your own (code **0507 2107** at **joinmyquiz.com**). You can take it as many times as you like until 3:00.
+
+- [ ] Take it open book, with only the resources on the [Assessment Policy](/java-academy-docs/handouts/assessment-policy){target="_blank"} (no AI, no search engines)
+- [ ] Write down every topic you miss, and look each one up in your notes or the workbooks
 
 ## After lunch: finish orders (1 hour 30 min)
 
@@ -34,13 +41,10 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 
 **Optional, if Part 7 is done:** anything left of StagePass (BUG-01 to BUG-05), each on its own branch, merged into `main`.
 
-## Assessment 3 review (30 min)
+## Together: Assessment 3 review (30 min)
 
-The **[Assessment 3 Review](https://wayground.com/join?gc=05072107){target="_blank"}** one more time (code **0507 2107** at **joinmyquiz.com**). It closes at 3:00.
-
-- [ ] Take it open book, with only the resources on the Assessment Policy (no AI, no search engines)
-- [ ] Write down anything you still miss
-- [ ] Bring your questions: we go over them together before the assessment
+- [ ] Bring your list: we go over the topics most people missed
+- [ ] Time left? Try the **[Assessment 3 Review](https://wayground.com/join?gc=05072107){target="_blank"}** again. It closes at 3:00.
 
 ## Assessment 3 (1 hour)
 
