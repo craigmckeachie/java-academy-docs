@@ -90,7 +90,9 @@ Above `@Entity` in `Category`, add:
 Restart and send it again: clean.
 
 > [!TIP] The rule: put it on the class the lazy field points to
-> When a `@ManyToOne` is **lazy**, add this line to the class it **points to**. `Product` points to `Category`, so it goes on `Category`, not on `Product`.
+> When a `@ManyToOne` is **lazy**, add this line to the class it **points to**. `Product` points to `Category`, so it goes above the `Category` class, not above the `Product` class.
+>
+> Above the `category` **field** in `Product` works too, but only for that one field. On the class, you write it once, and every field that points to a `Category` is covered.
 >
 > Add it **every time**, even if the JSON looks clean now. `GET /api/products` is already clean because of the fetch join, but `GET /api/products/1` wasn't.
 >
