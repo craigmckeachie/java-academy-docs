@@ -6,6 +6,10 @@ section: Daily Checklists
 
 # Wednesday 12/23: Today's Checklist
 
+> [!WARNING] Two start times to write down (all times Central)
+> - **Thursday 12/24: 10:45 am with Craig**, the normal Thursday start. Then two hours of **office hours**, until 12:45 pm.
+> - **Thursday 12/31, demo day: 8:30 am with Craig.** That's earlier than a normal Thursday!
+
 **Today:** nothing new to learn before the afternoon. The morning is for finishing the exercises **Capstone 3** builds on. Then we start Capstone 3 together: what it is, which store you'll run, and setting it up.
 
 Check items off as you go. **"Done" = it works, it's committed, it's pushed to GitHub, and its link is on the class GitHub sheet.**
@@ -77,7 +81,7 @@ Capstone 3 is an **online store**. The website is finished, but its Spring Boot 
 
 **What's next:**
 
-- **Thursday 12/24:** no class. It's your first day to work on Capstone 3, and your instructor has office hours. Finish setup first, then start Phase 1.
+- **Thursday 12/24:** start with Craig at **10:45 am**, then office hours until 12:45 pm. The rest of the day is yours to work on Capstone 3. Finish setup first, then start Phase 1.
 - **Friday 12/25:** no class. Happy holidays!
 - **Monday 12/28:** we're back in class, working on Capstone 3.
-- **Thursday 12/31:** Capstone 3 is due, and you show it to the class. It's the last day: nothing can be accepted after it.
+- **Thursday 12/31, 8:30 am:** Capstone 3 is due, and you show it to the class. It's the last day: nothing can be accepted after it.
