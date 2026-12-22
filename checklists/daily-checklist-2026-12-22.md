@@ -51,7 +51,7 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 - **Your instructor** is always available. Ask early!
 - **JWT's [Stuck? table](/java-academy-docs/handouts/northwind-api-jwt#stuck){target="_blank"}:** every request gives 401, red imports in `security`, a 403 with the admin token.
 - **Part 7's [Stuck? table](/java-academy-docs/handouts/northwind-api-part-7#stuck){target="_blank"}:** `Unknown column`, a 400 for `ALFKI`, a foreign key error on POST.
-- **Part 8's [Stuck? table](/java-academy-docs/handouts/northwind-api-part-8#stuck){target="_blank"}:** the key class, `cannot be null`, a half order that's still saved.
+- **Part 8's [Stuck? table](/java-academy-docs/handouts/northwind-api-part-8#stuck){target="_blank"}:** the new ID column, `cannot be null`, a half order that's still saved.
 
 ## End of day
 

@@ -10,7 +10,7 @@ order: 4
 
 In Part 7 you saved an order, but nobody knows **what** was ordered. Now one request saves the order **and** its products: one row in `orders`, plus one row per product in `order details`. If anything goes wrong, nothing is saved. Keep working in your **`northwind-api`** project.
 
-**You'll practice:** using a new order's ID to save other rows, a loop of saves, `@Transactional`, and an entity whose key is two columns.
+**You'll practice:** using a new order's ID to save other rows, a loop of saves, and `@Transactional`.
 
 **Watch first:** the **Saving to Two Tables** demo. Its finished code is [sakila-api-10-transaction](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/sakila-api-10-transaction){target="_blank"}: a new actor and their films, the same steps you'll do here. (Starting early? Steps 1 to 3 don't need the demo.)
 
@@ -18,63 +18,54 @@ In Part 7 you saved an order, but nobody knows **what** was ordered. Now one req
 
 A **line item** is one line on a receipt: one product, how many, and the price.
 
-## Step 1: Look at the table
+## Step 1: Give the table its own ID
 
 In MySQL Workbench. The name has a space, so SQL needs backticks around it (the key to the left of **1**):
 
 ```sql
-USE northwind;
-DESCRIBE `order details`;
-SELECT * FROM `order details` WHERE OrderID = 10248;
+SELECT * FROM northwind.`order details` WHERE OrderID = 10248;
 ```
 
-Note three things:
-- Order 10248 has **3** line items: products 11, 42 and 72.
-- `OrderID` and `ProductID` **both** say `PRI`. The key is the **two together**: an order can have many products, but each product only once.
-- There's no `AUTO_INCREMENT`: you'll set both IDs yourself.
+Order 10248 has **3** line items: products 11, 42 and 72. But no column holds the line item's **own** ID, like `ProductID` in `products`. Northwind uses `OrderID` and `ProductID` **together** as the key, and that takes extra code in Java. So add an ID column first.
 
-## Step 2: The key class and the entity
+1. Run this **once** (cursor in it, **Cmd+Shift+Enter** / **Ctrl+Shift+Enter**):
 
-Every entity so far had one `@Id` field. This one has two, so Java needs a small class that holds both: the **key class**.
-
-1. In `model`, create **`OrderDetailId`** with two fields, `Integer orderId` and `Integer productId`, and a no-argument constructor. No annotations.
-2. Let IntelliJ write `equals` and `hashCode`: **Cmd+N** / **Alt+Insert** → **equals() and hashCode()** → keep both fields checked → finish. Hibernate uses them to tell two keys apart.
-3. In `model`, create **`OrderDetail`**:
-
-   ```java
-   @Entity
-   @Table(name = "order details")
-   @IdClass(OrderDetailId.class)
-   public class OrderDetail {
-
-       @Id
-       @Column(name = "OrderID")
-       private Integer orderId;
-
-       @Id
-       @Column(name = "ProductID")
-       private Integer productId;
+   ```sql
+   ALTER TABLE northwind.`order details`
+     DROP PRIMARY KEY,
+     ADD COLUMN OrderDetailID INT NOT NULL AUTO_INCREMENT PRIMARY KEY FIRST,
+     ADD UNIQUE KEY uq_order_product (OrderID, ProductID);
    ```
 
-   There's **no `@GeneratedValue`** this time: you set both IDs yourself.
-4. Add the other two fields yourself, each with its `@Column`:
+   - `ADD COLUMN` adds the new ID and numbers the rows that are already there.
+   - `UNIQUE KEY` keeps Northwind's rule: each product only **once** per order.
+2. Run the `SELECT` again: the same 3 rows, now with an `OrderDetailID` first.
 
-   | Column | Java field |
-   |---|---|
-   | `UnitPrice` | `BigDecimal unitPrice` |
-   | `Quantity` | `Integer quantity` |
+> [!NOTE] Capstone 3's tables already look like this
+> Its line item table has its own `AUTO_INCREMENT` ID. The pattern is the same in its optional checkout: save the order, use its new ID, save each line item. Where the items come from is different, and that part is yours to design.
 
-   Skip `Discount`: it's 0 on every row, and the database fills in 0 for you.
-5. Add a no-argument constructor, then getters and setters.
+## Step 2: The entity
 
-Both ID fields must have **exactly the same names** in the two classes.
+In `model`, create **`OrderDetail`**, for the table `order details` (`@Table(name = "order details")`, with the space and no backticks). It's an entity like `Order`:
 
-> [!NOTE] You won't need a key class in Capstone 3
-> Its line item table has its own single ID column. The pattern is the same in its optional checkout: save the order, use its new ID, save each line item. Where the items come from is different, and that part is yours to design.
+| Column | Java field |
+|---|---|
+| `OrderDetailID` | `Integer orderDetailId`, the `@Id`, with `@GeneratedValue` like `orderId` in `Order` |
+| `OrderID` | `Integer orderId` |
+| `ProductID` | `Integer productId` |
+| `UnitPrice` | `BigDecimal unitPrice` |
+| `Quantity` | `Integer quantity` |
+
+Every field needs its `@Column`. Add a no-argument constructor, then getters and setters.
+
+Skip `Discount`: it's 0 on every row, and the database fills in 0 for you.
+
+> [!TIP] Started before this page changed (Tuesday 12/22)?
+> If you made an `OrderDetailId` class, do Step 1's `ALTER TABLE`, then delete `OrderDetailId` and the `@IdClass` line. Give `OrderDetail` the new `@Id` field, and take `@Id` off `orderId` and `productId`. In the repository, change `OrderDetailId` to `Integer`.
 
 ## Step 3: Read an order's line items
 
-1. In `repository`, create **`OrderDetailRepository`**, which `extends JpaRepository<OrderDetail, OrderDetailId>`: the second type is the key class. Add a derived query that finds the line items by `int orderId`.
+1. In `repository`, create **`OrderDetailRepository`**, which `extends JpaRepository<OrderDetail, Integer>`. Add a derived query that finds the line items by `int orderId`.
 2. Give `OrderService` the new repository. A service can have more than one: add a second `private final` field, a second parameter in the **same** constructor, and a second `this... = ...;` line. The demo's [`ActorService`](https://github.com/craigmckeachie/java-academy-demos/blob/main/spring/sakila-api-10-transaction/src/main/java/com/pluralsight/sakilaapi/service/ActorService.java){target="_blank"} has two. Then add `getOrderDetails(int orderId)`.
 3. In `OrderController`, add **GET** `/{id}/details`: **200** with the list, or **404** when the order doesn't exist (`orderExists` already checks that).
 4. Restart and test:
@@ -203,10 +194,11 @@ Commit (for example `Save an order with its line items`) and push.
 
 | What you see | What to check |
 |---|---|
-| The app won't start: `OrderDetail] does not define an IdClass` | `@IdClass(OrderDetailId.class)` is missing on `OrderDetail`. |
-| The app won't start: `belongs to an '@IdClass' but has no matching property in entity class` | The field names differ. `orderId` and `productId` must be spelled the same in both classes. |
-| `Unknown column` or `Table ... doesn't exist` | Compare `@Column` and `@Table(name = "order details")` with `DESCRIBE`. |
-| The app won't start: `Identity generation isn't supported for composite ids` | Remove `@GeneratedValue` from `OrderDetail`. |
+| `ALTER TABLE` gives `Duplicate column name 'OrderDetailID'` | It already ran. Go on to Step 2. |
+| `Unknown column '...OrderDetailID'` | Run Step 1's `ALTER TABLE`. (Loading Northwind again removes the column: run it again.) |
+| Any other `Unknown column`, or `Table ... doesn't exist` | Compare `@Column` and `@Table(name = "order details")` with `DESCRIBE`. |
+| The app won't start: `Identity generation isn't supported for composite ids` | Only `orderDetailId` gets `@Id`. Take it off `orderId` and `productId`. |
+| POST gives **500**: `must be manually assigned before calling 'persist()'` | Add `@GeneratedValue(strategy = GenerationType.IDENTITY)` to `orderDetailId`. |
 | The app won't start: `No property ... found for type 'OrderDetail'` | The derived query must use the Java field name: `findByOrderId`. |
 | A repository field is red: `might not have been initialized` | Its `this... = ...;` line is missing in the constructor. |
 | POST gives **405** | `@PostMapping("/with-details")` is missing or misspelled, or the URL is. |
@@ -226,13 +218,13 @@ In this order:
 1. **The order's total:** `GET /api/orders/{id}/total` returns the sum of price × quantity. Order 10248's total is **440.0000** (the price column has four decimals). (Use `BigDecimal`: `multiply` and `add`.)
 2. **Product names:** show each line item's product, not only its ID. Give `OrderDetail` a lazy `@ManyToOne` to `Product` (Part 6, Step 2), and load an order's line items in **one** query with `JOIN FETCH` and a `WHERE`. Your `Product` has a lazy `category` too: fetch it in the same query (`LEFT JOIN FETCH` again, on the product's `category`), or you'll see extra selects. The `count(*)` in the console is `orderExists`, so the request shows 2 in total.
 3. **The customer's name:** a `Customer` entity (`CustomerID` is a `String`), a lazy `@ManyToOne` on `Order`, and a `LEFT JOIN FETCH` so `GET /api/orders` still runs one query.
-4. **The same product twice:** send product 1 two times in one order. What gets saved, and why? What should happen instead?
+4. **The same product twice:** send product 1 two times in one order. What happens, and why? What should happen instead?
 
 ## Are you done?
 
 Not doing every step today? Today's checklist says how far to get.
 
-- [ ] `OrderDetail` has its key class, and `GET /api/orders/10248/details` gives **3** line items
+- [ ] `order details` has its new `OrderDetailID` column, and `GET /api/orders/10248/details` gives **3** line items
 - [ ] `POST /api/orders/with-details` saves the order and one line item per product
 - [ ] You saw the half order in Workbench, then fixed it with `@Transactional`
 - [ ] `DELETE` removes the line items first, and you deleted **only your own** orders (IDs above 11077)

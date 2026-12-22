@@ -110,7 +110,6 @@ Week 10, from Monday.
 | `@Entity`<br>on the class | Says the class matches a **database table**: one object per row | `@Entity` |
 | `@Table`<br>on the class | The table's name, when it isn't the class name | `@Table(name = "products")` |
 | `@Id`<br>on a field | The **primary key** | `@Id` |
-| `@IdClass`<br>on the class | The primary key is **two columns**: names the small class that holds both IDs (Week 11) | `@IdClass(OrderDetailId.class)` |
 | `@GeneratedValue`<br>on the `@Id` field | The **database** picks the ID (`AUTO_INCREMENT`), so a new object has none until it's saved | `@GeneratedValue(`<br>`strategy = GenerationType.IDENTITY)` |
 | `@Column`<br>on a field | The column's name, when Spring's guess is wrong | `@Column(name = "ProductName")` |
 | `@ManyToOne`<br>on a field | This row points to **one** row of another table (many cities, one country) | `@ManyToOne`<br>`private Country country;` |
