@@ -52,6 +52,7 @@ Sometimes IntelliJ doesn't load the dependencies by itself, even with Bundled se
 3. Wait for the progress bar at the bottom of IntelliJ to finish. It can take a minute the first time, while Maven downloads Spring.
 4. Check: open **Dependencies** under your project in the Maven panel. It lists `spring-boot-starter-webmvc` and the other starters, and the red imports are gone.
 5. Still red? Check that **Maven home path** is still **Bundled (Maven 3)** (Steps 2–5), then click the refresh icon again.
+6. Still not working? Go through [Fix Maven Builds](/handouts/maven-build-problems), in order.
 
 Added a dependency to `pom.xml` later (like Spring Data JPA on Monday)? It's the same: click the **m**, then the refresh icon. IntelliJ also shows a small floating **m** button with arrows in the top right of `pom.xml`: that does the same thing.
 
