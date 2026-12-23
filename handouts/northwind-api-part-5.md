@@ -42,11 +42,16 @@ Then click **Load Maven Changes** (the small "m" with arrows, top right of the e
 
 `<scope>test</scope>` means "only for tests": your app still uses MySQL. **H2** is a database that lives in memory, starts empty, and disappears when the test ends, so your test can't touch the real Northwind data.
 
+> [!NOTE] H2 isn't MySQL
+> The two differ in small ways, so many teams test against a real, throwaway MySQL instead, often with a tool called **Testcontainers**. For simple queries like this one, H2 is fine, and Capstone 3's starter uses it too.
+
 ## Step 2: The test class
 
-1. In the Project window, open **`src/test/java`**. It has the same package as your app, `com.pluralsight.northwindapi`.
-2. Right-click that package → **New → Package** → `repository`.
-3. Right-click `repository` → **New → Java Class** → **`ProductRepositoryTest`**.
+Let IntelliJ make it, the same way as in [Unit Testing](/handouts/unit-testing#_4-create-a-test-class-in-intellij):
+
+1. Open **`ProductRepository`**, and click on its name.
+2. Right-click → **Generate…** → **Test…** (or press **Cmd+Shift+T** / **Ctrl+Shift+T** and choose **Create New Test…**).
+3. Leave the class name (`ProductRepositoryTest`) and the package as they are, and leave every method unticked → **OK**. IntelliJ makes the class in **`src/test/java`**, in a `repository` package that matches.
 4. Keep IntelliJ's `package` line, and replace the rest with:
 
 ```java
@@ -66,7 +71,7 @@ class ProductRepositoryTest {
     private ProductRepository productRepository;
 
     @Test
-    void findByCategoryId_findsOnlyThatCategory() {
+    void findByCategoryId_should_findOnlyThatCategory() {
         // arrange
 
         // act

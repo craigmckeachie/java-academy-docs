@@ -141,6 +141,47 @@ If `@Test` is red, put your cursor on it and press **Option+Enter** / **Alt+Ente
 
 Green checks mean they passed. A red test shows **Expected** and **Actual** at the bottom: read both before you change anything. Sometimes the code is wrong; sometimes the test's expected value is.
 
+## 6. What to test
+
+You don't need a test for every method. **Test code you wrote that makes a decision or calculates something.** If a method only stores a value or passes a call along, a test would mostly be checking Java or Spring, not your work.
+
+> [!NOTE] New to Spring?
+> The **Model** row is for any Java project. The other rows are about the layers of a Spring Boot API (Week 10 on).
+
+| Layer | Worth a test | Skip it |
+|---|---|---|
+| **Model** | A getter that **calculates**, like an order's total; a method with an `if` or a loop | Plain getters, setters and constructors |
+| **Service** | A rule, a calculation, an error it should throw, work that must be all or nothing | A pass-through, like `return productRepository.findAll();` |
+| **Repository** | The queries **you** added | `save`, `findById`, `findAll`, `deleteById`: Spring's own, already tested |
+| **Controller** | In this class, your **Insomnia** requests check it | Unit tests aren't needed here |
+
+### Which repository queries first?
+
+1. **A query you wrote by hand** with `@Query`: you wrote every word of it, so there's the most to get wrong.
+2. **A long method name**, or one with several conditions: it's easy to ask for the wrong thing.
+3. **A short one**, like `findByCategoryId`: less can go wrong, and it's a good first test.
+
+For each query, three cases cover the most:
+
+| Case | The question it answers |
+|---|---|
+| **A match** | Does it find what it should? |
+| **A row that doesn't match** | Does it leave out what it should? |
+| **Nothing matches** | Is the list empty, and not an error? |
+
+[Northwind API: Part 5](/handouts/northwind-api-part-5) shows how to write one.
+
+### What about the controller?
+
+An Insomnia request goes through every layer, from the controller to the database and back. So it already checks what a controller is for: the URL, the status code, who's allowed in, and the JSON. For this class, that's enough.
+
+> [!TIP] On a real team (you don't need this for class)
+> Someone has to remember to run Insomnia. So teams often write these checks in Java too, and run them automatically every time someone pushes code:
+> - **MockMvc** tests a controller: it sends pretend requests, without starting a web server.
+> - **Mockito** makes a pretend repository, so a service can be tested without a database.
+>
+> Curious? Workbook 8a §4-1 and §4-2 show both.
+
 ## Stuck?
 
 | You see | Do this |
