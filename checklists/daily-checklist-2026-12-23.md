@@ -58,9 +58,9 @@ Work in this order, and skip what's already done. The first two matter most: the
 
 Capstone 3 is an **online store**. The website is finished, but its Spring Boot API isn't: you find and fix its bugs, and add what's missing.
 
-- [ ] **Introduction: Capstone 3** (50 min). Open the Capstone 3 document in the LMS (Week 12) and follow along. **Phases 1 and 2 are required.** Phases 3 to 5 (shopping cart, profile and checkout) are optional.
+- [ ] **Introduction: Capstone 3** (50 min). Open the Capstone 3 document in the LMS (Week 12) and the **[Capstone 3 Guide](/java-academy-docs/handouts/capstone-3-guide){target="_blank"}**, and follow along. **Phases 1 and 2 are required.** Phases 3 to 5 (shopping cart, profile and checkout) are optional.
 - [ ] **Pick your store** (10 min): general goods, records, groceries, clothes or video games. The API work is the same for all five, so pick the one you like.
-- [ ] **Set up Capstone 3** (1 hour): we do it together, one step at a time. You're done when the API runs, the website shows your store's products, and your project is in a **public** GitHub repo with a project board.
+- [ ] **Set up Capstone 3** (1 hour): we do it together, one step at a time, on the **[Capstone 3 Setup](/java-academy-docs/handouts/capstone-3-setup){target="_blank"}** page. You're done when the API runs, the website shows your store's products, and your project is in a **public** GitHub repo with a project board.
 
 ## Finished early?
 
@@ -76,17 +76,18 @@ Capstone 3 is an **online store**. The website is finished, but its Spring Boot 
 - **JWT's [Stuck? table](/java-academy-docs/handouts/northwind-api-jwt#stuck){target="_blank"}:** every request gives 401, red imports in `security`, a 403 with the admin token.
 - **StagePass's [Stuck? table](/java-academy-docs/handouts/stagepass#stuck){target="_blank"}:** a POST that gives 400, 415 or 500, a DELETE that gives 500, data that disappeared.
 - **Part 8's [Stuck? table](/java-academy-docs/handouts/northwind-api-part-8#stuck){target="_blank"}:** a half order that's still saved, a DELETE that gives 500.
+- **Capstone 3 Setup's [Stuck? table](/java-academy-docs/handouts/capstone-3-setup#stuck){target="_blank"}:** port 8080 in use, a database that isn't found, a blank website.
 
 ## End of day
 
 - [ ] Every exercise above is checked off, and its last commit is on GitHub
-- [ ] Capstone 3 runs on your computer, and it's on GitHub. Not yet? Tell your instructor before you leave.
+- [ ] Capstone 3 runs on your computer, and it's on GitHub. Not yet? Tell your instructor before you leave. The list to check is [Are you done?](/java-academy-docs/handouts/capstone-3-setup#are-you-done){target="_blank"}
 
-**Homework tonight:** read the entire Capstone 3 PDF several times, start to finish, and write down your questions for Thursday.
+**Homework tonight:** read the entire Capstone 3 PDF and the [Guide](/java-academy-docs/handouts/capstone-3-guide){target="_blank"} several times, start to finish, and write down your questions for Thursday.
 
 **What's next:**
 
-- **Thursday 12/24:** start with Craig at **10:45 am**, then office hours until 12:45 pm. The rest of the day is yours to work on Capstone 3. Finish setup first, then start Phase 1.
+- **Thursday 12/24:** start with Craig at **10:45 am**, then office hours until 12:45 pm. The rest of the day is yours to work on Capstone 3. Finish setup first, then start Phase 1. The **[Capstone 3 Task List](/java-academy-docs/handouts/capstone-3-task-list){target="_blank"}** has every step, in order.
 - **Friday 12/25:** no class. Happy holidays!
 - **Monday 12/28:** we're back in class, working on Capstone 3.
 - **Thursday 12/31, 8:30 am:** Capstone 3 is due, and you show it to the class. It's the last day: nothing can be accepted after it.
