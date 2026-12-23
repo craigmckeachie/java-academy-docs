@@ -10,7 +10,7 @@ section: Daily Checklists
 > - **Thursday 12/24: 10:45 am with Craig**, the normal Thursday start. Then two hours of **office hours**, until 12:45 pm.
 > - **Thursday 12/31, demo day: 8:30 am with Craig.** That's earlier than a normal Thursday!
 
-**Today:** nothing new to learn before the afternoon. The morning is for finishing the exercises **Capstone 3** builds on. Then we start Capstone 3 together: what it is, which store you'll run, and setting it up.
+**Today:** nothing new you have to learn before the afternoon. The morning is for finishing the exercises **Capstone 3** builds on. Then we start Capstone 3 together: what it is, which store you'll run, and setting it up.
 
 Check items off as you go. **"Done" = it works, it's committed, it's pushed to GitHub, and its link is on the class GitHub sheet.**
 
@@ -21,7 +21,7 @@ Check items off as you go. **"Done" = it works, it's committed, it's pushed to G
 
 - [ ] Open your own list: which of the four exercises below aren't finished yet?
 
-## Morning: finish what Capstone 3 builds on (3 hours 25 min)
+## Morning: finish what Capstone 3 builds on (3 hours)
 
 Work in this order, and skip what's already done. The first two matter most: they practice the **required** parts of Capstone 3.
 
@@ -35,6 +35,13 @@ Work in this order, and skip what's already done. The first two matter most: the
 > [!TIP] Stuck for 15 minutes? Ask
 > This is the last class time for these exercises before Capstone 3. Bring the request you sent, the answer you got, and the line you think is wrong.
 
+## Late morning: optional demo, or keep going (25 min)
+
+**Optional: One Repository Test**, in the main room. Want to try writing unit tests in Capstone 3? They're a stretch goal there, and the starter comes with a test like this one. Everyone else: keep going on the morning's list. The code is there to read later.
+
+- **Instructor demo: One Repository Test:** `@DataJpaTest` on an empty in-memory database; arrange, act, assert; a red test on purpose. Code: [sakila-api-6-repository-test](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/sakila-api-6-repository-test){target="_blank"}
+- **Its exercise: [Northwind API: Part 5](/java-academy-docs/handouts/northwind-api-part-5){target="_blank"}**, after lunch, only when the morning's list is done
+
 ## After lunch: last catch-up (1 hour)
 
 **Ready for Capstone 3?** (10 min) Check these now, so setup goes quickly:
@@ -45,11 +52,6 @@ Work in this order, and skip what's already done. The first two matter most: the
 - [ ] Everything is committed, and every app is **stopped** (the red ■): Capstone 3 uses port 8080 too
 
 **Then** (50 min): keep going on the morning's list, in the same order.
-
-**Optional: One Repository Test** (25 min demo, in the main room). Want to try writing tests in Capstone 3? They're a stretch goal there, and the starter comes with a test like this one. Stay in the main room. Everyone else: keep going on the morning's list. The code is there to read later.
-
-- **Instructor demo: One Repository Test:** `@DataJpaTest` on an empty in-memory database; arrange, act, assert; a red test on purpose. Code: [sakila-api-6-repository-test](https://github.com/craigmckeachie/java-academy-demos/tree/main/spring/sakila-api-6-repository-test){target="_blank"}
-- **Its exercise: [Northwind API: Part 5](/java-academy-docs/handouts/northwind-api-part-5){target="_blank"}**, only when the morning's list is done
 
 ## Capstone 3: introduction and setup (2 hours)
 
@@ -64,7 +66,7 @@ Capstone 3 is an **online store**. The website is finished, but its Spring Boot 
 - Northwind API: JWT's **Finished early?** list: protect your orders, and "who is asking?" (the optional shopping cart asks the same question)
 - Part 8's **Finished early?** list: the order's total, then product names in one query
 - The StagePass bonus features, FEAT-01 to FEAT-05 (8w pp. 11–17)
-- The optional [Northwind API: Part 5](/java-academy-docs/handouts/northwind-api-part-5){target="_blank"}: one repository test (the demo is after lunch)
+- The optional [Northwind API: Part 5](/java-academy-docs/handouts/northwind-api-part-5){target="_blank"}: one repository test (the demo is just before lunch)
 
 ## Stuck?
 

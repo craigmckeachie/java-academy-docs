@@ -2,6 +2,7 @@
 publish: true
 title: Capstone 1 Tasks
 section: Capstones
+group: Capstone 1
 order: 2
 ---
 

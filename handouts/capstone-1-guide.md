@@ -2,6 +2,7 @@
 publish: true
 title: Capstone 1 Guide
 section: Capstones
+group: Capstone 1
 order: 1
 ---
 
