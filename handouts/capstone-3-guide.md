@@ -69,6 +69,7 @@ The Capstone 3 document (in the LMS, Week 12) has five phases. **Phases 1 and 2 
 | **Tests in Insomnia** | [Insomnia: Scripts](/handouts/insomnia#scripts) and [Run a whole folder](/handouts/insomnia#run-a-whole-folder) | The StagePass tests |
 | **"Who is logged in?"** (the cart and the profile) | Northwind API: JWT's **Finished early?** list | The `getCart` sample code in the starter |
 | **An item with its product inside** (the cart) | [Northwind API Part 6](/handouts/northwind-api-part-6) | Products with their category |
+| **A `Map`: find an item by its key** (the cart's items, by product ID) | Workbook 3a, HashMaps (pp. 53–56) | [`HashMapDemo`](https://github.com/craigmckeachie/java-academy-demos/blob/main/src/main/java/com/pluralsight/workbook3a/hashmaps/solutions/HashMapDemo.java) |
 | **An order and its line items, all or nothing** (checkout) | [Northwind API Part 8](/handouts/northwind-api-part-8), `@Transactional` | Your `northwind-api` |
 | **A board, branches and a README** | [Projects & Issues](/handouts/github-projects-and-issues), [Branching](/handouts/branching-exercise), [Markdown and README Files](/handouts/markdown-and-readmes) | Your Capstones 1 and 2 |
 
@@ -163,7 +164,7 @@ The document shows the JSON the website expects (p. 12). **You don't write any J
 
 | In the JSON | Comes from |
 |---|---|
-| `"items": { "1": {...}, "15": {...} }` | `ShoppingCart`'s `items` field is a **`Map`**: product ID → item. Spring writes a `Map` as a JSON object, with each key as a name in quotes. |
+| `"items": { "1": {...}, "15": {...} }` | `ShoppingCart`'s `items` field is a **`Map`**: product ID → item. Spring writes a `Map` as a JSON object, with each key as a name in quotes. New to maps? See `put` and `get` in [`HashMapDemo`](https://github.com/craigmckeachie/java-academy-demos/blob/main/src/main/java/com/pluralsight/workbook3a/hashmaps/solutions/HashMapDemo.java). |
 | `"product": {...}` | `ShoppingCartItem` holds a whole `Product`, so it comes out with every product field |
 | `"quantity"`, `"discountPercent"` | `ShoppingCartItem`'s fields |
 | `"lineTotal"` and `"total"` | **no field at all:** a getter that **calculates** it (`getLineTotal()`, `getTotal()`). Spring writes every getter, so a calculated value shows up too, just like `hibernateLazyInitializer` did in Part 6. |
