@@ -196,12 +196,47 @@ Like Capstones 1 and 2 ([Projects & Issues](/handouts/github-projects-and-issues
 | The website is a **blank page** | You opened `index.html` from Finder or File Explorer. Open it from IntelliJ (Step 8): the address must start with `http://localhost:63342/`. |
 | The website's address gives **404** | IntelliJ's website window is closed, or the address is from another day. Do Step 8 again. |
 | The website shows no products, or says it can't connect | The API isn't running, or it's on another port. Start the API, then refresh the page. |
+| **0.1 Register New User** fails with `expected 400 to equal 201` | The test user already exists, and you have an older copy of the tests. **0.2** and **0.3** still log in, so you can keep going, or [fix test 0.1](#fix-test-0-1). |
 | Most Insomnia tests fail | Expected before Phases 1 and 2 (Step 7). Check that the **0 - Setup** requests ran first. |
 | Every Insomnia request that needs a login gives **401** | Run the whole **0 - Setup** folder again: it saves new tokens. |
 | In your store, product 1 is EasyShop's **Smartphone** | You ran the tests from the zip. Run your store's database script again (Step 3), and import the class's copy (Step 7). |
 | Insomnia's variables are missing after the import | You imported into a collection you already had. Import again as a **New API Collection**. |
 | No issues appear on GitHub after the first push | Open the repository's **Actions** tab (GitHub's page for automatic jobs), and check that **Bootstrap Capstone Project** ran. If it shows an error, tell your instructor. |
 | Your password is in `application.properties` on GitHub | Tell your instructor right away. Changing the file isn't enough: the old version is still in the history. |
+
+### Fix test 0.1
+
+Only needed if **0.1** fails because its test user already exists. The class's copy of the tests (Step 7) already has this fix, so importing it is the better choice if you're using the one from the zip: that one also changes product 1 in your store.
+
+1. In Insomnia, open **0 - Setup (Run First)**, then **0.1 Register New User**.
+2. Click the **Scripts** tab, then **After-response**.
+3. Delete everything in the box, and paste this:
+
+```javascript
+const code = insomnia.response.code;
+
+// The first run registers the test user (201). After that, it already exists (400),
+// and 0.2 still logs in with it, so both are fine.
+insomnia.test("Registration returns 201 Created (or 400: the test user already exists)", function() {
+    insomnia.expect(code === 201 || code === 400).to.equal(true);
+});
+
+if (code === 201) {
+    const response = insomnia.response.json();
+
+    insomnia.test("Response should contain user details", function() {
+        insomnia.expect(response).to.have.property('id');
+        insomnia.expect(response).to.have.property('username');
+        insomnia.expect(response.username).to.equal(insomnia.variables.get("newUserName"));
+    });
+
+    insomnia.test("Response should NOT contain password", function() {
+        insomnia.expect(response).to.not.have.property('password');
+    });
+}
+```
+
+4. Send **0.1** again. It still answers **400**, but its tests now pass.
 
 ## Are you done?
 
