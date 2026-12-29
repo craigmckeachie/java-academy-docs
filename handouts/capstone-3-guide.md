@@ -6,7 +6,7 @@ group: Capstone 3
 order: 5
 ---
 
-<!-- Instructor note: Drafted 12/18, ready to publish 12/23. Office hours and demo time set 12/18 (the instructor's sheet). Reviewed 12/18 (student experience, technical, consistency and grading). Levels for Required features set by the instructor 12/22 ("How it counts"): Leading needs the cart, the profile AND checkout, plus two or three unit tests (confirmed 12/23). Also confirmed 12/23: only `main` on GitHub counts, as it is when demos start, and an unfinished optional step doesn't count against a student. Still a proposal: the Insomnia test bar (the Testing note). The Task List it links to was drafted 12/21. The optional steps have no checkboxes on purpose: the page's progress bar counts every checkbox, and required work alone should reach 100%. Never give away Capstone code here: no method names for the fixes, and no endpoint code. The optional phases have step lists and a hint on how the starter's cart classes become the document's JSON (added 12/21, on the instructor's request); they name the starter's classes and annotations, but no endpoint code. Test 2.1's script in the starter's collection shows what Bug 1 is, if a student opens it; left unmentioned. -->
+<!-- Instructor note: Drafted 12/18, ready to publish 12/23. Office hours and demo time set 12/18 (the instructor's sheet). Reviewed 12/18 (student experience, technical, consistency and grading). Levels for Required features set by the instructor 12/22 ("How it counts"): Leading needs the cart, the profile AND checkout, plus two or three unit tests (confirmed 12/23). Also confirmed 12/23: only `main` on GitHub counts, as it is when demos start, and an unfinished optional step doesn't count against a student. The students' own bug requests and the exported collection became optional 12/29 (the instructor's call: tests 2.1 and 2.11 already prove both bugs, and writing test scripts needs JavaScript, which isn't taught). The Task List it links to was drafted 12/21. The optional steps have no checkboxes on purpose: the page's progress bar counts every checkbox, and required work alone should reach 100%. Never give away Capstone code here: no method names for the fixes, and no endpoint code. The optional phases have step lists and a hint on how the starter's cart classes become the document's JSON (added 12/21, on the instructor's request); they name the starter's classes and annotations, but no endpoint code. Test 2.1's script in the starter's collection shows what Bug 1 is, if a student opens it: the page names the test but doesn't mention its script. -->
 
 # Capstone 3: How to Do Well
 
@@ -49,13 +49,11 @@ The Capstone 3 document (in the LMS, Week 12) has five phases. **Phases 1 and 2 
 - **Plan with a diagram:** recommended, not graded. Draw the layers a feature touches before you build it, like the [layers picture](/handouts/spring-annotations#the-layers).
 
 > [!NOTE] Testing: Insomnia counts
-> The document asks for unit tests. **In this class, unit tests are a stretch goal**: your tests in **Insomnia** count for everything except **Leading**, which also needs [a few unit tests](#unit-tests). Show your testing with two things:
-> 1. **The class's tests pass:** the **Phase 1** and **Phase 2** folders of **Capstone 3 API Tests** (imported in [Setup, Step 7](/handouts/capstone-3-setup#step-7-import-the-insomnia-tests)) are all green.
-> 2. **One request of your own for each bug**, written **before** you fix it: the request that shows the bug, like the reproduce step in StagePass. Put them in a new folder, **My bug requests**, in the same collection.
+> The document asks for unit tests. **In this class, unit tests are a stretch goal**: your tests in **Insomnia** count for everything except **Leading**, which also needs [a few unit tests](#unit-tests). You show your testing with the class's tests: the **Phase 1** and **Phase 2** folders of **Capstone 3 API Tests** (imported in [Setup, Step 7](/handouts/capstone-3-setup#step-7-import-the-insomnia-tests)) are all green, with a picture of them in your README.
 >
-> Export the whole collection into your project as `insomnia-collection.yaml` ([how](/handouts/northwind-api-part-2#save-your-insomnia-collection-in-the-project)), and commit it.
+> **You don't need to write tests for the bugs.** They're already in the collection: see [The tests that prove your fixes](#the-tests-that-prove-your-fixes).
 >
-> **The bug issues list "Add a unit test" as a task.** In this class, that task is a stretch goal: your request in **My bug requests** counts instead. You can leave the box unchecked.
+> **The bug issues list "Add a unit test" as a task.** In this class, that task is a stretch goal: the class's Phase 2 tests count instead. You can leave the box unchecked.
 
 ## You already know how to build this
 
@@ -135,8 +133,22 @@ You did this in StagePass. The difference: here, the issue says what users see, 
 - **Then follow the layers** with the debugger: put a breakpoint where the request comes in, and step until a value is wrong.
 - **Fixed one?** Run the whole **Phase 2** folder, not just one request: a fix can break another search.
 
+### The tests that prove your fixes
+
+They're already written for you, in the **2 - Phase 2: Bug Fixes (Required)** folder of **Capstone 3 API Tests**:
+
+| Bug | The test that proves it | With the bug | After your fix |
+|---|---|---|---|
+| **Bug 1:** the search | **2.1** Search returns the complete product list (Bug 1) | Red | Green |
+| **Bug 2:** the stock | **2.11** Update saves all fields incl. stock (Bug 2) | Red | Green |
+
+Run the **0 - Setup** folder first, then the **whole** Phase 2 folder: 2.11 checks the change that 2.9 sends, so it can't pass on its own. Other tests can be red too while a bug is there.
+
+> [!TIP] Changed 12/29: no more "My bug requests"
+> An earlier version of this page asked for a request of your own for each bug, and an exported `insomnia-collection.yaml`. **Both are optional now**, because the tests above already do that job. Already made them? Keep them or delete them; either is fine.
+
 > [!NOTE] Unit tests: a stretch goal
-> The starter comes with `ProductRepositoryTest`. Writing a few like it is a stretch goal, for after Phase 2: see [Unit tests](#unit-tests). For the bugs, your own Insomnia requests are what counts.
+> The starter comes with `ProductRepositoryTest`. Writing a few like it is a stretch goal, for after Phase 2: see [Unit tests](#unit-tests). For the bugs, [the class's Phase 2 tests](#the-tests-that-prove-your-fixes) are what counts.
 
 ## Optional phases
 
@@ -242,7 +254,7 @@ An optional step you skip or don't finish **doesn't count against you**, as long
 | **Thu 12/24** (10:45 am start) | Phase 1's three **GETs**. | The website's category list works; the GET tests pass. |
 | **Mon 12/28** | Phase 1's **add, change and delete**, admin only. | The whole **Phase 1** folder passes. |
 | **Tue 12/29** | Phase 2: **both bugs**, a branch each. | The whole **Phase 2** folder passes. The required part is done. |
-| **Wed 12/30** | The **README** (screens, interesting code, Future Versions), the board, the exported Insomnia collection. **Rehearse your demo.** | Someone else could run it from your README. |
+| **Wed 12/30** | The **README** (screens, interesting code, Future Versions), and the board. **Rehearse your demo.** | Someone else could run it from your README. |
 | **Thu 12/31, 8:30 am** | Present (10 minutes). | |
 
 **Ahead?** Do the next bite early, Wednesday's too. Once the README and board are done, any time left is for the [optional phases](#optional-phases), one small step at a time.
@@ -271,7 +283,7 @@ Run the API and try each one. The last column is what should happen.
 **It works**
 - [ ] All six category endpoints work, with the right status codes, and only an admin can change categories
 - [ ] Both bugs are fixed, and every row of [Test it like a shopper and an admin](#test-it-like-a-shopper-and-an-admin) does what it should
-- [ ] The Phase 1 and Phase 2 tests pass, and **My bug requests** has your own request for each bug
+- [ ] The whole **Phase 1** and **Phase 2** test folders are green, including the [two tests that prove your fixes](#the-tests-that-prove-your-fixes)
 
 **The code is easy to read**
 - [ ] Your code follows the starter's layers: the controller takes the request, the service decides, the repository talks to the database
@@ -283,7 +295,6 @@ Run the API and try each one. The last column is what should happen.
 - [ ] **A commit for each piece of work**, with a clear message (`Add the category GETs`), on **branches**, and the issue number when it fixes one
 - [ ] A **README** with what it does, how to run it (which store, which database script, `DB_PASSWORD`), **pictures of the website and of your passing tests**, one interesting piece of code, and your **Future Versions** list ([template](/handouts/markdown-and-readmes)). Pictures go in an `images` folder, with nothing stray in the project's top folder.
 - [ ] A public **project board**: the bug issues, your Phase 1 cards and your three stories, each card in the right column
-- [ ] `insomnia-collection.yaml` in the project
 
 **It's yours**
 - [ ] You can explain every line you changed. AI follows the [AI Use Policy](/handouts/ai-use-policy): your own attempt first, and you'll be asked about your code on demo day.

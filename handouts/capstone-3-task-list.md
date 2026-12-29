@@ -70,18 +70,18 @@ One branch per bug, like `bug-search` and `bug-update`. For each one, in order (
 **Bug 1: the search leaves products out**
 
 - [ ] **Reproduce it:** count the rows in your `products` table in Workbench, then send `GET /products` with no filters. Different numbers?
-- [ ] **Your own request first:** add it to a new Insomnia folder, **My bug requests**, with a test that fails because of the bug ([Insomnia: Scripts](/handouts/insomnia#scripts))
+- [ ] **See the test fail:** run **0 - Setup**, then the **2 - Phase 2** folder. **2.1** is red because of this bug ([the tests that prove your fixes](/handouts/capstone-3-guide#the-tests-that-prove-your-fixes))
 - [ ] **Know the right answers:** for each filter (`cat`, `minPrice`, `maxPrice`, `subCategory`), alone and together, write the `SELECT` in Workbench that says what it **should** return
 - [ ] **Find it with the debugger:** a breakpoint where the request comes in, then step through the layers until a value is wrong
-- [ ] **Fix it**, restart, and check: your request passes, every filter matches your `SELECT`, and the whole **2 - Phase 2** folder passes its search tests (**2.1** to **2.6**)
+- [ ] **Fix it**, restart, and check: **2.1** is green, every filter matches your `SELECT`, and the whole **2 - Phase 2** folder passes its search tests (**2.1** to **2.6**)
 - [ ] On the website: choose a category in the filter, and count its products
 - [ ] Commit with the issue's number (`Fix the search leaving products out (fixes #1)`), merge into `main`, and push. The issue closes, and its card moves to **Done**.
 
 **Bug 2: a product's stock doesn't save**
 
 - [ ] **Reproduce it:** as the admin, change a product's stock **and** its price, then GET it again. Which change stuck?
-- [ ] **Your own request first**, in **My bug requests**, with a test for the stock
-- [ ] **Find it, fix it**, restart, and check: your request passes, and so do **2.7** to **2.12**
+- [ ] **See the test fail:** run the **2 - Phase 2** folder. **2.11** is red because of this bug
+- [ ] **Find it, fix it**, restart, and run the whole folder again: **2.11** is green, and so are **2.7** to **2.12**
 - [ ] Commit with the issue's number, merge into `main`, and push
 
 **Both fixed?**
@@ -96,7 +96,6 @@ Do this **before** anything optional, even if you're early. Then you have a fini
 ### Finish and polish
 
 - [ ] Every row of [Test it like a shopper and an admin](/handouts/capstone-3-guide#test-it-like-a-shopper-and-an-admin) does what it should
-- [ ] **Export your Insomnia collection** (with **My bug requests** in it) into the project as `insomnia-collection.yaml` ([how](/handouts/northwind-api-part-2#save-your-insomnia-collection-in-the-project)), and commit it
 - [ ] **README.md:** what it does, how to run it (which store, which database script, `DB_PASSWORD`), **pictures of the website and of your passing tests**, one interesting piece of code (a bug fix is a great one), and your **Future Versions** list, ranked ([template](/handouts/markdown-and-readmes)). The cart, profile and checkout are good ideas for that list if you don't build them. Pictures go in an `images` folder.
 - [ ] **Project board:** every card you finished is in **Done**, and the bug issues are closed
 - [ ] **Branches:** everything is merged into `main`, and `main` runs. **Only `main` on GitHub is graded.**
@@ -149,6 +148,6 @@ One branch per step. The details and hints for each phase are in the Guide. Thes
 **After each step:**
 
 - Run **every** folder you've built again, so you know nothing else broke. (Partway through a phase, only the tests for the steps you've built will pass.) Then commit, merge into `main`, and push.
-- Add it to your README, take it off **Future Versions**, and export your Insomnia collection again if you changed it
+- Add it to your README, and take it off **Future Versions**
 
 **Ran out of time in the middle of a step?** Leave it on its branch, so `main` keeps working, and put it on your **Future Versions** list. That's what real teams do.
